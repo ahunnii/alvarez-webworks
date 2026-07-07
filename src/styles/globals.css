@@ -1,0 +1,952 @@
+@import "tailwindcss";
+@import "@fontsource-variable/baloo-2";
+@import "@fontsource-variable/inter";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+@import "@fontsource/ibm-plex-mono/700.css";
+
+/* ─────────────────────────────────────────────────────────
+   Metric-compatible font fallbacks — eliminate the font-swap
+   reflow (CLS) on the hero H1 / rotating sub.
+
+   @fontsource-variable ships the webfonts with font-display:swap,
+   so before the webfont loads the browser paints a system fallback,
+   then reflows when Baloo 2/Inter arrive. These two @font-face
+   rules re-shape the *local* fallback (Arial for both — Baloo 2 has
+   no serif/rounded system equivalent worth targeting, so we lean on
+   the same Arial base as the Inter fallback) to match the webfont's
+   box metrics, so the swap is size-for-size and no reflow occurs.
+
+   Overrides derived from published font metrics (unitsPerEm-normalised),
+   using the ascent-ratio method (size-adjust scales the fallback so its
+   ascent/upm matches the webfont's; ascent/descent-override then re-express
+   the webfont's own ascent/descent against the *scaled* fallback em):
+     Baloo 2: upm 1000, ascent 1068, descent 674, lineGap 0
+       → over Arial (upm 2048, asc 1854, desc 434):
+         size-adjust 118.0%, ascent 90.5%, descent 57.1%, gap 0%
+         (Baloo 2 is an unusually tall rounded face — ascent+descent is
+         1.74x its own upm — so this fallback box runs taller than the
+         Inter one below; approximate but keeps the swap size-for-size.)
+     Inter: upm 2816, ascent 2728, descent 680, lineGap 0
+       → over Arial (upm 2048, asc 1854, desc 434):
+         size-adjust 107.4%, ascent 90.20%, descent 22.48%, gap 0%
+   ───────────────────────────────────────────────────────── */
+@font-face {
+  font-family: "Baloo 2 Fallback";
+  src: local("Arial");
+  size-adjust: 118.0%;
+  ascent-override: 90.5%;
+  descent-override: 57.1%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Inter Fallback";
+  src: local("Arial");
+  size-adjust: 107.4%;
+  ascent-override: 90.20%;
+  descent-override: 22.48%;
+  line-gap-override: 0%;
+}
+
+/* ─────────────────────────────────────────────────────────
+   ALVAREZ WEBWORKS · design tokens v4 — "Dusk Lofi" (always-on)
+   Three-layer token architecture:
+     1. @theme static     → raw palette + fonts + keyframes
+     2. semantic CSS vars → :root (dusk values, unconditional)
+     3. @theme inline     → semantic slots → Tailwind utilities
+   Single dark "dusk" theme = lofi sunset. AA-contrast verified.
+   ───────────────────────────────────────────────────────── */
+
+/* ── Layer 1: raw palette + type + motion (static) ─────────── */
+@theme static {
+  --font-display: "Baloo 2 Variable", "Baloo 2 Fallback", ui-rounded,
+    "Arial Rounded MT Bold", system-ui, sans-serif;
+  --font-sans: "Inter Variable", "Inter Fallback", ui-sans-serif, system-ui,
+    -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+  --color-ink: #171717;
+
+  /* danger / error (raw) — dusk-legible ember-clay */
+  --color-clay-dusk: #e8836a;   /* dusk danger — 6.13:1 on dusk (AA) */
+
+  /* dusk palette (lofi sunset) */
+  --color-dusk: #1f1f29;
+  --color-dusk-deep: #16151f;  /* footer ground floor / page floor behind fixed layers */
+  --color-twilight: #282834;
+  --color-dusk-2: #262633;
+  --color-dusk-line: #3b3b4d;
+  --color-moonmilk: #f0ede6;
+  --color-lavender-ash: #a7a3b6;
+  --color-ember: #e8955f;
+  --color-rose-dust: #e2a1ad;
+  --color-sky-glow: #6cb8dd;
+
+  /* scrim RGB triplet for rgba() composition */
+  --scrim-rgb: 18, 17, 26;
+
+  /* frosted glass tiers — frost is the primary surface system */
+  --frost-bg: rgba(31, 31, 41, 0.62);        /* chrome only: nav pill, lofi player — always over scrimmed backdrop */
+  --frost-card: rgba(35, 34, 46, 0.86);      /* default content card fill */
+  --frost-deep-bg: rgba(26, 24, 34, 0.80);   /* hero card over undimmed artwork */
+
+  --animate-blink: blink 1.1s step-end infinite;
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+  }
+
+  /* hero-scene atmosphere */
+  @keyframes rain-fall {
+    from { transform: translateY(-20%); }
+    to   { transform: translateY(120%); }
+  }
+  @keyframes steam-rise {
+    0%   { opacity: 0; transform: translateY(0) skewX(0deg); }
+    25%  { opacity: 0.5; }
+    60%  { opacity: 0.35; transform: translateY(-14px) skewX(4deg); }
+    100% { opacity: 0; transform: translateY(-28px) skewX(-3deg); }
+  }
+  @keyframes screen-flicker {
+    0%, 100% { opacity: 1; }
+    8%   { opacity: 0.88; }
+    9%   { opacity: 1; }
+    40%  { opacity: 0.94; }
+    42%  { opacity: 1; }
+    70%  { opacity: 0.85; }
+    72%  { opacity: 0.98; }
+    73%  { opacity: 1; }
+  }
+  @keyframes fade-swap {
+    0%   { opacity: 0; transform: translateY(4px); }
+    12%  { opacity: 1; transform: translateY(0); }
+    88%  { opacity: 1; transform: translateY(0); }
+    100% { opacity: 0; transform: translateY(-2px); }
+  }
+  @keyframes reel-spin {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+  }
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.35; }
+    50%      { opacity: 0.85; }
+  }
+  @keyframes hero-defocus {
+    /* from 0.001, not 0 — keeps the blurred layer rasterized at
+       scroll 0 so the first scroll tick doesn't pay a full-viewport
+       blur raster (see .hero-blur-clone). Visually identical to 0. */
+    from { opacity: 0.001; }
+    to   { opacity: 1; }
+  }
+  @keyframes scroll-cue-bob {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(6px); }
+  }
+}
+
+/* ── Layer 2: semantic slots (dusk, unconditional) ──────────── */
+:root {
+  color-scheme: dark;
+
+  --bg: var(--color-dusk);
+  --surface: var(--color-twilight);
+  --surface-2: var(--color-dusk-2);
+
+  --fg: var(--color-moonmilk);        /* 13.96:1 on dusk */
+  --body: #d8d4cc;                    /* 11.05:1 on dusk */
+  --muted-2: var(--color-lavender-ash); /* 6.65:1 on dusk */
+
+  --line: var(--color-dusk-line);
+  --line-strong: #4a4a5f;
+
+  --accent: var(--color-ember);       /* 6.92:1 on dusk */
+  --accent-border: var(--color-ember);
+  --accent-strong: var(--color-sky-glow); /* 7.42:1 on dusk */
+
+  --danger: var(--color-clay-dusk);   /* error text/border (6.13:1 on dusk) */
+
+  --frost-border: rgba(240, 237, 230, 0.12);
+  /* deeper tint for text-over-artwork (hero card) — stronger scrim */
+  --frost-deep-border: rgba(240, 237, 230, 0.14);
+  /* grain sits over every .hero-stage instance (homepage hero,
+     /work/[slug] ProjectStage, and every other subpage via PageStage
+     — see .grain usage) regardless of how bright/dark the backdrop
+     under it is — 0.04 keeps it a texture, not a sparkle, across the
+     full range. Not a contrast-bearing value (decorative noise, not
+     text), so it wasn't revisited in the 2026-07 "bright blur"
+     rebalance. */
+  --grain-opacity: 0.04;
+  --grain-ink: 240, 237, 230;
+
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.35),
+    0 0 0 1px rgba(232, 149, 95, 0.04);
+  --shadow-card-hover: 0 2px 6px rgba(0, 0, 0, 0.4),
+    0 0 22px rgba(232, 149, 95, 0.12);
+}
+
+/* ── Layer 3: semantic slots → Tailwind utilities ──────────── */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+
+  --color-fg: var(--fg);
+  --color-body: var(--body);
+  --color-muted-2: var(--muted-2);
+
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+
+  --color-accent: var(--accent);
+  --color-accent-border: var(--accent-border);
+  --color-accent-strong: var(--accent-strong);
+
+  --color-danger: var(--danger);
+}
+
+/* ── base ──────────────────────────────────────────────────── */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
+}
+body {
+  background-color: var(--bg);
+  color: var(--body);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem; /* 17px */
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* display headings — Baloo 2 at weight 600–700, never below 500 for
+   headings. Baloo 2 is a variable-weight rounded display face; 600
+   ("SemiBold" in its published instances) gives the chunky rounded
+   look the reference calls for without tipping into a heavier, blockier
+   grade. line-height opened slightly (1.1 → 1.15) and letter-spacing
+   relaxed (-0.02em → -0.01em) versus the old serif settings — Baloo 2's
+   rounded terminals and taller x-height read tighter than Fraunces did
+   at the same tracking, so less negative tracking is needed to avoid
+   the letterforms crowding each other. */
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--fg);
+}
+h1 { font-size: clamp(2.5rem, 6vw, 3.4rem); }
+h2 { font-size: clamp(1.9rem, 4vw, 2.6rem); }
+h3 { font-size: clamp(1.4rem, 2.6vw, 1.75rem); }
+
+::selection {
+  background: var(--accent);
+  color: var(--bg);
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+/* ── eyebrow (replaces .manual-label) ──────────────────────── */
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  /* muted-2, not accent: 12.5px text needs 4.5:1 — accent doesn't reliably clear it at this size */
+  color: var(--muted-2);
+}
+
+/* ── blinking cursor (kept) ────────────────────────────────── */
+.cursor-block {
+  display: inline-block;
+  width: 0.55em;
+  height: 1em;
+  margin-left: 0.1em;
+  background: var(--accent);
+  vertical-align: text-bottom;
+  animation: var(--animate-blink);
+}
+
+/* ── cards (frosted, kept as-is) ─────────────────────────────
+   Not the default section-card anymore — see .card-outline below
+   for the new "thin-outlined on near-black" language most sections
+   should use. .card stays available for chrome (nav/player) and any
+   remaining frosted moments that still want the frost tiers. ───── */
+.card {
+  position: relative;
+  background: var(--frost-card);
+  backdrop-filter: blur(14px) saturate(1.2);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: var(--shadow-card);
+  transition: box-shadow 0.25s ease, transform 0.25s ease,
+    border-color 0.25s ease;
+}
+.card:hover,
+.card:focus-within {
+  box-shadow: var(--shadow-card-hover);
+  transform: translateY(-2px);
+  border-color: var(--line-strong);
+}
+@media (max-width: 640px) {
+  .card {
+    backdrop-filter: blur(10px) saturate(1.2);
+    -webkit-backdrop-filter: blur(10px) saturate(1.2);
+  }
+}
+
+/* ── card-outline — thin-outlined card over a visible blur ───
+   The primary section-card language: a hairline border on a
+   translucent fill, now paired with a modest backdrop-filter (see
+   below) for the reference site's "layered glass over a visible
+   blur" feel — the fill alpha alone already carries the contrast
+   guarantee (see math below), the blur is purely a look-and-feel
+   addition on top of that.
+   Verified contrast (2026-07 "bright blur" rebalance): the scrolled
+   world is no longer near-black — the hero blur-clone now sits at
+   brightness(0.55), and the scrim floor (bottom gradient stop) is
+   0.42, so the brightest possible pixel behind any card is the desk-
+   lamp glint (#fff0d4, raw sRGB relative luminance 0.883 per WCAG's
+   own formula) run through that chain. Model: brightness() is a
+   per-channel post-gamma multiply on displayed sRGB values, clamped
+   to 1.0 (this is what the browser actually does — filters operate
+   on the encoded pixel, not linear light); saturate() is treated as
+   neutral-to-conservative for a nearly-white source pixel since it
+   can only pull channels toward the pixel's own luminance, not raise
+   the max channel further. Composition then follows standard alpha
+   compositing in sRGB channel space (again what the browser does),
+   with rel-luminance/contrast computed via the WCAG formula.
+     glint sRGB (255,240,212) --brightness(0.55)--> (140,132,117),
+       L = 0.234
+     composite scrim rgba(18,17,26, 0.42) over that:
+       (89,84,79), L = 0.0897  <- worst-case "behind the card" floor
+     card-outline fill rgba(22,21,31, 0.76) over that floor:
+       L = 0.0197 (approx, alpha sweep showed 0.76 -> ~6.3:1 headroom)
+     muted-2 (#a7a3b6, L 0.378) against that composite: ~6.3:1,
+       clear of the 4.5:1 floor with real margin (the previous 0.35
+       alpha only reached ~4.3:1 under this brighter world — not
+       enough headroom against a worst-case pixel that can vary with
+       actual rendering/compositing quirks, hence the raise to 0.76).
+   A modest backdrop-filter blur is layered on top: with alpha alone
+   already clearing the floor, the blur is not required for contrast
+   — it's added for the reference site's "layered glass over a
+   visible blur" feel (an outlined card that also softens whatever's
+   behind it, rather than a flat opaque-looking tint). Padding is
+   left to markup — this class only carries the frame. Pair with
+   .card-outline-hover when the whole card is a link/interactive
+   wrapper. */
+.card-outline {
+  position: relative;
+  background: rgba(22, 21, 31, 0.76);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--line-strong);
+  border-radius: 24px;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.card-outline-hover:hover,
+.card-outline-hover:focus-within {
+  border-color: var(--accent);
+  box-shadow: var(--shadow-card-hover);
+}
+
+/* ── buttons — outlined accent, 8px radius, no box-shadow ───── */
+.btn {
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.15rem;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease,
+    border-color 0.2s ease, transform 0.12s ease;
+}
+.btn:active {
+  transform: translateY(1px);
+}
+/* primary: accent border + accent text, transparent, soft fill on hover */
+.btn-primary {
+  background: transparent;
+  border-color: var(--accent-border);
+  color: var(--accent);
+}
+.btn-primary:hover {
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+/* ghost: neutral outlined */
+.btn-ghost {
+  background: transparent;
+  border-color: var(--line-strong);
+  color: var(--fg);
+}
+.btn-ghost:hover {
+  background: color-mix(in srgb, var(--fg) 6%, transparent);
+}
+/* solid: filled ember, rare */
+.btn-solid {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #1f1f29;
+}
+.btn-solid:hover {
+  background: color-mix(in srgb, var(--accent) 85%, white);
+}
+
+/* ── pill buttons — mono-uppercase, fully rounded ────────────
+   Small pill-shaped CTA, the "thin-outlined on near-black" language's
+   button: mono/uppercase/tracked like an eyebrow, not a headline
+   weight. Default is hairline-outlined and transparent; solid is the
+   filled variant (this is the "CONTACT →" style button — inverted fg
+   fill on near-black reads as the loudest CTA available). */
+.pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.55rem 1.1rem;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: transparent;
+  color: var(--fg);
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease,
+    background-color 0.2s ease;
+}
+.pill-btn:hover,
+.pill-btn:focus-visible {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+/* solid: inverted fill (fg on dusk), the loudest pill variant */
+.pill-btn-solid {
+  background: var(--fg);
+  border-color: transparent;
+  color: var(--color-dusk);
+}
+.pill-btn-solid:hover,
+.pill-btn-solid:focus-visible {
+  border-color: transparent;
+  color: var(--color-dusk);
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+/* ── chips — tiny mono tag labels ─────────────────────────────
+   Small metadata/tag labels (category tags, stack badges) for the
+   thin-outlined-card language. Sits directly on near-black by
+   default; .chip-on-image adds a scrim fill for legibility when
+   placed over artwork/photo slots instead of the near-black world.
+   Bumped 0.72 -> 0.80 alongside the .card-outline raise above (same
+   worst-case floor: desk-lamp glint through brightness(0.55) +
+   0.42-alpha scrim, L ~= 0.0897 — see .card-outline comment for the
+   full chain). Chip text is var(--body) (#d8d4cc, L 0.660); at 0.80
+   the fill composite lands ~10.7:1, comfortably past 4.5:1 even
+   though chip text is small. */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.2rem 0.55rem;
+  border-radius: 8px;
+  border: 1px solid var(--line-strong);
+  color: var(--body);
+}
+.chip-on-image {
+  background: rgba(22, 21, 31, 0.8);
+}
+
+/* ── form fields — filled, bottom-border paper-form feel ────── */
+.field {
+  width: 100%;
+  background: var(--surface-2);
+  border: 1px solid transparent;
+  border-bottom: 1px solid var(--body);
+  border-radius: 4px 4px 0 0;
+  padding: 0.8rem 0.9rem;
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  color: var(--fg);
+  transition: border-color 0.2s ease, background-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+.field::placeholder {
+  color: var(--muted-2);
+}
+/* Focus indicator: the bottom border recolors body → accent, but that
+   colour swap alone is only ~1.6:1 between the two states (2.4.11 wants
+   the focused state to read as clearly changed). Add a non-layout-shifting
+   accent ring (inset box-shadow, 6.9:1 vs the field fill / 6.3:1 vs the
+   surface) so focus is signalled by an *added* indicator, not just a hue
+   shift — robust for low-vision / colour-blind users. */
+.field:focus {
+  outline: none;
+  border-bottom-color: var(--accent);
+  box-shadow: inset 0 -2px 0 0 var(--accent);
+}
+
+/* ── frosted glass (chrome: nav pill, lofi player) ───────────
+   Frost is no longer the default section-surface language (see
+   .card-outline above) — it's kept for chrome elements that float
+   over live, undimmed artwork (nav pill, lofi player) and any
+   remaining frosted moments, where a blur is still doing real
+   legibility work. .card (below) is unchanged and stays available
+   for the same reason. ─────────────────────────────────────── */
+.frosted {
+  background: var(--frost-bg);
+  backdrop-filter: blur(14px) saturate(1.4);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  border: 1px solid var(--frost-border);
+}
+/* stronger scrim for text sitting over undimmed artwork (hero card) */
+.frosted-deep {
+  background: var(--frost-deep-bg);
+  backdrop-filter: blur(18px) saturate(1.3);
+  -webkit-backdrop-filter: blur(18px) saturate(1.3);
+  border: 1px solid var(--frost-deep-border);
+}
+
+/* ── grain overlay — very subtle noise ─────────────────────── */
+.grain {
+  position: relative;
+}
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: var(--grain-opacity);
+  background-image:
+    radial-gradient(rgba(var(--grain-ink), 1) 0.5px, transparent 0.5px),
+    radial-gradient(rgba(var(--grain-ink), 1) 0.5px, transparent 0.5px);
+  background-size: 3px 3px, 4px 4px;
+  background-position: 0 0, 1px 2px;
+}
+
+/* ── photo slot placeholder ──────────────────────────────────
+   Was a dashed "wireframe" utility frame — read as scaffolding
+   against the rest of the site's art-directed language (PageStage's
+   gradient wash, .card-outline's hairline panels). Restyled as a
+   small dusk gradient "set piece" instead: a calm two-tone wash in
+   the same rounded/hairline frame as .card-outline, a .chip-style
+   mono label tucked in a corner, and the shoot-direction copy
+   demoted to a small, bottom-aligned, muted caption rather than a
+   callout — set-dressing, not a blueprint.
+
+   Renders in three different contexts (about's .card, contact's and
+   services/[slug]'s bare placement directly over PageStage — see
+   those page files), so the wash + corner scrim are opaque/self-
+   contained rather than relying on whatever surface it sits in:
+   the bottom scrim strip is sized like .card-outline's fill
+   (rgba(22,21,31,0.8) — see .chip-on-image, same recipe) so
+   text-muted-2 clears 4.5:1 against it regardless of the gradient
+   colors passed in behind. */
+.photo-slot {
+  position: relative;
+  border: 1px solid var(--line-strong);
+  border-radius: 14px;
+  overflow: hidden;
+  background:
+    radial-gradient(65% 55% at 85% 15%, rgba(255, 255, 255, 0.07), transparent 70%),
+    linear-gradient(135deg, #2b2140, #6e3b5c);
+  display: flex;
+  align-items: flex-end;
+  justify-content: stretch;
+}
+.photo-slot .photo-slot-tag {
+  position: absolute;
+  top: 0.7rem;
+  right: 0.7rem;
+}
+.photo-slot .photo-slot-caption {
+  position: relative;
+  width: 100%;
+  padding: 0.85rem 1rem;
+  background: linear-gradient(to top, rgba(22, 21, 31, 0.8) 0%, rgba(22, 21, 31, 0) 100%);
+}
+
+/* ── photo prop — lofi touch for a portrait card propped in copy ──
+   A small, tasteful tilt (like a photo propped on a desk), straight-
+   ening on hover/focus. No-bounce: a single ease-out transform, no
+   overshoot/scale. Killed under prefers-reduced-motion below. */
+.photo-prop {
+  transform: rotate(-1.5deg);
+  transition: transform 0.3s ease;
+}
+.photo-prop:hover,
+.photo-prop:focus-within {
+  transform: rotate(0deg);
+}
+
+/* ── browser frame (restyled) ──────────────────────────────── */
+.browser-frame {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+.browser-frame .browser-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 0.9rem;
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--line);
+}
+.browser-frame .browser-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--line-strong);
+}
+.browser-frame .browser-url {
+  flex: 1;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--muted-2);
+  background: var(--bg);
+  border-radius: 4px;
+  padding: 0.2rem 0.7rem;
+  letter-spacing: 0.04em;
+}
+
+/* ── scroll-blur hero mechanic ──────────────────────────────
+   .hero-stage sits fixed behind content as the page's z=-1 floor.
+   Inside it, .hero-blur-clone (a blurred/darkened copy of the
+   hero artwork) and .hero-scrim (a top-to-bottom gradient) fade
+   in as the user scrolls past the hero, so subsequent sections
+   read as sitting "in front of" a receding, defocused backdrop.
+   Driven natively via scroll-linked animations where supported
+   (@supports (animation-timeline: scroll())); otherwise a client
+   island computes scroll progress and writes it to --hero-p,
+   flipping on via [data-fallback].
+   Every subpage (services, services/[slug], pricing, work, about,
+   contact) renders this same .hero-stage via <PageStage> (see
+   page-stage.tsx) with its own art-directed gradient instead of the
+   homepage's illustrated scene — there is no separate always-dimmed
+   backdrop class anymore; subpages get the identical scroll-blur
+   treatment as the homepage hero and /work/[slug]'s ProjectStage.
+   .over-scene marks content that must sit above these fixed
+   layers (z-index: 0, establishing a stacking context above the
+   -1 stage).
+   ───────────────────────────────────────────────────────── */
+.hero-stage {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+}
+.hero-blur-clone {
+  position: absolute;
+  /* Oversized past the viewport on all four edges: blur(28px)
+     samples beyond the element boundary, so a blurred layer's own
+     perimeter fades semi-transparent — at inset:0 that let the SHARP
+     layer beneath show through as a crisp strip along the viewport
+     edges (visibly "broken" at the left edge and above the footer).
+     Bleeding the layer ~2x the blur radius offscreen pushes the fade
+     zone outside the viewport. Safe: this is an absolute child of a
+     fixed stage, so it never affects document scroll size. Do NOT
+     "fix" this back to inset: 0, and do NOT add overflow: hidden to
+     .hero-stage (that would clip the bleed and reintroduce the edge). */
+  inset: -64px;
+  /* above the sharp scene + rain (rain box is z-index:1) so the
+     defocus/dim reads over the whole composition when it fades in */
+  z-index: 2;
+  /* 2026-07 "bright blur" rebalance: the previous near-black pass
+     (brightness .22, blur 18px) read as near-solid-black once the
+     scrim compounded on top — the reference (studio.lofigirl.com)
+     instead keeps the blurred hero clearly VISIBLE: a soft, warm,
+     colorful blur with content floating over it, not a black page.
+     blur 18px -> 28px (softer/dreamier so detail dissolves into
+     color fields rather than staying recognizably "photo-shaped"),
+     saturate .6 -> .85 (keep the warm sunset color, don't wash it
+     toward gray), brightness .22 -> .55 (the actual fix — nearly
+     2.5x brighter, this is what makes the blur read as a bright lofi
+     wash instead of a dark ghost). Contrast is no longer allowed to
+     depend on how dark this layer is — see .card-outline / .chip-
+     on-image / .over-scene h2 for where the AA guarantee now lives
+     instead (surface fills + scrim floor + text-shadow, sized against
+     this brighter filter's worst-case output). */
+  filter: blur(28px) saturate(0.85) brightness(0.55);
+  /* 0.001, not 0: browsers skip rasterizing fully-transparent layers,
+     so at 0 the first scroll tick forces a full-viewport blur raster
+     right then — a visible hiccup. A near-zero opacity keeps the
+     blurred layer painted+cached from load (imperceptible visually),
+     and translateZ(0) pins the compositor layer alongside will-change. */
+  opacity: 0.001;
+  transform: translateZ(0);
+  will-change: opacity;
+}
+.hero-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  /* 2026-07 "bright blur" rebalance: both stops lightened dramatically
+     (.96 -> .55 top, .90 -> .42 bottom) to match the brighter blur-
+     clone above — the old values were compounding with brightness(0.22)
+     to near-black; against brightness(0.55) they'd still read far too
+     dark. Worst-case math (desk-lamp glint #fff0d4, WCAG raw relative
+     luminance 0.883, run through brightness(0.55) then composited with
+     the 0.42 bottom-of-gradient stop — see .card-outline for the full
+     per-channel model): composite L ~= 0.0897. This floor is what
+     .card-outline / .chip-on-image are sized against for muted text,
+     and what .over-scene h2's text-shadow backs up for bare fg-large
+     headings (the scrim alone gives fg-large a ~6.4:1 margin under the
+     rigorous per-channel model, but a cheap text-shadow costs nothing
+     and removes any dependence on exactly how a given browser composites
+     blur+saturate+brightness in practice). Body/muted text is still
+     NEVER bare over the scene — always inside a .card/.card-outline/
+     .frosted panel. Every subpage now shares this exact .hero-stage
+     (see page-stage.tsx's PageStage) rather than a separately-tuned
+     always-dimmed backdrop — the six subpages were audited so no
+     bare muted-2 label depends on this gradient alone (see the
+     per-page contrast fixes in services/[slug]/page.tsx,
+     pricing/page.tsx, work/page.tsx, about/page.tsx,
+     contact/page.tsx), and PageStage adds its own top-band gradient
+     on top of this scrim for the header text at scroll 0 (see
+     page-stage.tsx's contrast comment). */
+  background: linear-gradient(
+    to bottom,
+    rgba(var(--scrim-rgb), 0.55),
+    rgba(var(--scrim-rgb), 0.42)
+  );
+  /* 0.001 + translateZ(0): pre-rasterize at load, not on first scroll
+     (see .hero-blur-clone above). */
+  opacity: 0.001;
+  transform: translateZ(0);
+  will-change: opacity;
+}
+.over-scene {
+  position: relative;
+  z-index: 0;
+}
+/* Bare fg-large section headings that sit directly over the scrolled
+   blur backdrop (homepage section h2s — no .card/.card-outline panel
+   under them). The .hero-scrim floor (0.42 bottom stop) already
+   guarantees ~6.4:1 for fg (#f0ede6) over the worst-case blurred pixel
+   under the rigorous per-channel compositing model (see .hero-scrim
+   comment) — so the scrim is the primary guarantee. This text-shadow
+   is belt-and-braces on top of that: it costs nothing, and it removes
+   any dependence on exactly how a given engine composites blur() +
+   saturate() + brightness() in practice (the spec allows some
+   implementation latitude there). Body/muted text remains FORBIDDEN
+   bare over the scene regardless — always inside a panel. */
+.over-scene h2 {
+  text-shadow: 0 2px 24px rgba(18, 17, 26, 0.8);
+}
+
+/* hero viewport: normal-flow landmark one screen tall, holding the
+   headline card over the fixed stage's sharp art. min-height keeps the
+   card comfortable on short viewports; the fallback 100vh line precedes
+   100svh for engines without small-viewport units. */
+.hero-viewport {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  min-height: 560px;
+}
+
+/* scroll cue — mono lowercase label + chevron, muted, bottom center,
+   gentle bob. Decorative (aria-hidden in markup). Sits above the card
+   layer's flow but below page content; pointer-events off. */
+.hero-scroll-cue {
+  position: absolute;
+  left: 50%;
+  bottom: 1.5rem;
+  transform: translateX(-50%);
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  pointer-events: none;
+  color: var(--muted-2);
+  opacity: 0.7;
+}
+.hero-scroll-cue-label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.22em;
+  text-transform: lowercase;
+}
+.hero-scroll-cue-chevron {
+  animation: scroll-cue-bob 2.2s ease-in-out infinite;
+}
+
+/* native scroll-linked driver where supported. Scoped to .hero-stage,
+   which every page (homepage hero, /work/[slug] ProjectStage, and
+   every other subpage via PageStage) now shares. */
+@supports (animation-timeline: scroll()) {
+  .hero-stage .hero-blur-clone,
+  .hero-stage .hero-scrim {
+    animation: hero-defocus linear both;
+    animation-timeline: scroll(root);
+    /* Reach full scrim by 60svh (was 90svh) so the dark backdrop is
+       fully seated before the first post-hero heading is centered in
+       the viewport — minimising any window where a bare fg heading
+       could sit over an under-scrimmed bright scene pixel. */
+    animation-range: 0 60svh;
+  }
+}
+
+/* JS fallback: a client island sets --hero-p (0–1) and toggles
+   [data-fallback] only when animation-timeline is unsupported */
+.hero-stage[data-fallback] .hero-blur-clone,
+.hero-stage[data-fallback] .hero-scrim {
+  /* floor at 0.001 so the JS-driven path keeps the blurred layer
+     rasterized at scroll 0 too (same first-scroll-hiccup fix as the
+     native path's keyframe). */
+  opacity: max(var(--hero-p, 0), 0.001);
+}
+
+/* ── scroll-reveal (kept verbatim in semantics) ────────────── */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.55s ease, transform 0.55s ease;
+}
+.js .reveal.revealed {
+  opacity: 1;
+  transform: none;
+}
+
+/* ── scrollbars (subtle, both themes) ──────────────────────── */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--line-strong);
+  border-radius: 8px;
+  border: 2px solid var(--bg);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--muted-2);
+}
+
+/* ── reduced motion — content first, always ────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .cursor-block {
+    animation: none;
+  }
+  .card,
+  .card::after,
+  .js .reveal,
+  body {
+    transition: none;
+  }
+  /* photo-prop tilt is a purely decorative transform — kill the
+     transition and sit flat/straight rather than tilted-and-static. */
+  .photo-prop {
+    transform: none;
+    transition: none;
+  }
+  .js .reveal {
+    opacity: 1;
+    transform: none;
+  }
+  /* kill every atmospheric keyframe */
+  [style*="rain-fall"],
+  [style*="steam-rise"],
+  [style*="screen-flicker"],
+  [style*="fade-swap"],
+  [style*="reel-spin"],
+  [style*="twinkle"],
+  [style*="hero-defocus"] {
+    animation: none !important;
+  }
+  /* scroll cue bob is a persistent decorative animation — kill it */
+  .hero-scroll-cue-chevron {
+    animation: none !important;
+  }
+  /* scroll-blur mechanic: force a static, dimmed-but-unblurred state
+     instead of a scroll-linked (or JS-driven) fade. Scoped to
+     .hero-stage, which every page shares now (see PageStage). */
+  .hero-stage .hero-blur-clone {
+    opacity: 0 !important;
+    animation: none !important;
+  }
+  /* Reduced-motion pins the home scrim at a STATIC floor (no scroll
+     ramp). Because .hero-blur-clone is forced to opacity:0 above, this
+     floor sits directly over the SHARP, unfiltered hero art — no
+     blur()/saturate()/brightness() applied at all — so the worst-case
+     pixel here is the raw desk-lamp glint (#fff0d4, WCAG relative
+     luminance 0.883), not the dimmer post-filter value the scrolling
+     .hero-scrim floor gets to assume. This must independently pass
+     contrast for the only text that sits bare over the scene here —
+     fg-weight section headings + the intro line (all large, ≥24px,
+     need 3:1).
+       rgba(18,17,26, 0.55) over raw glint  -> L ~= 0.183, fg contrast ~3.86:1
+       rgba(18,17,26, 0.60) over raw glint  -> L ~= 0.148, fg contrast ~4.54:1
+     0.60 is the chosen floor — consistent with the brighter world's
+     0.55–0.60 target range, at the top of it since this state has no
+     blur/brightness dimming to lean on. This is lower than the old
+     near-black pass's 0.75 (that value belonged to a much darker
+     world and would look like a mismatched relic against the new
+     bright-blur scroll state; it's also no longer required for
+     contrast, so keeping it would only be over-darkening for its own
+     sake). Body/muted text is never bare over the scene (always in a
+     .card/.card-outline/.frosted panel), so the floor is still sized
+     to the fg-large case; those panels carry their own guarantee
+     independent of this scrim floor (see .card-outline).
+
+     Subpage note (PageStage): this same static 0.6 scrim now also
+     applies to every subpage's .hero-stage under reduced motion — it
+     stacks with PageStage's own top-band gradient (rgba(scrim,0.72)
+     fading to 0 by 40% height; see page-stage.tsx), both painted over
+     the SHARP, unfiltered art at scroll 0 (the blur-clone is
+     opacity:0 here, same as the homepage case above). Worst realistic
+     art pixel across the PAGE_ART palette (content.ts) is the ember
+     family's brighter highlight radial, comparable to the homepage's
+     raw glint case; compositing the 0.6 scrim ALONE (ignoring the
+     extra top-band darkening, so this is the conservative floor for
+     content below the band too) reproduces the L~=0.148 case directly
+     above, i.e. fg-large contrast ~4.54:1 — clears 3:1. Inside the top
+     band the two darkenings stack (scrim then top-band, or vice versa
+     depending on paint order — either order only darkens further), so
+     subpage h1/lede text is at least as safe there as this floor.
+     Muted-2 labels are never bare here regardless (see the six-page
+     contrast pass in page-stage.tsx / the subpage components
+     themselves — every bare muted-2 label was moved to text-body or
+     into a .card-outline panel), so they don't depend on this floor
+     at all. */
+  .hero-stage .hero-scrim {
+    opacity: 0.6 !important;
+    animation: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

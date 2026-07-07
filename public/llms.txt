@@ -1,0 +1,52 @@
+# Alvarez Webworks
+
+> Websites for small businesses, built by a real person. Andrew — owner, designer, and developer — designs, builds, and looks after every site himself from Frankenmuth, Michigan.
+
+## Who
+
+Alvarez Webworks is a one-person web design studio run by Andrew, based in Frankenmuth, Michigan, founded in 2026. There is no agency, no account managers, and no ticket queue — the person who answers the phone, designs the site, and builds it is the same person. The business is named after Andrew's grandparents, Elvira and Bernard Alvarez: his grandmother raised him and taught him the work ethic he builds into every project; he never met his grandfather. He took their name for the business because he wanted their standard of work in everything he builds.
+
+## Where
+
+Based in Frankenmuth, Michigan. Serves the Great Lakes Bay Region, including Frankenmuth, Saginaw, Bay City, Midland, Birch Run, and Vassar, and is remote-friendly for clients further out.
+
+## What
+
+- A brand-new website: a custom-designed, hand-built site around the one or two things a business's customers actually come to do (find hours, see services, call, book).
+- Get online for the first time: domain registration, hosting, a simple website, a Google Business Profile, and a professional email address — set up in the client's name and explained in plain English.
+- Get found on Google: an optimized Google Business Profile, pages written to match real customer searches, a system for gathering reviews, and a plain-English monthly report.
+- Care plans: ongoing updates, backups, security monitoring, and small monthly content changes for a flat fee, no contract.
+
+## Pricing
+
+- The Starter (one-page site): $900–$1,400, one-time.
+- The Full Site (up to six pages): $1,900–$3,500, one-time.
+- Something Bigger (booking, ordering, e-commerce, member areas): custom flat quote after a conversation.
+- The Care Plan: $95/month, no contract, cancel anytime.
+- Every project is paid half up front, half at launch. Ranges are published on the site; the written quote a client receives is flat and final.
+- Affordability: payment plans over 3–6 months with no interest; a discounted community rate for first-year businesses, nonprofits, and low-revenue businesses (no proof of hardship required); a start-small option where an initial one-page site's cost credits toward a full site if upgraded within two years; and an open invitation to simply call if none of those fit.
+
+## Ownership guarantee
+
+Every client owns their domain, website, and hosting/email accounts outright, registered in their own name from day one, documented in a handoff booklet. There is no platform lock-in — if a client and Andrew part ways, the client keeps everything.
+
+## Service area
+
+Frankenmuth, Saginaw, Bay City, Midland, Birch Run, Vassar, and the wider Great Lakes Bay Region, Michigan.
+
+## Pages
+
+- /: Homepage — overview of services, process, pricing, and who's building it.
+- /services: The four services offered, at a glance.
+- /services/new-website: A brand-new custom website, built around what customers come to do.
+- /services/get-online: Getting a business online for the first time — domain, hosting, site, Google, email.
+- /services/get-found: Getting found on Google — profile, search-matched pages, reviews, plain-English reporting.
+- /services/care-plan: Ongoing care plans — updates, backups, security, small monthly changes.
+- /pricing: Published pricing ranges, the Care Plan, and the Community Door affordability options.
+- /work: Current work, including the Generative Justice nonprofit build in progress, plus labeled concept builds.
+- /about: About Andrew, Alvarez Webworks, and the Elvira & Bernard name story.
+- /contact: Contact form, phone, and email.
+
+## Contact
+
+Andrew, owner — email dreamwalkerstudiosofficial@gmail.com. Replies within one business day.

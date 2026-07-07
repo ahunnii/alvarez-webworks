@@ -1,0 +1,182 @@
+import { type Metadata } from "next";
+import { notFound } from "next/navigation";
+
+import { PROJECTS, SITE } from "~/content";
+import { breadcrumbs } from "~/lib/schema";
+import { BigCta } from "../../_components/sections";
+import { JsonLd } from "../../_components/json-ld";
+import { Reveal } from "../../_components/reveal";
+import { ProjectStage } from "../../_components/project/project-stage";
+import { MoreProjects } from "../../_components/project/more-projects";
+import { DeviceGallery } from "../../_components/project/device-gallery";
+import { BeforeAfterSlider } from "../../_components/project/before-after-slider";
+import { ResultsBand } from "../../_components/project/results-band";
+
+/* ─────────────────────────────────────────────────────────
+   /work/[slug] — per-project detail page. <ProjectStage /> renders
+   the project's own full-bleed art hero, reusing the same
+   .hero-stage/.hero-scrim scroll-blur mechanic every other subpage
+   now shares via <PageStage> (see project-stage.tsx / page-stage.tsx)
+   — but with its own 100svh viewport + facts panel on top, where
+   PageStage renders backdrop only.
+
+   Below the stage, all content sits in `.over-scene` (the fixed
+   stage needs a stacking-context sibling above it — same pattern
+   as services/[slug]/page.tsx and work/page.tsx):
+     - The brief (outlined panel, 2-3 short paragraphs)
+     - What I built (checklist rows, outlined panel)
+     - DeviceGallery (browser frame + device-width toggle),
+       BeforeAfterSlider (only when project.beforeAfter is set),
+       and ResultsBand (count-up stats) — the interactive trio in
+       src/app/_components/project/.
+     - MoreProjects ("Explore more projects" grid, excludes current)
+     - BigCta (shared site-wide closer)
+   ───────────────────────────────────────────────────────── */
+
+export function generateStaticParams() {
+  return PROJECTS.map((p) => ({ slug: p.slug }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const project = PROJECTS.find((p) => p.slug === slug);
+  if (!project) return {};
+  return {
+    title: project.title,
+    description: project.summary,
+    alternates: { canonical: `/work/${project.slug}` },
+  };
+}
+
+export default async function ProjectDetailPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+  const project = PROJECTS.find((p) => p.slug === slug);
+  if (!project) notFound();
+
+  /* Every current entry has beforeAfter: null, so `as const` collapses
+     the field's inferred type to the literal `null` — TypeScript then
+     (correctly) can't narrow a non-null shape out of it. This local
+     widens it back to the shape before-after-slider.tsx expects, so
+     the section activates cleanly the moment a real pair lands in
+     content.ts, without scattering casts through the JSX below. */
+  const beforeAfter = project.beforeAfter as unknown as {
+    before: readonly [string, string];
+    after: readonly [string, string];
+  } | null;
+
+  return (
+    <>
+      <ProjectStage project={project} />
+      <div className="over-scene">
+        <JsonLd
+          data={[
+            breadcrumbs([
+              { name: "Home", url: SITE.url },
+              { name: "Work", url: `${SITE.url}/work` },
+              { name: project.title, url: `${SITE.url}/work/${project.slug}` },
+            ]),
+          ]}
+        />
+
+        <section className="grain">
+          <div className="mx-auto max-w-6xl px-5 py-16 md:px-8 md:py-20">
+            {/* ── The brief ── */}
+            <Reveal>
+              <div className="card-outline max-w-3xl p-7 md:p-9">
+                <p className="eyebrow">The brief</p>
+                <div className="mt-4 space-y-4 text-[15px] leading-relaxed text-body md:text-base">
+                  {project.brief.map((para) => (
+                    <p key={para.slice(0, 24)}>{para}</p>
+                  ))}
+                </div>
+              </div>
+            </Reveal>
+
+            {/* ── What I built ── */}
+            <div className="mt-14">
+              <h2 className="font-display text-2xl font-semibold text-fg md:text-3xl">
+                What I built
+              </h2>
+              <div className="mt-8 grid gap-4 sm:grid-cols-2">
+                {project.built.map((line, i) => (
+                  <Reveal key={line} delay={(i % 4) * 70}>
+                    <div className="card-outline flex h-full items-start gap-3 p-5">
+                      <span className="mt-0.5 text-accent" aria-hidden="true">
+                        ✓
+                      </span>
+                      <span className="text-[15px] leading-relaxed text-body">{line}</span>
+                    </div>
+                  </Reveal>
+                ))}
+              </div>
+            </div>
+
+            {/* Interactive gallery: browser frame + device-width toggle
+                + prev/next screen paging (device-gallery.tsx). */}
+            <div className="mt-14">
+              <h2 className="font-display text-2xl font-semibold text-fg md:text-3xl">
+                A closer look
+              </h2>
+              <div className="mt-8">
+                <Reveal>
+                  <DeviceGallery screens={project.screens} />
+                </Reveal>
+              </div>
+            </div>
+
+            {/* Draggable before/after comparison (keyboard: the divider
+                is a native range input — before-after-slider.tsx). Every
+                current project has beforeAfter: null (no confirmed
+                before/after pair yet), so this section doesn't render
+                for anyone today — kept generic so it activates cleanly
+                the moment a real pair is added to content.ts (see the
+                `beforeAfter` local above). */}
+            {beforeAfter && (
+              <div className="mt-14">
+                <h2 className="font-display text-2xl font-semibold text-fg md:text-3xl">
+                  Before &amp; after
+                </h2>
+                <div className="mt-8">
+                  <Reveal>
+                    <BeforeAfterSlider
+                      before={beforeAfter.before}
+                      after={beforeAfter.after}
+                      labels={["Before", "After"]}
+                    />
+                  </Reveal>
+                </div>
+              </div>
+            )}
+
+            {/* Count-up stats band (results-band.tsx; final values render
+                immediately under no-JS / reduced motion). All current
+                entries carry placeholder result rows pending real
+                specifics from the owner — the quiet note below covers
+                that without invoking the old "concept build" language,
+                which is reserved for fictional portfolio pieces and
+                doesn't belong on real client work. */}
+            <div className="mt-14">
+              <div className="card-outline p-7 md:p-10">
+                <ResultsBand stats={project.results} />
+              </div>
+              <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted-2">
+                Full details on this project are still being added.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <MoreProjects currentSlug={project.slug} />
+        <BigCta />
+      </div>
+    </>
+  );
+}
