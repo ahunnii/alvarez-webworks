@@ -1,3 +1,16 @@
+# pnpm settings (pnpm 10+ reads these here, NOT from package.json's "pnpm"
+# field). sharp (Next.js's image optimizer) needs its post-install build
+# script — pnpm blocks dependency scripts by default, and in non-interactive
+# installs (Docker/CI) an unapproved-but-required build fails the install
+# outright (ERR_PNPM_IGNORED_BUILDS).
+#
+# `allowBuilds` (map) is the key pnpm 11.x honors — verified empirically
+# against pnpm 11.6.0: with only `onlyBuiltDependencies` set, the install
+# still fails; with `allowBuilds`, it passes. `onlyBuiltDependencies` is kept
+# for older-pnpm compatibility; it is silently ignored by 11.x.
+#
+# NOTE: the Dockerfile must COPY this file alongside package.json/lockfile
+# before `pnpm install`, or the approval is invisible in the container.
 allowBuilds:
   sharp: true
 onlyBuiltDependencies:

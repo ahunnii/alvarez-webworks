@@ -6,15 +6,18 @@ export function SiteFooter() {
   return (
     <footer className="border-t border-line-strong bg-dusk">
       <div className="mx-auto max-w-6xl px-5 py-12 md:px-8 md:py-16">
-        {/* top row: wordmark + contact squares */}
-        <div className="flex items-start justify-between gap-8 pb-8 border-b border-line">
+        {/* top row: wordmark + contact squares. Stacks on mobile — the
+            wordmark + two 80px squares don't fit side-by-side at phone
+            widths, and the previous shrink-0s pushed the wordmark
+            off-canvas instead of letting anything give. */}
+        <div className="flex flex-col gap-6 pb-8 border-b border-line sm:flex-row sm:items-start sm:justify-between sm:gap-8">
           {/* wordmark */}
-          <p className="font-display text-2xl font-semibold lowercase text-fg shrink-0">
+          <p className="font-display text-2xl font-semibold lowercase text-fg">
             alvarez webworks
           </p>
 
           {/* contact squares: phone + email */}
-          <div className="flex gap-3 shrink-0">
+          <div className="flex gap-3">
             {/* phone */}
             <a
               href={SITE.phoneHref}
@@ -62,10 +65,12 @@ export function SiteFooter() {
           </div>
         </div>
 
-        {/* bottom row: nav links + copyright */}
-        <div className="flex items-end justify-between gap-8 pt-8">
+        {/* bottom row: nav links + copyright. Stacks on mobile — the
+            copyright line previously carried shrink-0 in a nowrap-ish
+            flex row, which forced horizontal overflow on phones. */}
+        <div className="flex flex-col gap-4 pt-8 sm:flex-row sm:items-end sm:justify-between sm:gap-8">
           {/* footer nav */}
-          <nav aria-label="Footer" className="flex-1">
+          <nav aria-label="Footer" className="sm:flex-1">
             <ul className="flex flex-wrap gap-x-6 gap-y-2 font-mono text-xs font-medium letter-spacing tracking-wide uppercase">
               {[
                 ["/services", "Services"],
@@ -86,8 +91,8 @@ export function SiteFooter() {
             </ul>
           </nav>
 
-          {/* copyright */}
-          <p className="font-sans text-xs text-muted-2 text-right shrink-0">
+          {/* copyright — must be allowed to wrap/shrink on small screens */}
+          <p className="font-sans text-xs leading-relaxed text-muted-2 sm:text-right">
             © {new Date().getFullYear()} Alvarez Webworks LLC · {SITE.region}
           </p>
         </div>

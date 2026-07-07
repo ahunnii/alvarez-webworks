@@ -18,8 +18,11 @@ WORKDIR /app
 # slated for removal from future Node images.)
 RUN npm install -g corepack@latest && corepack enable
 
-# install deps first (own layer → cached until the lockfile changes)
-COPY package.json pnpm-lock.yaml ./
+# install deps first (own layer → cached until the lockfile changes).
+# pnpm-workspace.yaml MUST ride along: it carries onlyBuiltDependencies
+# (sharp's build-script approval) — without it, non-interactive installs
+# fail with ERR_PNPM_IGNORED_BUILDS.
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 RUN --mount=type=cache,id=pnpm-store,target=/root/.local/share/pnpm/store \
     pnpm install --frozen-lockfile
 

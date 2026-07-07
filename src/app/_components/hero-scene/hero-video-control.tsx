@@ -94,8 +94,22 @@ export function HeroVideoControl() {
   // (see the comment on wrapperRef's declaration above).
   useEffect(() => {
     const root = wrapperRef.current?.closest<HTMLElement>("[data-hero-root]");
-    videoRef.current =
+    const video =
       root?.querySelector<HTMLVideoElement>("[data-hero-video-el]") ?? null;
+    videoRef.current = video;
+    if (video) {
+      /* React never serializes the `muted` attribute into SSR HTML (it
+         only sets the DOM property during hydration — long-standing React
+         behavior). Mobile Safari inspects the ATTRIBUTE when deciding
+         whether an autoplaying video is allowed, so pre-hydration iOS
+         sees autoplay-without-muted and refuses to start — "the video
+         doesn't play at all on mobile". Re-assert both the property and
+         (via defaultMuted) the attribute BEFORE any play() call below;
+         the mount-time applyState() kick then succeeds as a muted
+         programmatic play, which iOS permits without a user gesture. */
+      video.defaultMuted = true;
+      video.muted = true;
+    }
     setMounted(true);
   }, []);
 
