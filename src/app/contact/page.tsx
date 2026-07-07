@@ -2,7 +2,7 @@ import { type Metadata } from "next";
 
 import { CONTACT, PAGE_ART, PAGE_STAGE_IMAGE, SHOTS, SITE } from "~/content";
 import { breadcrumbs } from "~/lib/schema";
-import { PageStage } from "../_components/page-stage";
+import { PageHero, PageStage } from "../_components/page-stage";
 import { BigCta } from "../_components/sections";
 import { ContactForm } from "../_components/contact-form";
 import { JsonLd } from "../_components/json-ld";
@@ -40,26 +40,25 @@ export default function ContactPage() {
             ]),
           ]}
         />
+        {/* kicker/h1/lede now render bottom-left of PageStage's
+            art-showcase band via PageHero. The dt/contact-info blocks
+            (phone, email, location line, photo) and the form follow
+            BELOW the band as the first over-scene content — both dt
+            labels stay text-body (same safer token the old inline
+            top-band fix used; see PageBottomBand's contrast comment in
+            page-stage.tsx for why bottom-left clears both floors —
+            though these labels now sit well past the band entirely,
+            over the scrolled/scrimmed backdrop, so they're doubly
+            safe). */}
+        <PageHero
+          kicker="Contact"
+          title={CONTACT.headline}
+          lede={CONTACT.sub}
+        />
         <section className="grain">
-          <div className="mx-auto grid max-w-6xl gap-12 px-5 pt-32 pb-16 md:grid-cols-2 md:px-8 md:pt-40 md:pb-20">
+          <div className="mx-auto grid max-w-6xl gap-12 px-5 pt-16 pb-16 md:grid-cols-2 md:px-8 md:pt-20 md:pb-20">
             <div>
-              <h1 className="font-display text-4xl font-semibold text-fg md:text-5xl">
-                {CONTACT.headline}
-              </h1>
-              <p className="mt-5 max-w-md text-lg leading-relaxed text-body">
-                {CONTACT.sub}
-              </p>
-
-              {/* Contrast fix: both dt labels below (phone + email) sit
-                  bare over the stage, inside PageStage's top band (this
-                  block starts right after the h1/sub, well within the
-                  band's first 40svh on any real viewport). The top band
-                  clears 4.5:1 for muted-2 with only a thin ~4.9:1 margin
-                  (see page-stage.tsx's contrast comment) — switched both
-                  dt labels from text-muted-2 to text-body (11.05:1
-                  opaque; ~8.2:1 over the top band's worst-case floor),
-                  same mono/tracked look, smallest safe change. */}
-              <dl className="mt-10 space-y-6">
+              <dl className="space-y-6">
                 <div>
                   <dt className="font-mono text-xs tracking-[0.16em] text-body uppercase">
                     {CONTACT.phoneLabel}

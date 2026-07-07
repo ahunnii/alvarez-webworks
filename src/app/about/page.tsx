@@ -7,7 +7,7 @@ import { BigCta } from "../_components/sections";
 import { JsonLd } from "../_components/json-ld";
 import { PhotoSlot } from "../_components/photo-slot";
 import { WhyAlvarez } from "../_components/why-alvarez";
-import { PageStage } from "../_components/page-stage";
+import { PageHero, PageStage } from "../_components/page-stage";
 
 export const metadata: Metadata = {
   title: "About Andrew — the Person Who Builds Your Website",
@@ -35,23 +35,16 @@ export default function AboutPage() {
             ]),
           ]}
         />
-        <section className="grain">
-          <div className="mx-auto max-w-6xl px-5 pt-32 pb-16 md:px-8 md:pt-40 md:pb-20">
-            {/* Contrast fix: .eyebrow (text-muted-2) sits bare over
-                PageStage's top band here (pt-32/pt-40, inside the
-                band's 40svh zone) — the band only clears 4.5:1 for
-                muted-2 with a thin ~4.9:1 margin (see page-stage.tsx),
-                risky right at the band's edge on short viewports.
-                Switched to text-body — same mono/tracked look, safer
-                token, smallest change. */}
-            <p className="font-mono text-[0.78rem] font-medium tracking-[0.18em] text-body uppercase">
-              About the owner (that&apos;s the whole staff)
-            </p>
-            <h1 className="font-display mt-3 max-w-2xl text-4xl font-semibold text-fg md:text-5xl">
-              {ABOUT.headline}
-            </h1>
-          </div>
-        </section>
+        {/* kicker/h1 now render bottom-left of PageStage's art-showcase
+            band via PageHero (text-body kicker — same safer token the
+            old inline eyebrow fix used; see PageBottomBand's contrast
+            comment in page-stage.tsx for why this position clears both
+            floors). about's own content (portrait card, WhyAlvarez)
+            follows below, unchanged. */}
+        <PageHero
+          kicker="About the owner (that's the whole staff)"
+          title={ABOUT.headline}
+        />
 
         <section className="mx-auto max-w-6xl px-5 py-20 md:px-8 md:py-28">
           <div className="card p-7 md:p-9">

@@ -803,7 +803,16 @@ h3 { font-size: clamp(1.4rem, 2.6vw, 1.75rem); }
     /* Reach full scrim by 60svh (was 90svh) so the dark backdrop is
        fully seated before the first post-hero heading is centered in
        the viewport — minimising any window where a bare fg heading
-       could sit over an under-scrimmed bright scene pixel. */
+       could sit over an under-scrimmed bright scene pixel.
+       2026-07 sanity check against PageStage's PAGE_HERO_BAND_SVH
+       (56svh, see page-stage.tsx): the flow section right after the
+       band starts filling the viewport almost immediately once the
+       band scrolls past, so the first content card doesn't reach
+       viewport-center until well past 60svh (worked example: 900px
+       viewport, 56svh band = 504px, plus a small section gap and half
+       a card's height centers around scrollY ~= 852px ~= 94.7svh) —
+       i.e. this range still finishes comfortably before that point,
+       same margin as before. No retune needed; left at 60svh. */
     animation-range: 0 60svh;
   }
 }

@@ -152,9 +152,62 @@ export function SiteHeader() {
 
           {/* desktop CTA */}
           <div className="hidden md:flex shrink-0">
-            <Link href="/contact" className="pill-btn-solid flex items-center gap-1">
-              Let&apos;s talk
-              <span aria-hidden="true">→</span>
+            <style>{`
+              .segmented-cta {
+                display: inline-flex;
+                align-items: stretch;
+                border-radius: 9999px;
+                border: 1px solid var(--line-strong);
+                background: transparent;
+                overflow: hidden;
+                transition: border-color 150ms ease, color 150ms ease;
+              }
+              .segmented-cta:hover,
+              .segmented-cta:focus-visible {
+                border-color: var(--accent);
+                color: var(--accent);
+              }
+              .segmented-cta-label {
+                display: flex;
+                align-items: center;
+                padding: 0.55rem 1.1rem;
+                font-family: var(--font-mono);
+                font-size: 0.72rem;
+                font-weight: 500;
+                letter-spacing: 0.08em;
+                text-transform: uppercase;
+                color: inherit;
+              }
+              .segmented-cta-divider {
+                width: 1px;
+                background-color: var(--line-strong);
+                transition: background-color 150ms ease;
+                align-self: stretch;
+              }
+              .segmented-cta:hover .segmented-cta-divider,
+              .segmented-cta:focus-visible .segmented-cta-divider {
+                background-color: var(--accent);
+              }
+              .segmented-cta-arrow {
+                display: flex;
+                align-items: center;
+                padding: 0 0.85rem;
+                color: inherit;
+                transition: transform 150ms ease;
+              }
+              @media (prefers-reduced-motion: reduce) {
+                .segmented-cta-arrow {
+                  transition: none;
+                }
+              }
+              .segmented-cta:hover .segmented-cta-arrow {
+                transform: translateX(2px);
+              }
+            `}</style>
+            <Link href="/contact" className="segmented-cta focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+              <span className="segmented-cta-label">Let&apos;s talk</span>
+              <span className="segmented-cta-divider" />
+              <span className="segmented-cta-arrow" aria-hidden="true">→</span>
             </Link>
           </div>
 
@@ -221,6 +274,18 @@ export function SiteHeader() {
             }
             .nav-overlay-link {
               animation: nav-link-rise 220ms ease-out both;
+            }
+            .segmented-cta-mobile {
+              transition: border-color 150ms ease, color 150ms ease;
+            }
+            .segmented-cta-mobile:hover,
+            .segmented-cta-mobile:focus-visible {
+              border-color: var(--accent);
+              color: var(--accent);
+            }
+            .segmented-cta-mobile:hover > span:nth-child(2),
+            .segmented-cta-mobile:focus-visible > span:nth-child(2) {
+              background-color: var(--accent);
             }
             @media (prefers-reduced-motion: reduce) {
               .nav-overlay,
@@ -298,10 +363,15 @@ export function SiteHeader() {
               >
                 <Link
                   href="/contact"
-                  className="pill-btn-solid flex w-full items-center justify-center gap-1 py-4 text-base"
+                  className="segmented-cta-mobile inline-flex w-full items-center justify-center rounded-full border border-line-strong bg-transparent overflow-hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                 >
-                  Let&apos;s talk
-                  <span aria-hidden="true">→</span>
+                  <span className="flex-1 flex items-center justify-center py-4 font-mono text-base uppercase tracking-wider text-fg">
+                    Let&apos;s talk
+                  </span>
+                  <span className="w-px h-12 bg-line-strong" />
+                  <span className="flex items-center justify-center px-4 py-4 text-fg text-base" aria-hidden="true">
+                    →
+                  </span>
                 </Link>
               </li>
             </ul>

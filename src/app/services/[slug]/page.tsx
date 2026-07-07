@@ -8,7 +8,7 @@ import { BigCta } from "../../_components/sections";
 import { JsonLd } from "../../_components/json-ld";
 import { Reveal } from "../../_components/reveal";
 import { PhotoSlot } from "../../_components/photo-slot";
-import { PageStage } from "../../_components/page-stage";
+import { PageHero, PageStage } from "../../_components/page-stage";
 
 type ServiceSlug = (typeof SERVICES)[number]["slug"];
 
@@ -68,23 +68,14 @@ export default async function ServiceDetailPage({
             ]),
           ]}
         />
+        {/* kicker/h1 now render bottom-left of PageStage's art-showcase
+            band via PageHero (text-body kicker — same safer token the
+            old inline eyebrow fix used, still correct here: see
+            PageBottomBand's contrast comment in page-stage.tsx for why
+            this position clears both floors). */}
+        <PageHero kicker={svc.code} title={svc.hero} />
         <section className="grain">
-          <div className="mx-auto max-w-6xl px-5 pt-32 pb-16 md:px-8 md:pt-40 md:pb-20">
-            {/* Contrast fix: .eyebrow is text-muted-2 (needs 4.5:1); this
-                sits bare over PageStage's top-band gradient, which only
-                clears 4.5:1 for muted-2 with a thin margin (~4.9:1) and
-                only within the band's first 40svh — risky for a label
-                that can land right at that edge on short viewports.
-                Switched to text-body (11.05:1 opaque; ~8.2:1 over the
-                top band's worst-case floor per page-stage.tsx's math) —
-                same mono/tracked styling, safer token, smallest change. */}
-            <p className="font-mono text-[0.78rem] font-medium tracking-[0.18em] text-body uppercase">
-              {svc.code}
-            </p>
-            <h1 className="font-display mt-3 max-w-2xl text-4xl font-semibold text-fg md:text-5xl">
-              {svc.hero}
-            </h1>
-
+          <div className="mx-auto max-w-6xl px-5 pt-16 pb-16 md:px-8 md:pt-20 md:pb-20">
             <PhotoSlot
               shot={shotFor[svc.slug]}
               className="aspect-[21/9] my-10"

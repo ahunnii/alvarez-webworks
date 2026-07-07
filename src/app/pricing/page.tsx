@@ -7,7 +7,7 @@ import { CountUp } from "../_components/count-up";
 import { BigCta } from "../_components/sections";
 import { JsonLd } from "../_components/json-ld";
 import { Reveal } from "../_components/reveal";
-import { PageStage } from "../_components/page-stage";
+import { PageHero, PageStage } from "../_components/page-stage";
 import { AffordabilityBlock } from "../_components/affordability";
 import { ProofSection } from "../_components/proof";
 
@@ -46,16 +46,14 @@ export default function PricingPage() {
             ]),
           ]}
         />
+        <PageHero
+          kicker="Pricing"
+          title="How much does a small business website cost?"
+          lede={PRICING.intro}
+        />
         <div className="grain">
-          <div className="mx-auto max-w-6xl px-5 pt-32 pb-16 md:px-8 md:pt-40 md:pb-20">
-            <h1 className="font-display max-w-2xl text-4xl font-semibold text-fg md:text-5xl">
-              How much does a small business website cost?
-            </h1>
-            <p className="mt-5 max-w-xl text-lg leading-relaxed text-body">
-              {PRICING.intro}
-            </p>
-
-            <div className="mt-14 grid gap-6 lg:grid-cols-3">
+          <div className="mx-auto max-w-6xl px-5 pt-16 pb-16 md:px-8 md:pt-20 md:pb-20">
+            <div className="grid gap-6 lg:grid-cols-3">
               {PRICING.tiers.map((t, i) => (
                 <Reveal key={t.name} delay={i * 80}>
                 <div

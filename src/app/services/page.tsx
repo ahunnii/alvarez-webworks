@@ -3,7 +3,7 @@ import Link from "next/link";
 
 import { PAGE_ART, PAGE_STAGE_IMAGE, SERVICES, SITE } from "~/content";
 import { breadcrumbs } from "~/lib/schema";
-import { PageStage } from "../_components/page-stage";
+import { PageHero, PageStage } from "../_components/page-stage";
 import { BigCta } from "../_components/sections";
 import { JsonLd } from "../_components/json-ld";
 import { Reveal } from "../_components/reveal";
@@ -44,13 +44,10 @@ export default function ServicesPage() {
             itemList,
           ]}
         />
+        <PageHero kicker="Services" title="What I can do for you" />
         <section className="grain">
-          <div className="mx-auto max-w-6xl px-5 pt-32 pb-16 md:px-8 md:pt-40 md:pb-20">
-            <h1 className="font-display max-w-2xl text-4xl font-semibold text-fg md:text-5xl">
-              What I can do for you
-            </h1>
-
-            <div className="mt-12 grid gap-6 sm:grid-cols-2">
+          <div className="mx-auto max-w-6xl px-5 pt-16 pb-16 md:px-8 md:pt-20 md:pb-20">
+            <div className="grid gap-6 sm:grid-cols-2">
               {SERVICES.map((s, i) => (
                 <Reveal key={s.slug} delay={i * 70}>
                   <Link
