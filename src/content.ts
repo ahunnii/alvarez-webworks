@@ -36,7 +36,7 @@ export const HERO = {
 export const TRUST_ROW = [
   { label: "You talk to", value: "the builder, always" },
   { label: "Pricing", value: "published ranges — your written quote is final" },
-  { label: "Reply time", value: "within one business day" },
+  { label: "Reply time", value: "by the next business day" },
 ] as const;
 
 /* ── Home page intro moment — one line, right under the hero ──
@@ -79,7 +79,9 @@ export const HOME = {
     facts: [
       { value: "One person", label: "Start to finish" },
       { value: "Published", label: "Prices, up front" },
-      { value: "< 1 day", label: "Reply time" },
+      /* "1 business day", not "< 1 day" — the short version has to stay
+         true on a Friday night. Kept to one line at mobile widths. */
+      { value: "1 business day", label: "Reply time" },
       { value: "You own it", label: "Site, domain, all of it" },
     ],
   },
@@ -632,8 +634,13 @@ export const FAQ_GENERAL = [
 
 export const CONTACT = {
   headline: "Let's talk about your business.",
-  sub: "Tell me what you're working on — or just call. You'll hear back from me, personally, within one business day.",
+  sub: "Tell me what you're working on — or just call. You'll hear back from me, personally, by the next business day.",
   phoneLabel: "Prefer to talk? Call or text",
+  /* Say the weekend part out loud. "One business day" is technically
+     true but nobody reads it that carefully at 9pm on a Friday, and a
+     promise people misread is a promise you break. */
+  hours:
+    "Call, text, or email — whatever's easiest. Either way you'll hear back by the next business day, so a Friday night message gets a Monday reply.",
   formNote:
     "This form comes straight to my inbox. No newsletter, no follow-up sequence — just me, replying.",
 } as const;

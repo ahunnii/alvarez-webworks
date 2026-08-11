@@ -46,8 +46,9 @@ export function ContactForm() {
           Thanks — it&apos;s in my inbox.
         </p>
         <p className="mt-2 leading-relaxed text-body">
-          You&apos;ll hear back from me personally within one business day —
-          usually much sooner.
+          You&apos;ll hear back from me personally by the next business day —
+          often much sooner. If you sent this over the weekend, that means
+          Monday.
         </p>
       </div>
     );

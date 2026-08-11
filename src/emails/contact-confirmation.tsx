@@ -22,13 +22,14 @@ export function ContactConfirmation({
   const firstName = name.split(" ")[0] ?? name;
 
   return (
-    <EmailLayout preview="Got your message — I'll reply within one business day.">
+    <EmailLayout preview="Got your message — I'll reply by the next business day.">
       <Text style={styles.eyebrow}>Message received</Text>
       <Text style={styles.heading}>Thanks, {firstName} — I got it.</Text>
 
       <Text style={{ ...styles.text, marginTop: "20px" }}>
         This is just the automatic “yes, it arrived” note. The real reply comes
-        from me personally, usually within one business day.
+        from me personally, by the next business day — if you sent this over the
+        weekend, that means Monday.
       </Text>
 
       <Text style={styles.text}>
@@ -36,7 +37,7 @@ export function ContactConfirmation({
         <Link href={SITE.phoneHref} style={styles.link}>
           {SITE.phone}
         </Link>
-        . You&apos;ll get me, not a call center.
+        . You&apos;ll get me, not a call center — same next-business-day rule.
       </Text>
 
       <Section

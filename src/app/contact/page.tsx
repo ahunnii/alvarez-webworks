@@ -11,7 +11,7 @@ import { PhotoSlot } from "../_components/photo-slot";
 export const metadata: Metadata = {
   title: "Contact Andrew — Frankenmuth Web Developer",
   description:
-    "Tell me what you're working on, or just call. You'll hear back from me, personally, within one business day — Frankenmuth & the Great Lakes Bay Region.",
+    "Tell me what you're working on, or just call. You'll hear back from me, personally, by the next business day — Frankenmuth & the Great Lakes Bay Region.",
   alternates: { canonical: "/contact" },
 };
 
@@ -88,7 +88,10 @@ export default function ContactPage() {
                 <div>
                   <p className="leading-relaxed text-body">
                     Based in Frankenmuth, Michigan — serving the Great Lakes Bay
-                    Region. Replies within one business day.
+                    Region.
+                  </p>
+                  <p className="mt-3 leading-relaxed text-body">
+                    {CONTACT.hours}
                   </p>
                 </div>
               </dl>
