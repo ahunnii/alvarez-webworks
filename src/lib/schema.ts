@@ -16,9 +16,7 @@ const GREAT_LAKES_BAY = "Great Lakes Bay Region";
 
 /**
  * ProfessionalService (LocalBusiness subtype) for the whole site.
- * SITE.phone is a known placeholder — TODO(Andrew): replace with
- * the real business number in src/content.ts; this builder just
- * reflects whatever SITE.phone currently holds.
+ * Contact facts flow from SITE in src/content.ts — edit them there.
  */
 export function professionalService(): JsonLdObject {
   return {
@@ -28,8 +26,6 @@ export function professionalService(): JsonLdObject {
     name: SITE.name,
     url: SITE.url,
     email: SITE.email,
-    // TODO(Andrew): SITE.phone is a placeholder (616) 555-0199 — flows
-    // straight from content.ts. Replace it there once you have a real number.
     telephone: SITE.phone,
     description: SITE.tagline,
     address: {

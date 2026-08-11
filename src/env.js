@@ -8,6 +8,20 @@ export const env = createEnv({
    */
   server: {
     NODE_ENV: z.enum(["development", "test", "production"]),
+
+    /** Resend API key — sends contact-form mail. https://resend.com/api-keys */
+    RESEND_API_KEY: z.string().min(1),
+    /** Where contact-form submissions land. */
+    CONTACT_TO_EMAIL: z.string().email().default("andrew@alvarezwebworks.com"),
+    /**
+     * Envelope sender. Must be on a domain verified in Resend — ours is
+     * notifications.alvarezwebworks.com. Replies are routed by Reply-To
+     * (the visitor's address), so this mailbox never needs to receive.
+     */
+    CONTACT_FROM_EMAIL: z
+      .string()
+      .min(1)
+      .default("Alvarez Webworks <hello@notifications.alvarezwebworks.com>"),
   },
 
   /**
@@ -25,6 +39,9 @@ export const env = createEnv({
    */
   runtimeEnv: {
     NODE_ENV: process.env.NODE_ENV,
+    RESEND_API_KEY: process.env.RESEND_API_KEY,
+    CONTACT_TO_EMAIL: process.env.CONTACT_TO_EMAIL,
+    CONTACT_FROM_EMAIL: process.env.CONTACT_FROM_EMAIL,
     // NEXT_PUBLIC_CLIENTVAR: process.env.NEXT_PUBLIC_CLIENTVAR,
   },
   /**

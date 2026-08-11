@@ -25,6 +25,8 @@ export function ContactForm() {
       phone: String(data.get("phone") ?? "").trim() || undefined,
       business: String(data.get("business") ?? "").trim() || undefined,
       message: String(data.get("message") ?? "").trim(),
+      // Honeypot — see the contact router. Left empty by real people.
+      company: String(data.get("company") ?? "").trim() || undefined,
     };
     if (!payload.name || !payload.email || payload.message.length < 10) {
       setClientError(
@@ -72,7 +74,7 @@ export function ContactForm() {
           <label htmlFor="cf-phone" className="mb-2 block font-semibold text-fg">
             Phone <span className="text-sm font-normal text-muted-2">(if you&apos;d rather talk)</span>
           </label>
-          <input id="cf-phone" name="phone" type="tel" autoComplete="tel" className="field" placeholder="(616) 555-0123" />
+          <input id="cf-phone" name="phone" type="tel" autoComplete="tel" className="field" placeholder="(989) 555-0123" />
         </div>
         <div>
           <label htmlFor="cf-business" className="mb-2 block font-semibold text-fg">
@@ -94,6 +96,14 @@ export function ContactForm() {
           className="field resize-y"
           placeholder="A few plain words is perfect: “I run a bakery, my website is ten years old, and nobody can find our catering menu.”"
         />
+      </div>
+
+      {/* Honeypot: positioned off-screen rather than display:none, which
+          the cruder bots know to skip. Hidden from assistive tech and
+          from the tab order, so nobody who matters ever meets it. */}
+      <div aria-hidden="true" className="absolute left-[-9999px] top-auto h-px w-px overflow-hidden">
+        <label htmlFor="cf-company">Company (leave this empty)</label>
+        <input id="cf-company" name="company" type="text" tabIndex={-1} autoComplete="off" />
       </div>
 
       <div aria-live="polite" className="min-h-6 text-[15px]">

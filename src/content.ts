@@ -7,11 +7,9 @@
 export const SITE = {
   name: "Alvarez Webworks",
   owner: "Andrew",
-  /* TODO: confirm this is the address you want published — a dedicated business inbox is fine too */
-  email: "dreamwalkerstudiosofficial@gmail.com",
-  /* TODO: replace with your real business number */
-  phone: "(616) 555-0199",
-  phoneHref: "tel:+16165550199",
+  email: "andrew@alvarezwebworks.com",
+  phone: "(989) 501-1800",
+  phoneHref: "tel:+19895011800",
   city: "Frankenmuth",
   region: "Great Lakes Bay Region, Michigan",
   areaServed: ["Frankenmuth", "Saginaw", "Bay City", "Midland", "Birch Run", "Vassar"],
