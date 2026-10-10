@@ -123,10 +123,11 @@ export const HOME = {
 } as const;
 
 /* ── Home work-grid items ─────────────────────────────────────
-   Six cards for the work grid, in display order — all real client
-   work, connected through the Center for Generative Justice. Each
+   Six cards for the work grid, in display order — all real work,
+   much of it through the Center for Generative Justice. Each
    carries its own gradient art (two CSS colors) and 1–2 tags. Tags
-   use the site's plain names. */
+   use the site's plain names. href: null marks a coming-soon card
+   (an unlaunched site with no detail page yet). */
 export const HOME_WORK = [
   {
     id: "happy-bamboo",
@@ -161,19 +162,19 @@ export const HOME_WORK = [
     placeholder: false,
   },
   {
-    id: "visual-noise",
-    title: "Visual Noise Detroit",
-    tags: ["CLIENT", "DETROIT-AREA"],
-    href: "/work/visual-noise",
-    art: ["#4a2f1f", "#c9824a"],
+    id: "cre8-salon",
+    title: "Cre8 Salon",
+    tags: ["CLIENT", "SOUTH LYON"],
+    href: "/work/cre8-salon",
+    art: ["#2a1f3a", "#7d4a9e"],
     placeholder: false,
   },
   {
-    id: "skinbar-vii",
-    title: "Skinbar VII",
+    id: "visual-noise",
+    title: "Visual Noise Detroit",
     tags: ["CLIENT", "DETROIT-AREA"],
-    href: "/work/skinbar-vii",
-    art: ["#3a2430", "#c97a94"],
+    href: null, // coming soon — see COMING_SOON
+    art: ["#4a2f1f", "#c9824a"],
     placeholder: false,
   },
 ] as const;
@@ -520,7 +521,7 @@ export const ABOUT = {
 export const WORK = {
   headline: "The work speaks plainly.",
   intro:
-    "Real client work, connected through the Center for Generative Justice — small businesses and platforms I've worked with. Below that, here's exactly what a project looks like from the inside.", // TODO(owner): rewrite with your own words once details are ready
+    "Real projects for real businesses — from a hair salon in South Lyon to platforms used in classrooms. A good part of my work comes through the Center for Generative Justice and its participants, and I take on other small businesses too. Below that, here's exactly what a project looks like from the inside.",
 
   walkthrough: [
     {
@@ -765,8 +766,9 @@ export const PAGE_STAGE_IMAGE: Record<
 } as const;
 
 /* ── Per-project detail pages (/work/[slug]) ─────────────────
-   Real client work, connected through the Center for Generative
-   Justice (generativejustice.org, Ron Eglash's group at U-M).
+   Launched work only — unlaunched client sites live in COMING_SOON
+   below. Much of it comes through the Center for Generative Justice
+   (generativejustice.org, Ron Eglash's group) and its participants.
 
    IMPORTANT — scope discipline: everything below states only what
    the owner (Andrew) has actually confirmed:
@@ -871,62 +873,6 @@ export const PROJECTS = [
     },
     liveUrl: "https://happy-bamboo.org",
     art: ["#1f3d2e", "#4a7d5c"],
-  },
-  {
-    slug: "visual-noise",
-    title: "Visual Noise Detroit",
-    tags: ["CLIENT", "DETROIT-AREA"],
-    kind: "client",
-    summary:
-      "A Detroit-area business I've worked with through the Center for Generative Justice.", // TODO(owner): rewrite with your own words
-    facts: [
-      { k: "Client", v: "Visual Noise Detroit" },
-      { k: "Location", v: "Detroit-area" },
-      { k: "Kind of work", v: "Client project" }, // TODO(owner): confirm
-      { k: "Through", v: "Center for Generative Justice" },
-      { k: "Stack", v: "TODO(owner)" },
-    ],
-    brief: [
-      "Full write-up coming soon.", // TODO(owner): fill in
-    ],
-    built: ["TODO(owner): fill in — what you actually worked on"],
-    results: [{ value: "—", suffix: "", label: "TODO(owner): fill in" }],
-    screens: [
-      { id: "home", label: "Homepage", art: ["#4a2f1f", "#c9824a"] },
-      { id: "screen-2", label: "Coming soon", art: ["#3d2618", "#a8693a"] },
-      { id: "screen-3", label: "Coming soon", art: ["#573822", "#d99257"] },
-    ],
-    beforeAfter: null, // TODO(confirm): before/after candidate if a rebuild is Andrew's work — leave unset until confirmed
-    liveUrl: null, // TODO(owner): add live URL
-    art: ["#4a2f1f", "#c9824a"],
-  },
-  {
-    slug: "skinbar-vii",
-    title: "Skinbar VII",
-    tags: ["CLIENT", "DETROIT-AREA"],
-    kind: "client",
-    summary:
-      "A Detroit-area business I've worked with through the Center for Generative Justice.", // TODO(owner): rewrite with your own words
-    facts: [
-      { k: "Client", v: "Skinbar VII" },
-      { k: "Location", v: "Detroit-area" },
-      { k: "Kind of work", v: "Client project" }, // TODO(owner): confirm
-      { k: "Through", v: "Center for Generative Justice" },
-      { k: "Stack", v: "TODO(owner)" },
-    ],
-    brief: [
-      "Full write-up coming soon.", // TODO(owner): fill in
-    ],
-    built: ["TODO(owner): fill in — what you actually worked on"],
-    results: [{ value: "—", suffix: "", label: "TODO(owner): fill in" }],
-    screens: [
-      { id: "home", label: "Homepage", art: ["#3a2430", "#c97a94"] },
-      { id: "screen-2", label: "Coming soon", art: ["#2f1d27", "#a8607a"] },
-      { id: "screen-3", label: "Coming soon", art: ["#44293a", "#d992a8"] },
-    ],
-    beforeAfter: null,
-    liveUrl: null, // TODO(owner): add live URL — site's SSL cert has also been reported expired, re-check before publishing
-    art: ["#3a2430", "#c97a94"],
   },
   {
     slug: "cre8-salon",
@@ -1216,34 +1162,54 @@ export const PROJECTS = [
     liveUrl: "https://csdt.org",
     art: ["#2a1f3a", "#7d4a6e"],
   },
-  {
-    slug: "generative-justice",
-    title: "Center for Generative Justice",
-    tags: ["CLIENT", "RESEARCH"],
-    kind: "client",
-    summary:
-      "The research center I've worked with, and through which I've met the other clients on this page.", // TODO(owner): rewrite with your own words
-    facts: [
-      { k: "Client", v: "Center for Generative Justice" },
-      { k: "Location", v: "TODO(owner)" },
-      { k: "Kind of work", v: "Client project" }, // TODO(owner): confirm — reconcile with the fact the site is already live
-      { k: "Through", v: "Center for Generative Justice" },
-      { k: "Stack", v: "TODO(owner)" },
-    ],
-    brief: [
-      "Full write-up coming soon.", // TODO(owner): fill in
-    ],
-    built: ["TODO(owner): fill in — what you actually worked on"],
-    results: [{ value: "—", suffix: "", label: "TODO(owner): fill in" }],
-    screens: [
-      { id: "home", label: "Homepage", art: ["#2b2140", "#6e3b5c"] },
-      { id: "screen-2", label: "Coming soon", art: ["#241d3c", "#4a3960"] },
-      { id: "screen-3", label: "Coming soon", art: ["#2b2140", "#5c3a52"] },
-    ],
-    beforeAfter: null,
-    liveUrl: null, // TODO(owner): add live URL
-    art: ["#2b2140", "#6e3b5c"],
-  },
 ] as const;
 
 export type Project = (typeof PROJECTS)[number];
+
+/* ── Coming soon ──────────────────────────────────────────────
+   Client sites that are built or underway but not launched yet —
+   the owners aren't ready to go live, or their SimplePress store
+   isn't connected to their domain yet. They show as non-clickable
+   "coming soon" cards under "In the works" on /work (Visual Noise
+   also on the homepage grid) and have no detail page. When one launches, move it into PROJECTS with a full
+   write-up (see WORK-CONTENT-WORKSHEET.md).
+     - Skinbar VII: its old site's SSL cert was reported expired —
+       re-check before publishing any live URL. */
+export const COMING_SOON = [
+  {
+    id: "visual-noise",
+    title: "Visual Noise Detroit",
+    tags: ["CLIENT", "DETROIT-AREA"],
+    art: ["#4a2f1f", "#c9824a"],
+  },
+  {
+    id: "skinbar-vii",
+    title: "Skinbar VII",
+    tags: ["CLIENT", "DETROIT-AREA"],
+    art: ["#3a2430", "#c97a94"],
+  },
+  {
+    id: "pinkart",
+    title: "PinkArt",
+    tags: ["CLIENT", "DETROIT-AREA"],
+    art: ["#3d1f33", "#c95a9a"],
+  },
+  {
+    id: "dream-your-theme",
+    title: "Dream Your Theme",
+    tags: ["CLIENT"],
+    art: ["#2e2140", "#b08a3e"],
+  },
+  {
+    id: "olive-mode-boutique",
+    title: "Olive Mode Boutique",
+    tags: ["CLIENT", "DETROIT-AREA"],
+    art: ["#2f3320", "#8a9a4a"],
+  },
+  {
+    id: "unique-monique",
+    title: "Unique Monique Home Essentials",
+    tags: ["CLIENT"],
+    art: ["#3b2626", "#c98a6e"],
+  },
+] as const;

@@ -43,7 +43,7 @@ Frankenmuth, Saginaw, Bay City, Midland, Birch Run, Vassar, and the wider Great 
 - /services/get-found: Getting found on Google — profile, search-matched pages, reviews, plain-English reporting.
 - /services/care-plan: Ongoing care plans — updates, backups, security, small monthly changes.
 - /pricing: Published pricing ranges, the Care Plan, and the Community Door affordability options.
-- /work: Current work, including the Generative Justice nonprofit build in progress, plus labeled concept builds.
+- /work: Real client projects — small-business websites and platforms Andrew has built and maintains, many through the Center for Generative Justice and its participants.
 - /about: About Andrew, Alvarez Webworks, and the Elvira & Bernard name story.
 - /contact: Contact form, phone, and email.
 

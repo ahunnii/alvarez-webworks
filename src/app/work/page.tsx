@@ -1,6 +1,13 @@
 import { type Metadata } from "next";
 
-import { PAGE_ART, PAGE_STAGE_IMAGE, PROJECTS, SITE, WORK } from "~/content";
+import {
+  COMING_SOON,
+  PAGE_ART,
+  PAGE_STAGE_IMAGE,
+  PROJECTS,
+  SITE,
+  WORK,
+} from "~/content";
 import { breadcrumbs } from "~/lib/schema";
 import { PageHero, PageStage } from "../_components/page-stage";
 import { BigCta } from "../_components/sections";
@@ -11,7 +18,7 @@ import { coverForSlug, ProjectCard } from "../_components/project/project-card";
 export const metadata: Metadata = {
   title: "Our Work — Real Client Projects",
   description:
-    "Real client work — small businesses and platforms I've worked with through the Center for Generative Justice.",
+    "Real projects for real businesses — websites and platforms I've built and still maintain, many through the Center for Generative Justice and its participants.",
   alternates: { canonical: "/work" },
 };
 
@@ -35,7 +42,7 @@ export default function WorkPage() {
         <PageHero kicker="Work" title={WORK.headline} lede={WORK.intro} />
         <section className="grain">
           <div className="mx-auto max-w-6xl px-5 pt-16 pb-16 md:px-8 md:pt-20 md:pb-20">
-          {/* project grid — every PROJECTS entry now has its own detail
+          {/* project grid — every PROJECTS entry has its own detail
               page at /work/[slug] (chips, facts, brief, etc.); this grid
               is the front door to those pages, same card treatment as
               the homepage WorkGrid. */}
@@ -52,6 +59,32 @@ export default function WorkPage() {
                     tags={p.tags}
                     art={p.art}
                     cover={coverForSlug(p.slug)}
+                  />
+                </Reveal>
+              ))}
+            </div>
+          </div>
+
+          {/* in the works — COMING_SOON sites: built or underway, not
+              launched yet. Non-clickable cards with an empty dashed
+              frame (see project-card.tsx). */}
+          <div className="mt-16">
+            <h2 className="font-display text-2xl font-semibold text-fg md:text-3xl">
+              In the works
+            </h2>
+            <p className="mt-3 max-w-2xl text-body">
+              Sites I'm building right now. Each one gets a full write-up
+              here once it launches.
+            </p>
+            <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {COMING_SOON.map((c, i) => (
+                <Reveal key={c.id} delay={(i % 3) * 80}>
+                  <ProjectCard
+                    href={null}
+                    title={c.title}
+                    tags={c.tags}
+                    art={c.art}
+                    cover={null}
                   />
                 </Reveal>
               ))}
