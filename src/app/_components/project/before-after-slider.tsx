@@ -23,6 +23,11 @@ import { useId, useRef, useState } from "react";
    BEFORE / AFTER .chip labels are pinned in opposite corners
    (from the `labels` prop, default ["Before","After"]).
 
+   Real screenshots: pass `beforeSrc` / `afterSrc` (16/10 shots,
+   e.g. 1440×900) and each panel renders the image top-aligned in
+   place of its colour skeleton; `alts` describes them. Without
+   them the art-directed panels above render as before.
+
    No-JS: server-renders at a 50/50 split (the range's SSR value)
    with both panels composed and the divider centred; degrades to
    a static half-and-half comparison. Reduced motion: tracking is
@@ -34,10 +39,16 @@ export function BeforeAfterSlider({
   before,
   after,
   labels,
+  beforeSrc,
+  afterSrc,
+  alts,
 }: {
   before: readonly [string, string];
   after: readonly [string, string];
   labels?: readonly [string, string];
+  beforeSrc?: string;
+  afterSrc?: string;
+  alts?: readonly [string, string];
 }) {
   const [pct, setPct] = useState(50);
   const stageRef = useRef<HTMLDivElement>(null);
@@ -75,7 +86,11 @@ export function BeforeAfterSlider({
       >
         {/* AFTER — the base layer, full width, clean/calm */}
         <div className="ba-panel">
-          <AfterArt art={after} />
+          {afterSrc ? (
+            <PanelImage src={afterSrc} alt={alts?.[1] ?? ""} />
+          ) : (
+            <AfterArt art={after} />
+          )}
         </div>
 
         {/* BEFORE — top layer, revealed via clip-path so the art keeps
@@ -84,7 +99,11 @@ export function BeforeAfterSlider({
           className="ba-panel ba-before"
           style={{ clipPath: `inset(0 ${100 - pct}% 0 0)` }}
         >
-          <BeforeArt art={before} />
+          {beforeSrc ? (
+            <PanelImage src={beforeSrc} alt={alts?.[0] ?? ""} />
+          ) : (
+            <BeforeArt art={before} />
+          )}
         </div>
 
         {/* corner chips */}
@@ -139,6 +158,16 @@ export function BeforeAfterSlider({
           position: absolute;
           inset: 0;
           height: 100%;
+        }
+        .ba-slider .ba-img {
+          position: absolute;
+          inset: 0;
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          object-position: top;
+          pointer-events: none;
+          -webkit-user-drag: none;
         }
         .ba-slider .ba-divider {
           position: absolute;
@@ -235,6 +264,22 @@ export function BeforeAfterSlider({
         }
       `}</style>
     </div>
+  );
+}
+
+/* A real screenshot filling the panel. draggable={false} so a
+   pointer-drag moves the divider instead of picking up the image. */
+function PanelImage({ src, alt }: { src: string; alt: string }) {
+  return (
+    <img
+      src={src}
+      alt={alt}
+      width={1440}
+      height={900}
+      loading="lazy"
+      draggable={false}
+      className="ba-img"
+    />
   );
 }
 

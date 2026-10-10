@@ -12,6 +12,7 @@ import {
   TRUST_ROW,
 } from "~/content";
 import { Reveal } from "./reveal";
+import { coverForSlug, ProjectCard } from "./project/project-card";
 
 /* ─────────────────────────────────────────────────────────
    Homepage sections — rebuilt in the "thin-outlined on near-black"
@@ -85,28 +86,38 @@ export function IntroCard() {
   return (
     <div className="mx-auto max-w-3xl px-5 md:px-8">
       <Reveal>
-        {/* relative wrapper so the portrait can overlap the top-right
-            border; pt gives the illustration room to hang over. */}
-        <div className="relative">
-          {/* illustrated portrait — sits on the top-right edge,
-              overlapping the card border, bottom edge flush with the
-              card's top padding so the cutoff waist is hidden behind
-              the panel. Hidden on the narrowest phones where it would
-              crowd the text. */}
+        {/* Phone: an in-flow illustration sits above the card, right-aligned
+            and inset from the edge. The negative bottom margin pulls the
+            card up over its lower half — the card-outline's translucent
+            backdrop paints over the cutoff waist and hides it. Only shown
+            below the sm breakpoint; the sm+ version below takes over there. */}
+        <img
+          src="/illustrations/andrew.webp"
+          alt="Illustrated portrait of Andrew holding his dog"
+          width={640}
+          height={1050}
+          loading="lazy"
+          className="pointer-events-none ml-auto -mb-14 mr-6 w-24 [filter:drop-shadow(0_10px_24px_rgba(0,0,0,0.45))] sm:hidden"
+        />
+        <div className="card-outline px-6 py-8 md:px-10 md:py-10">
+          {/* sm+: the illustration floats inside the card so the text
+              column wraps around it at any width, instead of running
+              underneath a separately-positioned image. Negative top/right
+              margins pull it up and out to recreate the "hanging over the
+              top-right border" look without absolute positioning; ml/mb
+              keep wrapped text from touching it. */}
           <img
             src="/illustrations/andrew.webp"
             alt="Illustrated portrait of Andrew holding his dog"
             width={640}
             height={1050}
             loading="lazy"
-            className="pointer-events-none absolute -top-24 right-2 z-10 hidden w-32 [filter:drop-shadow(0_10px_24px_rgba(0,0,0,0.45))] sm:block md:right-6 md:w-36"
+            className="pointer-events-none float-right hidden -mt-32 -mr-4 mb-2 ml-4 w-32 [filter:drop-shadow(0_10px_24px_rgba(0,0,0,0.45))] sm:block md:-mt-36 md:w-36"
           />
-          <div className="card-outline px-6 py-8 md:px-10 md:py-10">
-            <div className="max-w-xl space-y-4 text-[15px] leading-relaxed text-body md:text-base">
-              {HOME.intro.paragraphs.map((p, i) => (
-                <p key={i}>{p}</p>
-              ))}
-            </div>
+          <div className="max-w-xl space-y-4 text-[15px] leading-relaxed text-body md:text-base">
+            {HOME.intro.paragraphs.map((p, i) => (
+              <p key={i}>{p}</p>
+            ))}
           </div>
         </div>
       </Reveal>
@@ -142,10 +153,9 @@ export function StatementBand() {
 
 /* ═══════════════════════════════════════════════════════════
    3 · WORK GRID — heading + SEE ALL pill, then six image cards
-   (3×2 desktop, 1-col mobile). Each card is a real link with a
-   gradient placeholder art, 1–2 chip-on-image tags, bold title over
-   a bottom gradient. Sourced from HOME_WORK (real client + concepts,
-   padded with clearly-marked placeholders).
+   (3×2 desktop, 1-col mobile), drawn by the shared ProjectCard.
+   Sourced from HOME_WORK; each card's cover screenshot comes from
+   the matching PROJECTS entry (HOME_WORK id === project slug).
    ═══════════════════════════════════════════════════════════ */
 export function WorkGrid() {
   return (
@@ -162,35 +172,13 @@ export function WorkGrid() {
       <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {HOME_WORK.map((item, i) => (
           <Reveal key={item.id} delay={(i % 3) * 80}>
-            <Link
+            <ProjectCard
               href={item.href}
-              className="card-outline card-outline-hover group block overflow-hidden no-underline"
-            >
-              {/* art — gradient placeholder, 4:3, with tags + title over
-                  a bottom scrim. Decorative; the title carries meaning. */}
-              <div
-                className="relative aspect-[4/3] w-full"
-                style={{
-                  backgroundImage: `linear-gradient(135deg, ${item.art[0]}, ${item.art[1]})`,
-                }}
-                aria-hidden="true"
-              >
-                {/* tags top-left */}
-                <div className="absolute top-3 left-3 flex flex-wrap gap-1.5">
-                  {item.tags.map((t) => (
-                    <span key={t} className="chip chip-on-image">
-                      {t}
-                    </span>
-                  ))}
-                </div>
-                {/* bottom gradient for title legibility */}
-                <div className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-black/70 to-transparent" />
-                {/* title bottom-left */}
-                <h3 className="absolute bottom-3 left-4 right-4 font-display text-lg font-semibold text-fg group-hover:text-accent md:text-xl">
-                  {item.title}
-                </h3>
-              </div>
-            </Link>
+              title={item.title}
+              tags={item.tags}
+              art={item.art}
+              cover={coverForSlug(item.id)}
+            />
           </Reveal>
         ))}
       </div>

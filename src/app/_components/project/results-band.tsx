@@ -69,6 +69,9 @@ function parseStat(
   if (!m) return null;
   const prefix = m[1] ?? "";
   const digits = m[2] ?? "";
+  // A year ("2023") isn't a quantity: counting up to it is silly, and
+  // toLocaleString would render it as "2,023". Show it as-is.
+  if (/^(19|20)\d\d$/.test(digits)) return null;
   const tail = m[3] ?? "";
   const frac = digits.split(".")[1];
   const decimals = frac ? frac.length : 0;

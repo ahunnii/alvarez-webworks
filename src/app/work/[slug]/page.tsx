@@ -61,16 +61,22 @@ export default async function ProjectDetailPage({
   const project = PROJECTS.find((p) => p.slug === slug);
   if (!project) notFound();
 
-  /* Every current entry has beforeAfter: null, so `as const` collapses
-     the field's inferred type to the literal `null` — TypeScript then
-     (correctly) can't narrow a non-null shape out of it. This local
-     widens it back to the shape before-after-slider.tsx expects, so
-     the section activates cleanly the moment a real pair lands in
-     content.ts, without scattering casts through the JSX below. */
+  /* Most entries have beforeAfter: null and only some carry the
+     optional screenshot fields, so the `as const` union is awkward to
+     narrow. This local widens it to the shape before-after-slider.tsx
+     expects, without scattering casts through the JSX below. */
   const beforeAfter = project.beforeAfter as unknown as {
     before: readonly [string, string];
     after: readonly [string, string];
+    beforeSrc?: string;
+    afterSrc?: string;
+    alts?: readonly [string, string];
+    labels?: readonly [string, string];
+    caption?: string;
   } | null;
+  /* liveUrl is null for most entries — same literal-collapse as above. */
+  const liveUrl = project.liveUrl as string | null;
+  const liveHost = liveUrl ? new URL(liveUrl).host : null;
 
   return (
     <>
@@ -127,18 +133,15 @@ export default async function ProjectDetailPage({
               </h2>
               <div className="mt-8">
                 <Reveal>
-                  <DeviceGallery screens={project.screens} />
+                  <DeviceGallery screens={project.screens} host={liveHost} />
                 </Reveal>
               </div>
             </div>
 
             {/* Draggable before/after comparison (keyboard: the divider
-                is a native range input — before-after-slider.tsx). Every
-                current project has beforeAfter: null (no confirmed
-                before/after pair yet), so this section doesn't render
-                for anyone today — kept generic so it activates cleanly
-                the moment a real pair is added to content.ts (see the
-                `beforeAfter` local above). */}
+                is a native range input — before-after-slider.tsx). Only
+                renders for projects with a confirmed before/after pair
+                in content.ts (see the `beforeAfter` local above). */}
             {beforeAfter && (
               <div className="mt-14">
                 <h2 className="font-display text-2xl font-semibold text-fg md:text-3xl">
@@ -149,9 +152,17 @@ export default async function ProjectDetailPage({
                     <BeforeAfterSlider
                       before={beforeAfter.before}
                       after={beforeAfter.after}
-                      labels={["Before", "After"]}
+                      beforeSrc={beforeAfter.beforeSrc}
+                      afterSrc={beforeAfter.afterSrc}
+                      alts={beforeAfter.alts}
+                      labels={beforeAfter.labels ?? ["Before", "After"]}
                     />
                   </Reveal>
+                  {beforeAfter.caption && (
+                    <p className="mt-4 text-sm text-muted-2">
+                      {beforeAfter.caption}
+                    </p>
+                  )}
                 </div>
               </div>
             )}

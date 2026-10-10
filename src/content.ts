@@ -12,7 +12,14 @@ export const SITE = {
   phoneHref: "tel:+19895011800",
   city: "Frankenmuth",
   region: "Great Lakes Bay Region, Michigan",
-  areaServed: ["Frankenmuth", "Saginaw", "Bay City", "Midland", "Birch Run", "Vassar"],
+  areaServed: [
+    "Frankenmuth",
+    "Saginaw",
+    "Bay City",
+    "Midland",
+    "Birch Run",
+    "Vassar",
+  ],
   url: "https://alvarezwebworks.com",
   tagline: "Websites for small businesses, built by a real person.",
 } as const;
@@ -180,7 +187,8 @@ export const WHY = {
     "They're the hardest-working people I've ever known. When it came time to name this business, I didn't want a made-up word or my own name on the door. I took theirs — because I want their work ethic in everything I build, and in every person I build it for.",
     "That's the whole promise, really. Your business gets the kind of care Elvira and Bernard would recognize as work done right.",
   ],
-  pullQuote: "I took their name because I want their work ethic in everything I build.",
+  pullQuote:
+    "I took their name because I want their work ethic in everything I build.",
   teaser: {
     line: "This business is named after my grandparents, Elvira and Bernard — the hardest-working people I've ever known.",
     cta: "Read the story",
@@ -726,7 +734,10 @@ export type StageImage = { src: string; alt: string };
                           summer-dusk so the detail pages read as a
                           related-but-different room, same rationale
                           PAGE_ART used for reusing SERVICES' gradient) */
-export const PAGE_STAGE_IMAGE: Record<keyof typeof PAGE_ART | "servicesDetail", StageImage> = {
+export const PAGE_STAGE_IMAGE: Record<
+  keyof typeof PAGE_ART | "servicesDetail",
+  StageImage
+> = {
   services: {
     src: "/illustrations/summer-dusk.jpg",
     alt: "",
@@ -771,6 +782,9 @@ export const PAGE_STAGE_IMAGE: Record<keyof typeof PAGE_ART | "servicesDetail", 
        add researched facts, names, or numbers here — short, honest
        placeholder copy is correct and intentional, not a gap to
        fill from outside research.
+     - Exceptions: Happy Bamboo and Artisanal Futures are filled in
+       from Andrew's own answers (Oct 2026), plus what their live sites
+       (and Happy Bamboo's archived old domain) publicly show.
 
    kind: "client" | "platform" | "legacy" — feeds the disclaimer
    logic in work/[slug]/page.tsx (unconfirmed-scope note vs. none). */
@@ -781,30 +795,80 @@ export const PROJECTS = [
     tags: ["CLIENT", "DETROIT-AREA"],
     kind: "client",
     summary:
-      "A Detroit-area business I've worked with through the Center for Generative Justice.", // TODO(owner): rewrite with your own words
+      "Happy Bamboo sells bamboo toilet tissue out of Detroit. I moved her shop from WordPress to SimplePress, the storefront platform I built, and I still help her run it.",
     facts: [
       { k: "Client", v: "Happy Bamboo" },
-      { k: "Location", v: "Detroit-area" },
-      { k: "Kind of work", v: "Client project" }, // TODO(owner): confirm
-      { k: "Through", v: "Center for Generative Justice" },
-      { k: "Stack", v: "TODO(owner)" },
+      { k: "Location", v: "Detroit, Michigan" },
+      { k: "Kind of work", v: "Store build + ongoing support" },
+      { k: "Through", v: "Artisanal Futures · Center for Generative Justice" },
+      { k: "Stack", v: "SimplePress, my storefront platform · Stripe payments" },
     ],
     brief: [
-      "Full write-up coming soon.", // TODO(owner): fill in
+      "Happy Bamboo is a Detroit business selling 100% bamboo, tree-free toilet tissue, with plans to grow into other bamboo household products. Online, it started as Zaire's Visions — first a one-page GoDaddy site with a contact form, then a WordPress site that never seemed to get finished. She was always still building it, and neither one could take an order.",
+      "She's a participant in Artisanal Futures, which is how we met in March 2026. She needed a shop that was simply done — products, checkout, policies — and something she could keep up herself without calling me for every change.",
     ],
     built: [
-      "TODO(owner): fill in — what you actually worked on",
+      "Set up her shop on SimplePress, the storefront platform I built for Artisanal Futures and Center for Generative Justice participants",
+      "Designed the storefront — homepage, about, blog, and contact pages",
+      "Listed her product line and pricing, from 12-roll packs to the 144-roll value pack",
+      "Connected Stripe so customers can check out and pay online",
+      "Set up her shipping, refund, privacy, and terms pages",
+      "Ran hands-on sessions to refine the shop together, and taught her to make changes on her own",
     ],
+    /* Years live in the labels on purpose: a value like "Apr 2026"
+       would be parsed as a count-up number and render as "2,026". */
     results: [
-      { value: "—", suffix: "", label: "TODO(owner): fill in" },
+      { value: "Zero → live", suffix: "", label: "Online orders" },
+      { value: "March", suffix: "", label: "First meeting, 2026" },
+      { value: "April", suffix: "", label: "Store launched, 2026" },
+      { value: "May", suffix: "", label: "First online sale, 2026" },
     ],
     screens: [
-      { id: "home", label: "Homepage", art: ["#1f3d2e", "#4a7d5c"] },
-      { id: "screen-2", label: "Coming soon", art: ["#1a3428", "#3d6b4d"] },
-      { id: "screen-3", label: "Coming soon", art: ["#234433", "#568e68"] },
+      {
+        id: "home",
+        label: "Homepage",
+        art: ["#1f3d2e", "#4a7d5c"],
+        path: "",
+        src: "/work/happy-bamboo/home.jpg",
+        phoneSrc: "/work/happy-bamboo/home-phone.jpg",
+        alt: "Happy Bamboo storefront homepage",
+      },
+      {
+        id: "shop",
+        label: "Shop",
+        art: ["#1a3428", "#3d6b4d"],
+        path: "shop",
+        src: "/work/happy-bamboo/shop.jpg",
+        phoneSrc: "/work/happy-bamboo/shop-phone.jpg",
+        alt: "Happy Bamboo shop page listing toilet tissue packs",
+      },
+      {
+        id: "product",
+        label: "Product page",
+        art: ["#234433", "#568e68"],
+        path: "shop/happy-bamboo-toilet-tissue-24-rolls",
+        src: "/work/happy-bamboo/product.jpg",
+        phoneSrc: "/work/happy-bamboo/product-phone.jpg",
+        alt: "Happy Bamboo product page for the 24-roll toilet tissue pack",
+      },
     ],
-    beforeAfter: null,
-    liveUrl: null, // TODO(owner): add live URL
+    /* The "before" is the only archived version of the old domain
+       (GoDaddy one-pager, Wayback Machine, April 2025) — the WordPress
+       site that followed was never archived, and the caption says so. */
+    beforeAfter: {
+      before: ["#3a3a3a", "#8a8a8a"],
+      after: ["#1f3d2e", "#4a7d5c"],
+      beforeSrc: "/work/happy-bamboo/before.jpg",
+      afterSrc: "/work/happy-bamboo/after.jpg",
+      alts: [
+        "Zaire's Visions one-page GoDaddy site, April 2025",
+        "Happy Bamboo storefront homepage today",
+      ],
+      labels: ["Before · Apr 2025", "After · today"],
+      caption:
+        "Before: zairesvisions.org as archived by the Wayback Machine, April 2025. The WordPress version that followed wasn't archived.",
+    },
+    liveUrl: "https://happy-bamboo.org",
     art: ["#1f3d2e", "#4a7d5c"],
   },
   {
@@ -824,12 +888,8 @@ export const PROJECTS = [
     brief: [
       "Full write-up coming soon.", // TODO(owner): fill in
     ],
-    built: [
-      "TODO(owner): fill in — what you actually worked on",
-    ],
-    results: [
-      { value: "—", suffix: "", label: "TODO(owner): fill in" },
-    ],
+    built: ["TODO(owner): fill in — what you actually worked on"],
+    results: [{ value: "—", suffix: "", label: "TODO(owner): fill in" }],
     screens: [
       { id: "home", label: "Homepage", art: ["#4a2f1f", "#c9824a"] },
       { id: "screen-2", label: "Coming soon", art: ["#3d2618", "#a8693a"] },
@@ -856,12 +916,8 @@ export const PROJECTS = [
     brief: [
       "Full write-up coming soon.", // TODO(owner): fill in
     ],
-    built: [
-      "TODO(owner): fill in — what you actually worked on",
-    ],
-    results: [
-      { value: "—", suffix: "", label: "TODO(owner): fill in" },
-    ],
+    built: ["TODO(owner): fill in — what you actually worked on"],
+    results: [{ value: "—", suffix: "", label: "TODO(owner): fill in" }],
     screens: [
       { id: "home", label: "Homepage", art: ["#3a2430", "#c97a94"] },
       { id: "screen-2", label: "Coming soon", art: ["#2f1d27", "#a8607a"] },
@@ -888,12 +944,8 @@ export const PROJECTS = [
     brief: [
       "Full write-up coming soon.", // TODO(owner): fill in
     ],
-    built: [
-      "TODO(owner): fill in — what you actually worked on",
-    ],
-    results: [
-      { value: "—", suffix: "", label: "TODO(owner): fill in" },
-    ],
+    built: ["TODO(owner): fill in — what you actually worked on"],
+    results: [{ value: "—", suffix: "", label: "TODO(owner): fill in" }],
     screens: [
       { id: "home", label: "Homepage", art: ["#2a1f3a", "#7d4a9e"] },
       { id: "screen-2", label: "Coming soon", art: ["#22182f", "#623a7d"] },
@@ -909,30 +961,74 @@ export const PROJECTS = [
     tags: ["PLATFORM", "DETROIT-AREA"],
     kind: "platform",
     summary:
-      "A platform I've worked on through the Center for Generative Justice.", // TODO(owner): rewrite with your own words
+      "Artisanal Futures is a free marketplace and toolkit for Detroit's worker-owned and small businesses. I designed and built the whole platform from scratch, and I still maintain it.",
     facts: [
-      { k: "Client", v: "Artisanal Futures" },
-      { k: "Location", v: "Detroit-area" },
-      { k: "Kind of work", v: "Platform" },
+      { k: "Project", v: "Artisanal Futures" },
+      { k: "Location", v: "Detroit, Michigan" },
+      { k: "Kind of work", v: "Platform — designed and built solo" },
       { k: "Through", v: "Center for Generative Justice" },
-      { k: "Stack", v: "TODO(owner)" },
+      { k: "Stack", v: "Custom web app, built from scratch (Next.js)" },
     ],
     brief: [
-      "Full write-up coming soon.", // TODO(owner): fill in
+      "Artisanal Futures comes out of the Center for Generative Justice. The idea is a community-based economy — one that returns value to the people who make things, instead of to big platforms that take a cut of every sale.",
+      "That needed a home online for Detroit's small and worker-owned businesses: somewhere customers could find their shops, products, and services, and somewhere artisans could share tools and knowledge with each other. And it had to stay free. The platform charges no fees and handles no transactions — buyers go straight to each artisan's own site.",
+      "There was nothing to start from, so I designed and built it from the ground up, launched it in 2023, and I've kept it running and growing since.",
     ],
     built: [
-      "TODO(owner): fill in — what you contributed, as collaboration, not sole authorship",
+      "Designed and built the whole platform myself, from the first sketch to launch",
+      "Built the marketplace — a searchable directory of shops, artisan profiles, and products and services by category",
+      "Built invite-code onboarding, so artisans can bring in other artisans and set up their own profiles",
+      "Built community forums where members post, comment, and start their own communities",
+      "Built free tools for artisans, like a Shop Rate Calculator for pricing their work",
+      "Built SimplePress, a storefront platform for members who need their own online shop",
     ],
     results: [
-      { value: "—", suffix: "", label: "TODO(owner): fill in — platform reach, if any, credited to the platform" },
+      { value: "33", suffix: "", label: "Members in the directory, Oct 2026" },
+      { value: "$0", suffix: "", label: "Fees charged to artisans" },
+      { value: "2023", suffix: "", label: "Live since — still maintained" },
+      { value: "Solo", suffix: "", label: "Design and code" },
     ],
     screens: [
-      { id: "home", label: "Homepage", art: ["#3a2a1a", "#c96f2a"] },
-      { id: "screen-2", label: "Coming soon", art: ["#2f2115", "#a85a22"] },
-      { id: "screen-3", label: "Coming soon", art: ["#443321", "#e08a3a"] },
+      {
+        id: "home",
+        label: "Homepage",
+        art: ["#3a2a1a", "#c96f2a"],
+        path: "",
+        src: "/work/artisanal-futures/home.jpg",
+        phoneSrc: "/work/artisanal-futures/home-phone.jpg",
+        alt: "Artisanal Futures homepage",
+      },
+      {
+        id: "shops",
+        label: "Shops directory",
+        art: ["#2f2115", "#a85a22"],
+        path: "shops",
+        src: "/work/artisanal-futures/shops.jpg",
+        phoneSrc: "/work/artisanal-futures/shops-phone.jpg",
+        alt: "Artisanal Futures directory of member artisans and their shops",
+      },
+      {
+        id: "products",
+        label: "Products",
+        art: ["#443321", "#e08a3a"],
+        path: "collections/products",
+        src: "/work/artisanal-futures/products.jpg",
+        phoneSrc: "/work/artisanal-futures/products-phone.jpg",
+        alt: "Artisanal Futures product categories with items from member shops",
+      },
+      {
+        id: "forums",
+        label: "Forums",
+        art: ["#3a2a1a", "#c96f2a"],
+        path: "forums",
+        src: "/work/artisanal-futures/forums.jpg",
+        phoneSrc: "/work/artisanal-futures/forums-phone.jpg",
+        alt: "Artisanal Futures community forums feed",
+      },
     ],
+    /* No before/after — built from scratch, there was no "before". */
     beforeAfter: null,
-    liveUrl: null, // TODO(owner): add live URL
+    liveUrl: "https://artisanalfutures.org",
     art: ["#3a2a1a", "#c96f2a"],
   },
   {
@@ -956,7 +1052,12 @@ export const PROJECTS = [
       "TODO(owner): fill in — what you contributed, as collaboration, not sole authorship",
     ],
     results: [
-      { value: "—", suffix: "", label: "TODO(owner): fill in — platform reach, if any, credited to the platform" },
+      {
+        value: "—",
+        suffix: "",
+        label:
+          "TODO(owner): fill in — platform reach, if any, credited to the platform",
+      },
     ],
     screens: [
       { id: "home", label: "Homepage", art: ["#3d2f1a", "#a67c3d"] },
@@ -987,9 +1088,7 @@ export const PROJECTS = [
     built: [
       "Ongoing maintenance and new interactive content on a long-lived platform",
     ],
-    results: [
-      { value: "—", suffix: "", label: "TODO(owner): fill in" },
-    ],
+    results: [{ value: "—", suffix: "", label: "TODO(owner): fill in" }],
     screens: [
       { id: "home", label: "Homepage", art: ["#2a1f3a", "#7d4a6e"] },
       { id: "screen-2", label: "Coming soon", art: ["#221830", "#623a56"] },
@@ -1016,12 +1115,8 @@ export const PROJECTS = [
     brief: [
       "Full write-up coming soon.", // TODO(owner): fill in
     ],
-    built: [
-      "TODO(owner): fill in — what you actually worked on",
-    ],
-    results: [
-      { value: "—", suffix: "", label: "TODO(owner): fill in" },
-    ],
+    built: ["TODO(owner): fill in — what you actually worked on"],
+    results: [{ value: "—", suffix: "", label: "TODO(owner): fill in" }],
     screens: [
       { id: "home", label: "Homepage", art: ["#2b2140", "#6e3b5c"] },
       { id: "screen-2", label: "Coming soon", art: ["#241d3c", "#4a3960"] },

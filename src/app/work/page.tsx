@@ -1,5 +1,4 @@
 import { type Metadata } from "next";
-import Link from "next/link";
 
 import { PAGE_ART, PAGE_STAGE_IMAGE, PROJECTS, SITE, WORK } from "~/content";
 import { breadcrumbs } from "~/lib/schema";
@@ -7,6 +6,7 @@ import { PageHero, PageStage } from "../_components/page-stage";
 import { BigCta } from "../_components/sections";
 import { JsonLd } from "../_components/json-ld";
 import { Reveal } from "../_components/reveal";
+import { coverForSlug, ProjectCard } from "../_components/project/project-card";
 
 export const metadata: Metadata = {
   title: "Our Work — Real Client Projects",
@@ -46,30 +46,13 @@ export default function WorkPage() {
             <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {PROJECTS.map((p, i) => (
                 <Reveal key={p.slug} delay={(i % 3) * 80}>
-                  <Link
+                  <ProjectCard
                     href={`/work/${p.slug}`}
-                    className="card-outline card-outline-hover group block overflow-hidden no-underline"
-                  >
-                    <div
-                      className="relative aspect-[4/3] w-full"
-                      style={{
-                        backgroundImage: `linear-gradient(135deg, ${p.art[0]}, ${p.art[1]})`,
-                      }}
-                      aria-hidden="true"
-                    >
-                      <div className="absolute top-3 left-3 flex flex-wrap gap-1.5">
-                        {p.tags.slice(0, 2).map((t) => (
-                          <span key={t} className="chip chip-on-image">
-                            {t}
-                          </span>
-                        ))}
-                      </div>
-                      <div className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-black/70 to-transparent" />
-                      <h3 className="absolute bottom-3 left-4 right-4 font-display text-lg font-semibold text-fg group-hover:text-accent md:text-xl">
-                        {p.title}
-                      </h3>
-                    </div>
-                  </Link>
+                    title={p.title}
+                    tags={p.tags}
+                    art={p.art}
+                    cover={coverForSlug(p.slug)}
+                  />
                 </Reveal>
               ))}
             </div>

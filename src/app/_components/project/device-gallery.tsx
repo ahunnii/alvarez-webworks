@@ -22,6 +22,10 @@ import { useRef, useState } from "react";
    (traffic-light dots + URL bar, using the global .browser-frame
    language).
 
+   Screens that carry a real screenshot (`src`, plus an optional
+   tall `phoneSrc` used under the PHONE preset) render the image
+   instead, and the URL bar shows the real `host` + `path`.
+
    No-JS: the component server-renders (SSR of this client island
    still produces markup) showing the FIRST screen at DESKTOP
    width; buttons are inert without hydration but the frame and
@@ -34,6 +38,10 @@ type Screen = {
   id: string;
   label: string;
   art: readonly [string, string];
+  src?: string;
+  phoneSrc?: string;
+  alt?: string;
+  path?: string;
 };
 
 const PRESETS = [
@@ -42,7 +50,13 @@ const PRESETS = [
   { id: "desktop", label: "Desktop", maxWidth: 860 },
 ] as const;
 
-export function DeviceGallery({ screens }: { screens: readonly Screen[] }) {
+export function DeviceGallery({
+  screens,
+  host,
+}: {
+  screens: readonly Screen[];
+  host?: string | null;
+}) {
   const [preset, setPreset] = useState(2); // desktop by default
   const [index, setIndex] = useState(0);
   const btnRefs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -107,10 +121,16 @@ export function DeviceGallery({ screens }: { screens: readonly Screen[] }) {
             <span className="browser-dot" />
             <span className="browser-dot" />
             <span className="browser-url">
-              yoursite.com/{screen.id}
+              {screen.src && host
+                ? `${host}/${screen.path ?? ""}`
+                : `yoursite.com/${screen.id}`}
             </span>
           </div>
-          <ScreenArt screen={screen} />
+          {screen.src ? (
+            <ScreenImage screen={screen} phone={active.id === "phone"} />
+          ) : (
+            <ScreenArt screen={screen} />
+          )}
         </div>
       </div>
 
@@ -168,6 +188,25 @@ export function DeviceGallery({ screens }: { screens: readonly Screen[] }) {
           aspect-ratio: 16 / 10;
           width: 100%;
         }
+        /* real paths can be long — keep the URL bar to one line */
+        .device-gallery .browser-url {
+          min-width: 0;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+        }
+        .device-gallery .device-img {
+          display: block;
+          object-fit: cover;
+          object-position: top;
+        }
+        /* phone shots are 390×844; crop to 9/16 (top-aligned) so the
+           stage doesn't balloon when switching to the PHONE preset */
+        .device-gallery .device-img-phone {
+          width: 100%;
+          height: auto;
+          aspect-ratio: 9 / 16;
+        }
         .device-gallery .round-nav {
           width: 2.5rem;
           height: 2.5rem;
@@ -192,6 +231,36 @@ export function DeviceGallery({ screens }: { screens: readonly Screen[] }) {
         }
       `}</style>
     </div>
+  );
+}
+
+/* A real screenshot. Under the PHONE preset a tall phone shot is
+   used (cropped to 9/16 from the top) when there is one; otherwise the
+   desktop shot fills the usual 16/10 screen, top-aligned. */
+function ScreenImage({ screen, phone }: { screen: Screen; phone: boolean }) {
+  if (phone && screen.phoneSrc) {
+    return (
+      <img
+        key={screen.phoneSrc}
+        src={screen.phoneSrc}
+        alt={screen.alt ?? ""}
+        width={780}
+        height={1688}
+        loading="lazy"
+        className="device-img device-img-phone"
+      />
+    );
+  }
+  return (
+    <img
+      key={screen.src}
+      src={screen.src}
+      alt={screen.alt ?? ""}
+      width={1440}
+      height={900}
+      loading="lazy"
+      className="device-screen device-img"
+    />
   );
 }
 
