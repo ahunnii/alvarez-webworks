@@ -147,7 +147,7 @@ export const HOME_WORK = [
   {
     id: "ubuntu-ai",
     title: "Ubuntu AI",
-    tags: ["PLATFORM"],
+    tags: ["PLATFORM", "TEAM PROJECT"],
     href: "/work/ubuntu-ai",
     art: ["#3d2f1a", "#a67c3d"],
     placeholder: false,
@@ -782,9 +782,10 @@ export const PAGE_STAGE_IMAGE: Record<
        add researched facts, names, or numbers here — short, honest
        placeholder copy is correct and intentional, not a gap to
        fill from outside research.
-     - Exceptions: Happy Bamboo and Artisanal Futures are filled in
-       from Andrew's own answers (Oct 2026), plus what their live sites
-       (and Happy Bamboo's archived old domain) publicly show.
+     - Exceptions: Happy Bamboo, Artisanal Futures, Cre8 Salon, Ubuntu
+       AI, and CSDTs are filled in from Andrew's own answers (Oct 2026),
+       plus what their live sites (and Happy Bamboo's archived old
+       domain) publicly show.
 
    kind: "client" | "platform" | "legacy" — feeds the disclaimer
    logic in work/[slug]/page.tsx (unconfirmed-scope note vs. none). */
@@ -930,29 +931,67 @@ export const PROJECTS = [
   {
     slug: "cre8-salon",
     title: "Cre8 Salon",
-    tags: ["CLIENT", "MICHIGAN"],
+    tags: ["CLIENT", "SOUTH LYON"],
     kind: "client",
     summary:
-      "A Michigan-area business I've worked with through the Center for Generative Justice.", // TODO(owner): rewrite with your own words
+      "Cre8 Salon is a hair salon in South Lyon, Michigan. I built their website from scratch in 2018, it carried over when the salon changed owners, and I still maintain it.",
     facts: [
       { k: "Client", v: "Cre8 Salon" },
-      { k: "Location", v: "Metro Detroit" }, // TODO(confirm): keep location vague until the exact business is confirmed
-      { k: "Kind of work", v: "Client project" }, // TODO(owner): confirm
-      { k: "Through", v: "Center for Generative Justice" },
-      { k: "Stack", v: "TODO(owner)" },
+      { k: "Location", v: "South Lyon, Michigan" },
+      { k: "Kind of work", v: "Custom site + ongoing care" },
+      { k: "Since", v: "2018, across two owners" },
+      { k: "Stack", v: "Custom-built site (Gatsby)" },
     ],
     brief: [
-      "Full write-up coming soon.", // TODO(owner): fill in
+      "Cre8 Salon is a hair salon on Pontiac Trail in South Lyon. Back in 2018, the original owner was running the whole business through Facebook — that's where clients found the salon, checked what it offered, and got in touch.",
+      "She needed a home of her own online: somewhere to show the salon, list every service with its price, and introduce the stylists. I built it from scratch.",
+      "Since then the salon has changed hands. The new owner kept the site, and I've kept it current for them — the service menu, the prices, and the staff, as the salon changes.",
     ],
-    built: ["TODO(owner): fill in — what you actually worked on"],
-    results: [{ value: "—", suffix: "", label: "TODO(owner): fill in" }],
+    built: [
+      "Designed and built the site from scratch in 2018",
+      "Built a full service menu with prices, grouped into the salon's own categories — CRE8, OXID8, ILLUMIN8, and the rest",
+      "Built a staff section introducing each stylist with a photo and bio",
+      "Added the salon's contact details, hours, and location",
+      "Carried the site over to the new owner when the salon changed hands, updating it for them",
+      "Keep the service menu, prices, and staff up to date, years later",
+    ],
+    results: [
+      { value: "2018", suffix: "", label: "Live since" },
+      { value: "2", suffix: "", label: "Owners it has served" },
+      { value: "Own site", suffix: "", label: "Up from Facebook-only" },
+    ],
     screens: [
-      { id: "home", label: "Homepage", art: ["#2a1f3a", "#7d4a9e"] },
-      { id: "screen-2", label: "Coming soon", art: ["#22182f", "#623a7d"] },
-      { id: "screen-3", label: "Coming soon", art: ["#342547", "#9457c9"] },
+      {
+        id: "home",
+        label: "Homepage",
+        art: ["#2a1f3a", "#7d4a9e"],
+        path: "",
+        src: "/work/cre8-salon/home.jpg",
+        phoneSrc: "/work/cre8-salon/home-phone.jpg",
+        alt: "Cre8 Salon homepage with a photo of the salon",
+      },
+      {
+        id: "services",
+        label: "Service menu",
+        art: ["#22182f", "#623a7d"],
+        path: "#services",
+        src: "/work/cre8-salon/services.jpg",
+        phoneSrc: "/work/cre8-salon/services-phone.jpg",
+        alt: "Cre8 Salon service menu with prices",
+      },
+      {
+        id: "stylists",
+        label: "Staff",
+        art: ["#342547", "#9457c9"],
+        path: "#stylists",
+        src: "/work/cre8-salon/stylists.jpg",
+        phoneSrc: "/work/cre8-salon/stylists-phone.jpg",
+        alt: "Cre8 Salon staff section with a group photo of the stylists",
+      },
     ],
+    /* No before/after — the "before" was a Facebook page, not a site. */
     beforeAfter: null,
-    liveUrl: null, // TODO(owner): add live URL — TODO(confirm): is this the right Cre8 Salon?
+    liveUrl: "https://cre8southlyon.com",
     art: ["#2a1f3a", "#7d4a9e"],
   },
   {
@@ -1034,38 +1073,69 @@ export const PROJECTS = [
   {
     slug: "ubuntu-ai",
     title: "Ubuntu AI",
-    tags: ["PLATFORM"],
+    tags: ["PLATFORM", "TEAM PROJECT"],
     kind: "platform",
     summary:
-      "A platform I've worked on through the Center for Generative Justice.", // TODO(owner): rewrite with your own words
+      "Ubuntu AI is a platform where African artists, makers, and designers share their work and help shape AI they own. I joined the team in 2023 as a full stack engineer, rebuilt the platform underneath, and I maintain it today.",
     facts: [
-      { k: "Client", v: "Ubuntu AI" },
-      { k: "Location", v: "TODO(owner)" },
-      { k: "Kind of work", v: "Platform" },
+      { k: "Project", v: "Ubuntu AI" },
+      { k: "Location", v: "Africa + U.S." },
+      { k: "Kind of work", v: "Full stack engineer, on a team" },
       { k: "Through", v: "Center for Generative Justice" },
-      { k: "Stack", v: "TODO(owner)" },
+      { k: "Stack", v: "Same custom stack as Artisanal Futures (Next.js)" },
     ],
     brief: [
-      "Full write-up coming soon.", // TODO(owner): fill in
+      "Ubuntu AI is a joint project between the Center for Generative Justice and developers in Africa — African and U.S. researchers building AI that's owned and controlled by the people whose work and data it uses. On the platform, African creatives post their work, tell the story behind it, and take part in shaping that AI.",
+      "I wasn't there at the very start. I was brought on early, while the platform was still taking shape: it needed to be easier to use, its sign-in needed updating, and there was a long list of bugs to work through.",
+      "So I rebuilt it on the same stack I'd used for Artisanal Futures. The look is still the original team's design — underneath it, the platform is my rebuild, and I'm the one maintaining and tweaking it today.",
     ],
     built: [
-      "TODO(owner): fill in — what you contributed, as collaboration, not sole authorship",
+      "Rebuilt the platform as its full stack engineer, on the same stack as Artisanal Futures",
+      "Updated sign-in and built invite-based onboarding, with a dashboard for each contributor",
+      "Built project creation and editing — image uploads, categories, and prompts about each piece",
+      "Built public comments and direct messages, so anyone can reach a contributor about their work",
+      "Built the community forums",
+      "Made the platform friendlier to use, worked through a long list of bugs, and still maintain it",
     ],
     results: [
-      {
-        value: "—",
-        suffix: "",
-        label:
-          "TODO(owner): fill in — platform reach, if any, credited to the platform",
-      },
+      { value: "400", suffix: "", label: "Participants, paid equally" },
+      { value: "100%", suffix: "", label: "Data rights kept by contributors" },
+      { value: "2023", suffix: "", label: "On the team since" },
+      { value: "Full stack", suffix: "", label: "My role, on a team" },
     ],
     screens: [
-      { id: "home", label: "Homepage", art: ["#3d2f1a", "#a67c3d"] },
-      { id: "screen-2", label: "Coming soon", art: ["#302514", "#8a6530"] },
-      { id: "screen-3", label: "Coming soon", art: ["#4a3a22", "#c99a52"] },
+      {
+        id: "home",
+        label: "Homepage",
+        art: ["#3d2f1a", "#a67c3d"],
+        path: "",
+        src: "/work/ubuntu-ai/home.jpg",
+        phoneSrc: "/work/ubuntu-ai/home-phone.jpg",
+        alt: "Ubuntu AI homepage listing contributors' projects",
+      },
+      {
+        id: "project",
+        label: "Contributor project",
+        art: ["#302514", "#8a6530"],
+        path: "projects/111",
+        src: "/work/ubuntu-ai/project.jpg",
+        phoneSrc: "/work/ubuntu-ai/project-phone.jpg",
+        alt: "An Ubuntu AI project page with the maker's story and a button to message them",
+      },
+      {
+        id: "guide",
+        label: "Contributor's guide",
+        art: ["#4a3a22", "#c99a52"],
+        path: "contributors-guide",
+        src: "/work/ubuntu-ai/guide.jpg",
+        phoneSrc: "/work/ubuntu-ai/guide-phone.jpg",
+        alt: "Ubuntu AI contributor's guide explaining invite-based onboarding",
+      },
     ],
+    /* No before/after — the visual design is the original team's, so
+       a side-by-side would credit Andrew with a look that isn't his. */
     beforeAfter: null,
-    liveUrl: null, // TODO(owner): add live URL
+    liveUrl: "https://ubuntu-ai.net",
     art: ["#3d2f1a", "#a67c3d"],
   },
   {
@@ -1074,28 +1144,76 @@ export const PROJECTS = [
     tags: ["LEGACY", "EDUCATION"],
     kind: "legacy",
     summary:
-      "A long-lived, content-rich educational site I maintain and add to — not a pretty site, but full of content.",
+      "Culturally Situated Design Tools are the Center for Generative Justice's platform for teaching STEM through culture — Dr. Ron Eglash's life's work. I joined in 2018, and today I'm its primary developer.",
     facts: [
-      { k: "Client", v: "CSDTs" },
-      { k: "Location", v: "TODO(owner)" },
-      { k: "Kind of work", v: "Legacy care" },
-      { k: "Through", v: "Center for Generative Justice" },
-      { k: "Stack", v: "TODO(owner)" },
+      { k: "Project", v: "Culturally Situated Design Tools (CSDTs)" },
+      { k: "Led by", v: "Dr. Ron Eglash, Center for Generative Justice" },
+      { k: "Location", v: "Online" },
+      { k: "Kind of work", v: "Primary developer, full stack" },
+      {
+        k: "Stack",
+        v: "Django platform, apps in plain JavaScript and React, self-hosted on AWS",
+      },
     ],
     brief: [
-      "Full write-up coming soon.", // TODO(owner): fill in
+      "Culturally Situated Design Tools are the Center for Generative Justice's platform, created and led by Dr. Ron Eglash — his life's work. Students learn math and computing through the \"heritage algorithms\" in African fractals, cornrow braids, Native beadwork, quilting, graffiti, and more, then use them to create designs of their own. About 6,000 people use it in a typical month, and dozens of partner teachers bring it into their classrooms.",
+      "It's a long-lived Django platform, first built by other engineers. I joined the team in 2018 adding content — background sections, new photos, smaller updates. In mid-2019 I moved on to building applications: translating the original Flash apps into JavaScript, creating new ones, and writing workbooks and tutorials.",
+      "Since late 2020 I've been the primary developer, in charge of all of it — maintaining, fixing, and extending the platform and its apps, and moving it from University of Michigan servers to Fly and finally to AWS, where the Center hosts it themselves. By now I've had a hand in just about everything on the site.",
     ],
     built: [
-      "Ongoing maintenance and new interactive content on a long-lived platform",
+      "Translated the platform's original Flash apps into JavaScript, and built new ones — Cornrow Curves among them",
+      "Built culture-based math apps as single-page apps, in plain JavaScript and React",
+      "Built cultural curriculum workbooks and tutorials for students and teachers",
+      "Moved the platform from University of Michigan servers to Fly, then to AWS, where the Center self-hosts it",
+      "Maintain, fix, and extend the whole platform and every app on it, as primary developer since late 2020",
+      "Started in 2018 adding content — background sections, new photos, and smaller updates",
     ],
-    results: [{ value: "—", suffix: "", label: "TODO(owner): fill in" }],
+    results: [
+      { value: "6k", suffix: "", label: "Active users in a typical month" },
+      { value: "41", suffix: "", label: "Culture modules on the platform" },
+      { value: "2018", suffix: "", label: "On the team since" },
+      { value: "3", suffix: "", label: "Hosting moves, ending self-hosted" },
+    ],
     screens: [
-      { id: "home", label: "Homepage", art: ["#2a1f3a", "#7d4a6e"] },
-      { id: "screen-2", label: "Coming soon", art: ["#221830", "#623a56"] },
-      { id: "screen-3", label: "Coming soon", art: ["#342547", "#9457c9"] },
+      {
+        id: "home",
+        label: "Homepage",
+        art: ["#2a1f3a", "#7d4a6e"],
+        path: "",
+        src: "/work/csdt/home.jpg",
+        phoneSrc: "/work/csdt/home-phone.jpg",
+        alt: "CSDT homepage with culture modules grouped by math concept",
+      },
+      {
+        id: "culture",
+        label: "Cornrow Curves background",
+        art: ["#221830", "#623a56"],
+        path: "culture/cornrowcurves/secondary/index.html",
+        src: "/work/csdt/culture.jpg",
+        phoneSrc: "/work/csdt/culture-phone.jpg",
+        alt: "Cornrow Curves background page on the history and math of cornrow braiding",
+      },
+      {
+        id: "app",
+        label: "Cornrow Curves app",
+        art: ["#342547", "#9457c9"],
+        path: "apps/CornrowCurves/cornrows.html",
+        src: "/work/csdt/app.jpg",
+        phoneSrc: "/work/csdt/app-phone.jpg",
+        alt: "The Cornrow Curves app, where students design braid patterns with math",
+      },
+      {
+        id: "workbook",
+        label: "Workbook: AI Keepin' it Real",
+        art: ["#2a1f3a", "#7d4a6e"],
+        path: "workbooks/aikr_compare",
+        src: "/work/csdt/workbook.jpg",
+        phoneSrc: "/work/csdt/workbook-phone.jpg",
+        alt: "The AI Keepin' it Real curriculum workbook, lesson one",
+      },
     ],
     beforeAfter: null,
-    liveUrl: null, // TODO(owner): add live URL
+    liveUrl: "https://csdt.org",
     art: ["#2a1f3a", "#7d4a6e"],
   },
   {
