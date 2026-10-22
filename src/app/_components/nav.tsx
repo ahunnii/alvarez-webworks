@@ -120,7 +120,7 @@ export function SiteHeader() {
   return (
     <header className="fixed inset-x-0 top-4 z-50 flex justify-center px-4">
       <div
-        className={`frosted w-full max-w-6xl rounded-2xl transition-shadow duration-300 ${
+        className={`frosted w-full max-w-6xl rounded-3xl transition-shadow duration-300 ${
           scrolled || open ? "shadow-[0_4px_20px_rgba(0,0,0,0.4)]" : ""
         }`}
       >
@@ -140,7 +140,7 @@ export function SiteHeader() {
                 <Link
                   href={l.href}
                   aria-current={pathname === l.href ? "page" : undefined}
-                  className={`font-mono text-xs tracking-wider uppercase transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
+                  className={`font-display text-[15px] font-medium transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
                     pathname.startsWith(l.href) ? "text-accent" : "text-body"
                   }`}
                 >
@@ -156,7 +156,7 @@ export function SiteHeader() {
               .segmented-cta {
                 display: inline-flex;
                 align-items: stretch;
-                border-radius: 9999px;
+                border-radius: var(--radius-control);
                 border: 1px solid var(--line-strong);
                 background: transparent;
                 overflow: hidden;
@@ -171,11 +171,9 @@ export function SiteHeader() {
                 display: flex;
                 align-items: center;
                 padding: 0.55rem 1.1rem;
-                font-family: var(--font-mono);
-                font-size: 0.72rem;
-                font-weight: 500;
-                letter-spacing: 0.08em;
-                text-transform: uppercase;
+                font-family: var(--font-display);
+                font-size: 0.95rem;
+                font-weight: 600;
                 color: inherit;
               }
               .segmented-cta-divider {
@@ -363,9 +361,9 @@ export function SiteHeader() {
               >
                 <Link
                   href="/contact"
-                  className="segmented-cta-mobile inline-flex w-full items-center justify-center rounded-full border border-line-strong bg-transparent overflow-hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                  className="segmented-cta-mobile inline-flex w-full items-center justify-center rounded-xl border border-line-strong bg-transparent overflow-hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                 >
-                  <span className="flex-1 flex items-center justify-center py-4 font-mono text-base uppercase tracking-wider text-fg">
+                  <span className="flex-1 flex items-center justify-center py-4 font-display font-semibold text-lg text-fg">
                     Let&apos;s talk
                   </span>
                   <span className="w-px h-12 bg-line-strong" />

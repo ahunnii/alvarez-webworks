@@ -19,7 +19,7 @@ export function PhotoSlot({
 }) {
   if (!shot.src) return null;
   return (
-    <div className={`relative overflow-hidden rounded border border-line ${className}`}>
+    <div className={`relative overflow-hidden rounded-xl border border-line ${className}`}>
       <Image src={shot.src} alt={shot.alt} fill sizes={sizes} className="object-cover" />
     </div>
   );

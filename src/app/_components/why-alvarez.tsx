@@ -147,7 +147,7 @@ export function WhyAlvarezTeaser() {
         <p className="mt-3 max-w-lg leading-relaxed text-body">{WHY.teaser.line}</p>
         <Link
           href="/about#why-alvarez"
-          className="mt-4 inline-block font-medium text-accent underline decoration-2 underline-offset-4 hover:text-accent-strong"
+          className="mt-4 inline-block text-link"
         >
           {WHY.teaser.cta} {"->"}
         </Link>

@@ -95,7 +95,7 @@ export function ProjectStage({ project }: { project: Project }) {
             <dl className="card-outline mt-6 grid max-w-2xl grid-cols-2 gap-x-6 gap-y-4 px-5 py-5 sm:grid-cols-3 md:px-6 md:py-6">
               {project.facts.map((f) => (
                 <div key={f.k}>
-                  <dt className="font-mono text-[10px] tracking-[0.12em] text-muted-2 uppercase">
+                  <dt className="font-display font-semibold text-[10px] tracking-[0.08em] text-muted-2 uppercase">
                     {f.k}
                   </dt>
                   <dd className="mt-1 text-sm font-medium text-fg">{f.v}</dd>
@@ -110,13 +110,13 @@ export function ProjectStage({ project }: { project: Project }) {
                   href={project.liveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="pill-btn-solid pill-btn no-underline"
+                  className="soft-btn-solid soft-btn no-underline"
                 >
                   Visit the live site
                   <span aria-hidden="true">{"->"}</span>
                 </a>
               )}
-              <Link href="/contact" className="pill-btn no-underline">
+              <Link href="/contact" className="soft-btn no-underline">
                 Start a project like this
                 <span aria-hidden="true">{"->"}</span>
               </Link>

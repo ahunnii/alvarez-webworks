@@ -516,7 +516,7 @@ export function PageHero({
           and is still far short of the OLD header's pt-32/pt-40
           (128px/160px) top-left offset. */}
       <div className="mx-auto w-full max-w-6xl px-5 pt-28 pb-10 md:px-8 md:pb-14">
-        <p className="font-mono text-[0.78rem] font-medium tracking-[0.18em] text-body uppercase">
+        <p className="font-display font-semibold text-[0.78rem] tracking-[0.08em] text-body uppercase">
           {kicker}
         </p>
         <h1 className="font-display mt-3 max-w-2xl text-4xl font-semibold text-fg md:text-5xl">

@@ -39,7 +39,7 @@ export function AffordabilityBlock() {
           <ul className="mt-4 space-y-2 text-[15px] text-body">
             {whatMovesThePrice.map((line) => (
               <li key={line} className="flex items-start gap-2">
-                <span className="text-accent" aria-hidden="true">
+                <span className="text-muted-2" aria-hidden="true">
                   ✓
                 </span>
                 <span>{line}</span>
@@ -58,7 +58,7 @@ export function AffordabilityBlock() {
           <p className="mt-3 max-w-2xl leading-relaxed text-body">{vsDiy.intro}</p>
         </Reveal>
         <Reveal delay={80}>
-          <div className="mt-6 overflow-x-auto rounded-2xl border border-line">
+          <div className="mt-6 overflow-x-auto rounded-3xl border border-line">
             <table className="w-full min-w-[560px] border-collapse text-left text-[15px]">
               <thead>
                 <tr className="border-b border-line bg-surface-2">

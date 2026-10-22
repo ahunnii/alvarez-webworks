@@ -15,7 +15,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
         starts automatically and lasts >5s, so a visible mechanism to
         pause it is required. Renders a small pill, bottom-RIGHT of
         the hero viewport, mirroring the "Scroll to explore" pill's
-        `.pill-btn` styling but with a `.chip-on-image`-style opaque
+        `.soft-btn` styling but with a `.chip-on-image`-style opaque
         dark backdrop (rgba(22,21,31,0.8), same fill globals.css
         already uses for legibility over live artwork) so the label is
         readable over any frame of the video, not just dark ones.
@@ -257,7 +257,7 @@ export function HeroVideoControl() {
           onClick={handleToggle}
           aria-pressed={playing}
           aria-label="Pause background animation"
-          className="pill-btn hero-video-toggle pointer-events-auto"
+          className="soft-btn hero-video-toggle pointer-events-auto"
         >
           {playing ? <PauseIcon /> : <PlayIcon />}
           {playing ? "Pause" : "Play"}
@@ -268,11 +268,11 @@ export function HeroVideoControl() {
           just the darker desk-side of the frame. Same fill globals.css
           already uses for .chip-on-image (rgba(22,21,31,0.8)) — kept
           scoped here rather than reusing .chip-on-image's class name
-          since this is a .pill-btn (different padding/shape), just
-          borrowing the same proven scrim value. .pill-btn's own fg
+          since this is a .soft-btn (different padding/shape), just
+          borrowing the same proven scrim value. .soft-btn's own fg
           (#f0ede6, --fg) over this fill is the same composite
           .chip-on-image already relies on for AA, and focus-visible
-          continues to use .pill-btn's existing accent-color swap, so
+          continues to use .soft-btn's existing accent-color swap, so
           both contrast and focus indication are inherited, not
           reinvented. */}
       <style>{`

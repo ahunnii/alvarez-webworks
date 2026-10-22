@@ -222,8 +222,8 @@ export function HeroScene() {
             "Scroll to explore" pill. */}
         <div className="pointer-events-none absolute inset-0 z-10 flex items-end">
           <div className="mx-auto w-full max-w-6xl px-4 pb-24 md:px-8 md:pb-16">
-            <div className="frosted-deep pointer-events-auto max-w-xl rounded-2xl p-5 sm:p-7">
-              <p className="font-mono text-[0.72rem] tracking-wide text-body uppercase">
+            <div className="frosted-deep pointer-events-auto max-w-xl rounded-3xl p-5 sm:p-7">
+              <p className="font-display font-semibold text-[0.72rem] tracking-wide text-body uppercase">
                 {HERO.kicker}
               </p>
               <h1 className="mt-2 font-display text-2xl leading-tight font-semibold text-balance text-fg sm:text-3xl md:text-4xl">
@@ -233,11 +233,11 @@ export function HeroScene() {
                 {HERO.sub}
               </p>
               <div className="mt-5 flex flex-wrap items-center gap-3">
-                <Link href="/pricing" className="pill-btn-solid pill-btn no-underline">
+                <Link href="/pricing" className="soft-btn-solid soft-btn no-underline">
                   {HERO.ctaPrimary}
                   <span aria-hidden="true">{"->"}</span>
                 </Link>
-                <a href={SITE.phoneHref} className="pill-btn no-underline">
+                <a href={SITE.phoneHref} className="soft-btn no-underline">
                   {HERO.ctaSecondary}
                 </a>
               </div>
@@ -252,7 +252,7 @@ export function HeroScene() {
             yet). Chevron reuses .hero-scroll-cue-chevron so the
             existing reduced-motion kill list still silences its bob. */}
         <div className="hero-scroll-cue">
-          <a href="#intro" className="pill-btn pointer-events-auto">
+          <a href="#intro" className="soft-btn pointer-events-auto">
             Scroll to explore
             <svg
               className="hero-scroll-cue-chevron"

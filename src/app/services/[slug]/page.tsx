@@ -96,7 +96,7 @@ export default async function ServiceDetailPage({
                 <ul className="mt-5 space-y-2 text-[15px] text-body">
                   {svc.includes.map((line) => (
                     <li key={line} className="flex items-start gap-2">
-                      <span className="text-accent" aria-hidden="true">
+                      <span className="text-muted-2" aria-hidden="true">
                         ✓
                       </span>
                       <span>{line}</span>
@@ -130,7 +130,7 @@ export default async function ServiceDetailPage({
                 globals.css) without altering the visual weight of the
                 section (border-t swapped for the card's own hairline). */}
             <div className="card-outline mt-14 max-w-2xl px-6 py-6 md:px-7 md:py-7">
-              <p className="font-mono text-xs tracking-[0.16em] text-muted-2 uppercase">
+              <p className="font-display font-semibold text-xs tracking-[0.08em] text-muted-2 uppercase">
                 Also see
               </p>
               <div className="mt-3 flex flex-wrap gap-4">
@@ -138,7 +138,7 @@ export default async function ServiceDetailPage({
                   <Link
                     key={o.slug}
                     href={`/services/${o.slug}`}
-                    className="font-medium text-accent underline decoration-2 underline-offset-4 hover:text-accent-strong"
+                    className="text-link"
                   >
                     {o.nav} {"->"}
                   </Link>

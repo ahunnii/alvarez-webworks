@@ -85,7 +85,7 @@ export function DeviceGallery({
       <div
         role="group"
         aria-label="Device width"
-        className="mb-5 inline-flex rounded-full border border-line-strong p-1"
+        className="mb-5 inline-flex rounded-xl border border-line-strong p-1"
       >
         {PRESETS.map((p, i) => {
           const on = i === preset;
@@ -100,7 +100,7 @@ export function DeviceGallery({
               tabIndex={on ? 0 : -1}
               onClick={() => setPreset(i)}
               onKeyDown={(e) => onPresetKeyDown(e, i)}
-              className={`seg-btn font-mono text-[0.66rem] font-medium tracking-[0.12em] uppercase ${
+              className={`seg-btn font-display font-semibold text-[0.66rem] tracking-[0.08em] uppercase ${
                 on ? "seg-on text-fg" : "text-muted-2"
               }`}
             >
@@ -138,14 +138,14 @@ export function DeviceGallery({
       <div className="mt-5 flex items-center justify-center gap-4">
         <button
           type="button"
-          className="round-nav pill-btn"
+          className="round-nav soft-btn"
           aria-label="Previous screen"
           disabled={index === 0}
           onClick={() => setIndex((n) => Math.max(0, n - 1))}
         >
           <span aria-hidden="true">‹</span>
         </button>
-        <p className="min-w-[8rem] text-center font-mono text-[0.68rem] tracking-[0.1em] text-muted-2 uppercase">
+        <p className="min-w-[8rem] text-center font-display font-semibold text-[0.68rem] tracking-[0.1em] text-muted-2 uppercase">
           {screen.label}
           <span className="ml-2 text-muted-2/70">
             {index + 1}/{screens.length}
@@ -153,7 +153,7 @@ export function DeviceGallery({
         </p>
         <button
           type="button"
-          className="round-nav pill-btn"
+          className="round-nav soft-btn"
           aria-label="Next screen"
           disabled={index >= screens.length - 1}
           onClick={() => setIndex((n) => Math.min(screens.length - 1, n + 1))}
@@ -166,7 +166,7 @@ export function DeviceGallery({
         .device-gallery .seg-btn {
           border: 0;
           background: transparent;
-          border-radius: 999px;
+          border-radius: var(--radius-tag);
           padding: 0.4rem 0.9rem;
           cursor: pointer;
           transition: color 0.2s ease, background-color 0.2s ease;

@@ -61,7 +61,7 @@ export default function ServicesPage() {
                     <ul className="mt-5 space-y-2 text-[15px] text-body">
                       {s.includes.slice(0, 3).map((line) => (
                         <li key={line} className="flex items-start gap-2">
-                          <span className="text-accent" aria-hidden="true">
+                          <span className="text-muted-2" aria-hidden="true">
                             ✓
                           </span>
                           <span>{line}</span>

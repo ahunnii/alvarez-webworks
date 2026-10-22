@@ -115,7 +115,7 @@ export default async function ProjectDetailPage({
                 {project.built.map((line, i) => (
                   <Reveal key={line} delay={(i % 4) * 70}>
                     <div className="card-outline flex h-full items-start gap-3 p-5">
-                      <span className="mt-0.5 text-accent" aria-hidden="true">
+                      <span className="mt-0.5 text-muted-2" aria-hidden="true">
                         ✓
                       </span>
                       <span className="text-[15px] leading-relaxed text-body">{line}</span>

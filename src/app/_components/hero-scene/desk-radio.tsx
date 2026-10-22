@@ -210,17 +210,6 @@ export function DeskRadio() {
         height: `${rect.height}px`,
       }}
     >
-      {/* discovery affordance: a small mono "♪" chip floating just
-          above the radio bounds, pulse-free so it never becomes a
-          persistent-motion nag */}
-      <span
-        aria-hidden="true"
-        className="chip chip-on-image pointer-events-none absolute left-1/2 -translate-x-1/2"
-        style={{ bottom: "100%", marginBottom: "6px", whiteSpace: "nowrap" }}
-      >
-        ♪ radio
-      </span>
-
       <button
         type="button"
         onClick={handleClick}

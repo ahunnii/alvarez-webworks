@@ -15,7 +15,7 @@ import { coverForSlug, ProjectCard } from "./project/project-card";
 
 /* ─────────────────────────────────────────────────────────
    Homepage sections — rebuilt in the "thin-outlined on near-black"
-   language (see globals.css .card-outline / .pill-btn / .chip).
+   language (see globals.css .card-outline / .soft-btn / .chip).
    Big section headings sit BARE on the near-black backdrop; content
    lives inside outlined panels. Muted text only ever appears inside
    an outlined surface (contrast rule).
@@ -73,7 +73,7 @@ export function SectionHeading({
         {title}
       </h2>
       {blurb && (
-        <p className="frosted mt-4 inline-block max-w-xl rounded-xl px-4 py-3 leading-relaxed text-body">
+        <p className="frosted mt-4 inline-block max-w-xl rounded-3xl px-5 py-4 leading-relaxed text-body">
           {blurb}
         </p>
       )}
@@ -83,49 +83,36 @@ export function SectionHeading({
 
 /* ═══════════════════════════════════════════════════════════
    1 · INTRO CARD — a single outlined panel, two short paragraphs,
-   with the illustrated portrait of Andrew (transparent-cutout webp,
+   and the illustrated portrait of Andrew (transparent-cutout webp,
    /illustrations/andrew.webp — same character as the hero video)
-   perched on the top-right corner, overlapping the border. The
-   section carries id="intro" (set by the page) as the hero scroll
-   target.
+   standing on the panel's bottom edge: the illustration's flat
+   waist-cut sits exactly on the bottom border, so he reads as
+   standing behind the panel rather than stuck on top of it.
+     sm+: absolutely positioned at the right, rising above the
+          panel's top edge; the text column pads right to clear him.
+     <sm: in flow after the text, right-aligned; the panel drops its
+          bottom padding so his waist meets the border.
+   The section carries id="intro" (set by the page) as the hero
+   scroll target.
    ═══════════════════════════════════════════════════════════ */
 export function IntroCard() {
   return (
-    <div className="mx-auto max-w-3xl px-5 md:px-8">
+    <div className="mx-auto max-w-4xl px-5 md:px-8">
       <Reveal>
-        {/* Phone: an in-flow illustration sits above the card, right-aligned
-            and inset from the edge. The negative bottom margin pulls the
-            card up over its lower half — the card-outline's translucent
-            backdrop paints over the cutoff waist and hides it. Only shown
-            below the sm breakpoint; the sm+ version below takes over there. */}
-        <img
-          src="/illustrations/andrew.webp"
-          alt="Illustrated portrait of Andrew holding his dog"
-          width={640}
-          height={1050}
-          loading="lazy"
-          className="pointer-events-none ml-auto -mb-14 mr-6 w-24 [filter:drop-shadow(0_10px_24px_rgba(0,0,0,0.45))] sm:hidden"
-        />
-        <div className="card-outline px-6 py-8 md:px-10 md:py-10">
-          {/* sm+: the illustration floats inside the card so the text
-              column wraps around it at any width, instead of running
-              underneath a separately-positioned image. Negative top/right
-              margins pull it up and out to recreate the "hanging over the
-              top-right border" look without absolute positioning; ml/mb
-              keep wrapped text from touching it. */}
+        <div className="card-outline relative px-6 pt-8 sm:py-9 md:px-10 md:py-10">
+          <div className="max-w-xl space-y-4 text-[15px] leading-relaxed text-body sm:max-w-none sm:pr-[11.5rem] md:pr-[15rem] md:text-base lg:pr-[18rem]">
+            {HOME.intro.paragraphs.map((p, i) => (
+              <p key={i}>{p}</p>
+            ))}
+          </div>
           <img
             src="/illustrations/andrew.webp"
             alt="Illustrated portrait of Andrew holding his dog"
             width={640}
             height={1050}
             loading="lazy"
-            className="pointer-events-none float-right hidden -mt-32 -mr-4 mb-2 ml-4 w-32 [filter:drop-shadow(0_10px_24px_rgba(0,0,0,0.45))] sm:block md:-mt-36 md:w-36"
+            className="pointer-events-none mt-6 mr-2 ml-auto block w-36 [filter:drop-shadow(0_-6px_18px_rgba(0,0,0,0.35))] sm:absolute sm:right-6 sm:bottom-0 sm:mt-0 sm:mr-0 sm:w-40 md:right-8 md:w-52 lg:right-12 lg:w-56"
           />
-          <div className="max-w-xl space-y-4 text-[15px] leading-relaxed text-body md:text-base">
-            {HOME.intro.paragraphs.map((p, i) => (
-              <p key={i}>{p}</p>
-            ))}
-          </div>
         </div>
       </Reveal>
     </div>
@@ -133,7 +120,7 @@ export function IntroCard() {
 }
 
 /* ═══════════════════════════════════════════════════════════
-   3 · WORK GRID — heading + SEE ALL pill, then six image cards
+   3 · WORK GRID — heading + "See all" button, then six image cards
    (3×2 desktop, 1-col mobile), drawn by the shared ProjectCard.
    Sourced from HOME_WORK; each card's cover screenshot comes from
    the matching PROJECTS entry (HOME_WORK id === project slug).
@@ -144,7 +131,7 @@ export function WorkGrid() {
       <Reveal>
         <div className="flex flex-wrap items-end justify-between gap-4">
           <BigHeading id="work-grid-home" lines={HOME.work.heading} className="max-w-2xl" />
-          <Link href="/work" className="pill-btn no-underline">
+          <Link href="/work" className="soft-btn no-underline">
             {HOME.work.cta}
             <span aria-hidden="true">{"->"}</span>
           </Link>
@@ -168,7 +155,7 @@ export function WorkGrid() {
 }
 
 /* ═══════════════════════════════════════════════════════════
-   4 · SERVICES LIST (home) — bare heading + CONTACT pill, then one
+   4 · SERVICES LIST (home) — bare heading + contact button, then one
    outlined panel holding the four SERVICES as hairline-divided rows:
    name, one-line description, and a "More" link. A plain list, not
    four look-alike icon cards. (Name kept for import stability.)
@@ -179,7 +166,7 @@ export function ServicesHome() {
       <Reveal>
         <div className="flex flex-wrap items-end justify-between gap-4">
           <BigHeading id="services-home" lines={HOME.services.heading} />
-          <Link href="/contact" className="pill-btn no-underline">
+          <Link href="/contact" className="soft-btn no-underline">
             {HOME.services.cta}
             <span aria-hidden="true">{"->"}</span>
           </Link>
@@ -191,11 +178,11 @@ export function ServicesHome() {
                 href={`/services/${s.slug}`}
                 className="group grid gap-2 px-6 py-6 no-underline md:grid-cols-[minmax(0,16rem)_1fr_auto] md:items-baseline md:gap-8 md:px-9 md:py-7"
               >
-                <h3 className="font-display text-lg font-semibold text-fg group-hover:text-accent md:text-xl">
+                <h3 className="font-display text-lg font-semibold text-fg md:text-xl">
                   {s.nav}
                 </h3>
                 <p className="max-w-prose text-[15px] leading-relaxed text-body">{s.short}</p>
-                <span className="text-sm font-medium text-accent underline decoration-2 underline-offset-4 group-hover:text-accent-strong">
+                <span className="text-link text-sm">
                   More<span className="sr-only"> about {s.nav.toLowerCase()}</span>{" "}
                   <span aria-hidden="true">{"->"}</span>
                 </span>
@@ -210,7 +197,7 @@ export function ServicesHome() {
 
 /* ═══════════════════════════════════════════════════════════
    5 · PRICING STRIP (home) — one slim outlined row-card: heading +
-   published starting-at figures + pill to /pricing. Compact.
+   published starting-at figures + button to /pricing. Compact.
    ═══════════════════════════════════════════════════════════ */
 export function PricingStrip() {
   const starter = PRICING.tiers[0];
@@ -227,7 +214,7 @@ export function PricingStrip() {
           </div>
           <div className="flex flex-wrap items-end gap-8">
             <div>
-              <p className="font-mono text-[11px] tracking-[0.12em] text-muted-2 uppercase">
+              <p className="font-display font-semibold text-[11px] tracking-[0.08em] text-muted-2 uppercase">
                 {starter.name}
               </p>
               <p className="font-display text-2xl font-semibold text-fg">
@@ -235,12 +222,12 @@ export function PricingStrip() {
               </p>
             </div>
             <div>
-              <p className="font-mono text-[11px] tracking-[0.12em] text-muted-2 uppercase">
+              <p className="font-display font-semibold text-[11px] tracking-[0.08em] text-muted-2 uppercase">
                 {full.name}
               </p>
               <p className="font-display text-2xl font-semibold text-fg">from {full.priceFrom}</p>
             </div>
-            <Link href="/pricing" className="pill-btn no-underline">
+            <Link href="/pricing" className="soft-btn no-underline">
               {HOME.pricing.cta}
               <span aria-hidden="true">{"->"}</span>
             </Link>
@@ -253,7 +240,7 @@ export function PricingStrip() {
 
 /* ═══════════════════════════════════════════════════════════
    6 · BIG CTA (all pages but /contact) — bare display heading over
-   the near-black backdrop, a solid pill as the loudest CTA. Each page
+   the near-black backdrop, a solid button as the loudest CTA. Each page
    passes its own closer from CLOSERS so pages don't all end on the
    same line.
    ═══════════════════════════════════════════════════════════ */
@@ -265,11 +252,11 @@ export function BigCta({ closer }: { closer: { heading: string; blurb: string } 
           <BigHeading lines={closer.heading} className="mx-auto max-w-2xl text-balance" />
           <p className="mx-auto mt-5 max-w-xl leading-relaxed text-body">{closer.blurb}</p>
           <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
-            <Link href="/contact" className="pill-btn-solid pill-btn no-underline">
+            <Link href="/contact" className="soft-btn-solid soft-btn no-underline">
               {HOME.cta.cta}
               <span aria-hidden="true">{"->"}</span>
             </Link>
-            <a href={SITE.phoneHref} className="pill-btn no-underline">
+            <a href={SITE.phoneHref} className="soft-btn no-underline">
               {SITE.phone}
             </a>
           </div>
@@ -293,7 +280,7 @@ export function TrustStrip() {
         <ul className="flex flex-wrap justify-center gap-3">
           {TRUST_ROW.map((t) => (
             <li key={t.label} className="card-outline px-5 py-3 text-center">
-              <p className="font-mono text-[11px] tracking-[0.16em] text-muted-2 uppercase">{t.label}</p>
+              <p className="font-display font-semibold text-[11px] tracking-[0.08em] text-muted-2 uppercase">{t.label}</p>
               <p className="mt-1 text-sm text-fg">{t.value}</p>
             </li>
           ))}
@@ -316,7 +303,7 @@ export function ProcessHome() {
           {PROCESS.map((s, i) => (
             <li key={s.num} className="h-full">
               <Reveal delay={i * 70}>
-                <p className="font-sans text-sm font-medium tracking-[0.16em] text-accent">
+                <p className="font-sans text-sm font-medium tracking-[0.16em] text-body">
                   {s.num} <span className="text-muted-2">//</span>
                 </p>
                 <h3 className="font-display mt-2 text-lg font-semibold text-fg">{s.title}</h3>
@@ -341,12 +328,12 @@ export function PricingHome() {
           <div className="card-outline relative p-8">
             <div className="flex items-baseline justify-between border-b border-line pb-3">
               <p className="font-medium text-fg">{featured.name}</p>
-              <p className="font-sans text-2xl font-bold text-accent">{featured.price}</p>
+              <p className="font-sans text-2xl font-bold text-fg">{featured.price}</p>
             </div>
             <p className="mt-3 text-[15px] leading-relaxed text-body">{featured.blurb}</p>
             <div className="mt-6 flex items-baseline justify-between border-b border-line pb-3">
               <p className="font-medium text-fg">{PRICING.care.name}</p>
-              <p className="font-sans text-lg font-bold text-accent">
+              <p className="font-sans text-lg font-bold text-fg">
                 {PRICING.care.price}
                 <span className="text-sm font-medium text-muted-2">/mo</span>
               </p>
@@ -372,7 +359,7 @@ export function AboutHome() {
           <p>{ABOUT.paragraphs[0]}</p>
           <p>{ABOUT.paragraphs[2]}</p>
           <p>
-            <Link href="/about" className="font-medium text-accent underline decoration-2 underline-offset-4 hover:text-accent-strong">
+            <Link href="/about" className="text-link">
               More about me and how I work {"->"}
             </Link>
           </p>

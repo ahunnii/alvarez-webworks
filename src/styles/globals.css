@@ -1,6 +1,6 @@
 @import "tailwindcss";
 @import "@fontsource-variable/baloo-2";
-@import "@fontsource-variable/inter";
+@import "@fontsource-variable/figtree";
 @import "@fontsource/ibm-plex-mono/400.css";
 @import "@fontsource/ibm-plex-mono/500.css";
 @import "@fontsource/ibm-plex-mono/700.css";
@@ -11,10 +11,10 @@
 
    @fontsource-variable ships the webfonts with font-display:swap,
    so before the webfont loads the browser paints a system fallback,
-   then reflows when Baloo 2/Inter arrive. These two @font-face
+   then reflows when Baloo 2/Figtree arrive. These two @font-face
    rules re-shape the *local* fallback (Arial for both — Baloo 2 has
    no serif/rounded system equivalent worth targeting, so we lean on
-   the same Arial base as the Inter fallback) to match the webfont's
+   the same Arial base as the Figtree fallback) to match the webfont's
    box metrics, so the swap is size-for-size and no reflow occurs.
 
    Overrides derived from published font metrics (unitsPerEm-normalised),
@@ -26,10 +26,12 @@
          size-adjust 118.0%, ascent 90.5%, descent 57.1%, gap 0%
          (Baloo 2 is an unusually tall rounded face — ascent+descent is
          1.74x its own upm — so this fallback box runs taller than the
-         Inter one below; approximate but keeps the swap size-for-size.)
-     Inter: upm 2816, ascent 2728, descent 680, lineGap 0
-       → over Arial (upm 2048, asc 1854, desc 434):
-         size-adjust 107.4%, ascent 90.20%, descent 22.48%, gap 0%
+         Figtree one below; approximate but keeps the swap size-for-size.)
+     Figtree: upm 1000, ascent 950, descent 250, lineGap 0
+       → size-adjust measured in-browser (canvas measureText of a
+         body-copy sample, Figtree vs Arial at 100px: width ratio
+         0.9956), then ascent/descent re-expressed against it:
+         size-adjust 99.56%, ascent 95.42%, descent 25.11%, gap 0%
    ───────────────────────────────────────────────────────── */
 @font-face {
   font-family: "Baloo 2 Fallback";
@@ -40,11 +42,11 @@
   line-gap-override: 0%;
 }
 @font-face {
-  font-family: "Inter Fallback";
+  font-family: "Figtree Fallback";
   src: local("Arial");
-  size-adjust: 107.4%;
-  ascent-override: 90.20%;
-  descent-override: 22.48%;
+  size-adjust: 99.56%;
+  ascent-override: 95.42%;
+  descent-override: 25.11%;
   line-gap-override: 0%;
 }
 
@@ -61,7 +63,7 @@
 @theme static {
   --font-display: "Baloo 2 Variable", "Baloo 2 Fallback", ui-rounded,
     "Arial Rounded MT Bold", system-ui, sans-serif;
-  --font-sans: "Inter Variable", "Inter Fallback", ui-sans-serif, system-ui,
+  --font-sans: "Figtree Variable", "Figtree Fallback", ui-sans-serif, system-ui,
     -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
 
@@ -148,6 +150,13 @@
 /* ── Layer 2: semantic slots (dusk, unconditional) ──────────── */
 :root {
   color-scheme: dark;
+
+  /* Corner radii — three steps, used everywhere: panels (cards, the
+     nav bar, the hero panel, the player), controls (buttons, segmented
+     toggles), tags (chips). Nested media steps down one size. */
+  --radius-panel: 24px;
+  --radius-control: 12px;
+  --radius-tag: 8px;
 
   --bg: var(--color-dusk);
   --surface: var(--color-twilight);
@@ -252,13 +261,34 @@ h3 { font-size: clamp(1.4rem, 2.6vw, 1.75rem); }
 
 /* ── eyebrow (replaces .manual-label) ──────────────────────── */
 .eyebrow {
-  font-family: var(--font-mono);
+  font-family: var(--font-display);
   font-size: 0.78rem;
-  font-weight: 500;
-  letter-spacing: 0.18em;
+  font-weight: 600;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   /* muted-2, not accent: 12.5px text needs 4.5:1 — accent doesn't reliably clear it at this size */
   color: var(--muted-2);
+}
+
+/* ── text links — moonmilk text, ember underline ─────────────
+   Ember is reserved for "you can act here". A link at rest is fg
+   text carrying an ember underline (the underline is what marks it
+   as a link — never color alone); on hover/focus the text turns
+   ember too. Inside a .group card link, hovering the card lights it. */
+.text-link {
+  color: var(--fg);
+  font-weight: 500;
+  text-decoration-line: underline;
+  text-decoration-color: color-mix(in srgb, var(--accent) 75%, transparent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  transition: color 0.2s ease, text-decoration-color 0.2s ease;
+}
+.text-link:hover,
+.text-link:focus-visible,
+.group:hover .text-link {
+  color: var(--accent);
+  text-decoration-color: var(--accent);
 }
 
 /* ── blinking cursor (kept) ────────────────────────────────── */
@@ -283,7 +313,7 @@ h3 { font-size: clamp(1.4rem, 2.6vw, 1.75rem); }
   backdrop-filter: blur(14px) saturate(1.2);
   -webkit-backdrop-filter: blur(14px) saturate(1.2);
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: var(--radius-panel);
   box-shadow: var(--shadow-card);
   transition: box-shadow 0.25s ease, transform 0.25s ease,
     border-color 0.25s ease;
@@ -347,7 +377,7 @@ h3 { font-size: clamp(1.4rem, 2.6vw, 1.75rem); }
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
   border: 1px solid var(--line-strong);
-  border-radius: 24px;
+  border-radius: var(--radius-panel);
   transition: border-color 0.25s ease, box-shadow 0.25s ease;
 }
 .card-outline-hover:hover,
@@ -356,19 +386,19 @@ h3 { font-size: clamp(1.4rem, 2.6vw, 1.75rem); }
   box-shadow: var(--shadow-card-hover);
 }
 
-/* ── buttons — outlined accent, 8px radius, no box-shadow ───── */
+/* ── buttons — outlined accent, control radius, no box-shadow ── */
 .btn {
-  font-family: var(--font-sans);
-  font-size: 0.95rem;
-  font-weight: 500;
-  letter-spacing: -0.01em;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
   padding: 0.6rem 1.15rem;
   border: 1px solid transparent;
-  border-radius: 8px;
+  border-radius: var(--radius-control);
   cursor: pointer;
   transition: background-color 0.2s ease, color 0.2s ease,
     border-color 0.2s ease, transform 0.12s ease;
@@ -404,23 +434,21 @@ h3 { font-size: clamp(1.4rem, 2.6vw, 1.75rem); }
   background: color-mix(in srgb, var(--accent) 85%, white);
 }
 
-/* ── pill buttons — mono-uppercase, fully rounded ────────────
-   Small pill-shaped CTA, the "thin-outlined on near-black" language's
-   button: mono/uppercase/tracked like an eyebrow, not a headline
-   weight. Default is hairline-outlined and transparent; solid is the
-   filled variant (this is the "CONTACT →" style button — inverted fg
-   fill on near-black reads as the loudest CTA available). */
-.pill-btn {
+/* ── soft buttons — the site's small CTA ─────────────────────
+   Display face in sentence case ("See honest pricing", not
+   "SEE HONEST PRICING"), soft control-radius corners, hairline
+   outline, transparent. Solid is the filled variant — inverted fg
+   fill on dusk reads as the loudest CTA available. */
+.soft-btn {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  padding: 0.55rem 1.1rem;
-  border-radius: 999px;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.2;
+  padding: 0.6rem 1.15rem;
+  border-radius: var(--radius-control);
   border: 1px solid var(--line-strong);
   background: transparent;
   color: var(--fg);
@@ -428,26 +456,26 @@ h3 { font-size: clamp(1.4rem, 2.6vw, 1.75rem); }
   transition: border-color 0.2s ease, color 0.2s ease,
     background-color 0.2s ease;
 }
-.pill-btn:hover,
-.pill-btn:focus-visible {
+.soft-btn:hover,
+.soft-btn:focus-visible {
   border-color: var(--accent);
   color: var(--accent);
 }
-/* solid: inverted fill (fg on dusk), the loudest pill variant */
-.pill-btn-solid {
+/* solid: inverted fill (fg on dusk), the loudest variant */
+.soft-btn-solid {
   background: var(--fg);
   border-color: transparent;
   color: var(--color-dusk);
 }
-.pill-btn-solid:hover,
-.pill-btn-solid:focus-visible {
+.soft-btn-solid:hover,
+.soft-btn-solid:focus-visible {
   border-color: transparent;
   color: var(--color-dusk);
   filter: brightness(1.08);
   transform: translateY(-1px);
 }
 
-/* ── chips — tiny mono tag labels ─────────────────────────────
+/* ── chips — tiny uppercase tag labels ─────────────────────────────
    Small metadata/tag labels (category tags, stack badges) for the
    thin-outlined-card language. Sits directly on near-black by
    default; .chip-on-image adds a scrim fill for legibility when
@@ -461,13 +489,13 @@ h3 { font-size: clamp(1.4rem, 2.6vw, 1.75rem); }
 .chip {
   display: inline-flex;
   align-items: center;
-  font-family: var(--font-mono);
-  font-size: 0.62rem;
-  font-weight: 500;
-  letter-spacing: 0.08em;
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   padding: 0.2rem 0.55rem;
-  border-radius: 8px;
+  border-radius: var(--radius-tag);
   border: 1px solid var(--line-strong);
   color: var(--body);
 }
@@ -723,7 +751,7 @@ h3 { font-size: clamp(1.4rem, 2.6vw, 1.75rem); }
   min-height: 560px;
 }
 
-/* scroll cue — mono lowercase label + chevron, muted, bottom center,
+/* scroll cue — small lowercase label + chevron, muted, bottom center,
    gentle bob. Decorative (aria-hidden in markup). Sits above the card
    layer's flow but below page content; pointer-events off. */
 .hero-scroll-cue {
@@ -741,9 +769,9 @@ h3 { font-size: clamp(1.4rem, 2.6vw, 1.75rem); }
   opacity: 0.7;
 }
 .hero-scroll-cue-label {
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.22em;
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
   text-transform: lowercase;
 }
 .hero-scroll-cue-chevron {

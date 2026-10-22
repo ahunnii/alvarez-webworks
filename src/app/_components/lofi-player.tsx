@@ -328,14 +328,14 @@ export function LofiPlayer() {
           aria-label="Open lofi player"
           aria-expanded={false}
           onClick={() => setCollapsed(false)}
-          className="frosted flex h-11 min-w-11 items-center gap-2 rounded-full px-3 text-fg shadow-[var(--shadow-card)] transition-transform hover:-translate-y-0.5"
+          className="frosted flex h-11 min-w-11 items-center gap-2 rounded-xl px-3 text-fg shadow-[var(--shadow-card)] transition-transform hover:-translate-y-0.5"
         >
           <CassetteGlyph playing={playing} size={22} />
           {playing ? <EqualizerBars /> : null}
         </button>
       ) : (
         <div
-          className="frosted w-[260px] rounded-2xl p-3 text-fg shadow-[var(--shadow-card)]"
+          className="frosted w-[260px] rounded-3xl p-4 text-fg shadow-[var(--shadow-card)]"
           aria-expanded={true}
         >
           <div className="mb-2 flex items-start justify-between gap-2">

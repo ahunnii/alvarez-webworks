@@ -59,7 +59,7 @@ export default function AboutPage() {
                     key={f.k}
                     className="flex items-baseline justify-between gap-3 border-b border-line py-1.5 text-[15px] last:border-0"
                   >
-                    <dt className="font-mono text-xs tracking-wider text-muted-2 uppercase">
+                    <dt className="font-display font-semibold text-xs tracking-[0.08em] text-muted-2 uppercase">
                       {f.k}
                     </dt>
                     <dd className="font-medium text-fg">{f.v}</dd>

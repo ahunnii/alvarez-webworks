@@ -92,7 +92,7 @@ export default function WorkPage() {
               {WORK.walkthrough.map((w, i) => (
                 <li key={w.step} className="relative border-l border-line pb-10 pl-6">
                   <Reveal delay={i * 70}>
-                    <p className="font-sans text-sm font-medium tracking-[0.16em] text-accent">
+                    <p className="font-sans text-sm font-medium tracking-[0.16em] text-body">
                       {w.step}
                     </p>
                     <h3 className="font-display mt-2 text-xl font-semibold text-fg">

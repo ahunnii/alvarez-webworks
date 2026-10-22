@@ -27,7 +27,7 @@ export function ProofSection() {
           <ul className="space-y-3">
             {PROOF.guarantees.map((g) => (
               <li key={g} className="flex items-start gap-3 text-[15px] font-medium text-fg">
-                <span className="mt-0.5 text-accent" aria-hidden="true">
+                <span className="mt-0.5 text-muted-2" aria-hidden="true">
                   ✓
                 </span>
                 <span>{g}</span>
@@ -45,7 +45,7 @@ export function ProofSection() {
                   key={row.key}
                   className="card flex flex-col items-center gap-1 p-5 text-center"
                 >
-                  <p className="font-mono text-2xl font-medium text-accent">
+                  <p className="font-display font-semibold tabular-nums text-2xl text-fg">
                     {value === null ? (
                       <span aria-hidden="true">—</span>
                     ) : (

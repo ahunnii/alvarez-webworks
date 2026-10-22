@@ -59,20 +59,20 @@ export default function ContactPage() {
             <div>
               <dl className="space-y-6">
                 <div>
-                  <dt className="font-mono text-xs tracking-[0.16em] text-body uppercase">
+                  <dt className="font-display font-semibold text-xs tracking-[0.08em] text-body uppercase">
                     {CONTACT.phoneLabel}
                   </dt>
                   <dd className="mt-1">
                     <a
                       href={SITE.phoneHref}
-                      className="font-mono text-2xl font-medium text-accent hover:text-accent-strong"
+                      className="text-link font-display font-semibold tabular-nums text-2xl"
                     >
                       {SITE.phone}
                     </a>
                   </dd>
                 </div>
                 <div>
-                  <dt className="font-mono text-xs tracking-[0.16em] text-body uppercase">
+                  <dt className="font-display font-semibold text-xs tracking-[0.08em] text-body uppercase">
                     Email
                   </dt>
                   <dd className="mt-1">

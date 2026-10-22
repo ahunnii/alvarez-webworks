@@ -23,7 +23,7 @@ export function MoreProjects({ currentSlug }: { currentSlug: string }) {
         >
           More from the desk
         </h2>
-        <Link href="/work" className="pill-btn no-underline">
+        <Link href="/work" className="soft-btn no-underline">
           See all projects
           <span aria-hidden="true">{"->"}</span>
         </Link>

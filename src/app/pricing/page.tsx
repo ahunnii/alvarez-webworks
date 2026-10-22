@@ -60,17 +60,17 @@ export default function PricingPage() {
                   <p className="mt-3">
                     <Price
                       price={t.priceFrom}
-                      className="font-mono text-3xl font-medium text-accent"
+                      className="font-display font-semibold tabular-nums text-3xl text-fg"
                     />
                   </p>
-                  <p className="mt-1 font-mono text-sm text-muted-2">
+                  <p className="mt-1 text-sm text-muted-2">
                     {t.range === "Let's talk" ? t.per : `${t.range} typical · ${t.per}`}
                   </p>
                   <p className="mt-4 leading-relaxed text-body">{t.blurb}</p>
                   <ul className="mt-6 flex-1 space-y-2 text-[15px] text-body">
                     {t.includes.map((line) => (
                       <li key={line} className="flex items-start gap-2">
-                        <span className="text-accent" aria-hidden="true">
+                        <span className="text-muted-2" aria-hidden="true">
                           ✓
                         </span>
                         <span>{line}</span>
@@ -96,7 +96,7 @@ export default function PricingPage() {
                     <h2 className="font-display text-xl font-semibold text-fg">
                       {PRICING.care.name}
                     </h2>
-                    <span className="inline-flex items-center rounded-full border border-line px-2.5 py-1 font-sans text-[11px] font-medium tracking-wide text-muted-2 uppercase">
+                    <span className="chip text-muted-2">
                       No contract
                     </span>
                   </div>
@@ -105,13 +105,13 @@ export default function PricingPage() {
                   </p>
                 </div>
                 <div className="text-left md:text-right">
-                  <p className="font-mono text-4xl font-medium text-accent">
+                  <p className="font-display font-semibold tabular-nums text-4xl text-fg">
                     <Price price={PRICING.care.price} className="" />
                     <span className="text-base font-medium text-muted-2">/mo</span>
                   </p>
                   <Link
                     href="/contact"
-                    className="mt-3 inline-block font-medium text-accent underline decoration-2 underline-offset-4 hover:text-accent-strong"
+                    className="mt-3 inline-block text-link"
                   >
                     Add a care plan {"->"}
                   </Link>
@@ -125,7 +125,7 @@ export default function PricingPage() {
                 <p className="text-lg leading-relaxed text-fg">
                   <strong>How paying works:</strong> {PRICING.deposit}
                 </p>
-                <p className="mt-3 font-mono text-sm text-body">
+                <p className="mt-3 text-sm text-body">
                   Questions about a number? Call me: {SITE.phone}. I&apos;ll give you
                   a straight answer.
                 </p>

@@ -49,7 +49,7 @@ export function ResultsBand({
                 </>
               )}
             </dd>
-            <dt className="mt-1 font-mono text-[11px] tracking-[0.12em] text-muted-2 uppercase">
+            <dt className="mt-1 font-display font-semibold text-[11px] tracking-[0.08em] text-muted-2 uppercase">
               {stat.label}
             </dt>
           </div>
