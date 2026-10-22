@@ -221,7 +221,7 @@ export function HeroScene() {
             keeps the panel clear of the absolutely-positioned
             "Scroll to explore" pill. */}
         <div className="pointer-events-none absolute inset-0 z-10 flex items-end">
-          <div className="mx-auto w-full max-w-6xl px-4 pb-24 md:px-8 md:pb-16">
+          <div className="mx-auto w-full max-w-6xl px-4 pb-24 md:px-8">
             <div className="frosted-deep pointer-events-auto max-w-xl rounded-3xl p-5 sm:p-7">
               <p className="font-display font-semibold text-[0.72rem] tracking-wide text-body uppercase">
                 {HERO.kicker}
