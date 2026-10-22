@@ -542,48 +542,6 @@ h3 { font-size: clamp(1.4rem, 2.6vw, 1.75rem); }
   background-position: 0 0, 1px 2px;
 }
 
-/* ── photo slot placeholder ──────────────────────────────────
-   Was a dashed "wireframe" utility frame — read as scaffolding
-   against the rest of the site's art-directed language (PageStage's
-   gradient wash, .card-outline's hairline panels). Restyled as a
-   small dusk gradient "set piece" instead: a calm two-tone wash in
-   the same rounded/hairline frame as .card-outline, a .chip-style
-   mono label tucked in a corner, and the shoot-direction copy
-   demoted to a small, bottom-aligned, muted caption rather than a
-   callout — set-dressing, not a blueprint.
-
-   Renders in three different contexts (about's .card, contact's and
-   services/[slug]'s bare placement directly over PageStage — see
-   those page files), so the wash + corner scrim are opaque/self-
-   contained rather than relying on whatever surface it sits in:
-   the bottom scrim strip is sized like .card-outline's fill
-   (rgba(22,21,31,0.8) — see .chip-on-image, same recipe) so
-   text-muted-2 clears 4.5:1 against it regardless of the gradient
-   colors passed in behind. */
-.photo-slot {
-  position: relative;
-  border: 1px solid var(--line-strong);
-  border-radius: 14px;
-  overflow: hidden;
-  background:
-    radial-gradient(65% 55% at 85% 15%, rgba(255, 255, 255, 0.07), transparent 70%),
-    linear-gradient(135deg, #2b2140, #6e3b5c);
-  display: flex;
-  align-items: flex-end;
-  justify-content: stretch;
-}
-.photo-slot .photo-slot-tag {
-  position: absolute;
-  top: 0.7rem;
-  right: 0.7rem;
-}
-.photo-slot .photo-slot-caption {
-  position: relative;
-  width: 100%;
-  padding: 0.85rem 1rem;
-  background: linear-gradient(to top, rgba(22, 21, 31, 0.8) 0%, rgba(22, 21, 31, 0) 100%);
-}
-
 /* ── photo prop — lofi touch for a portrait card propped in copy ──
    A small, tasteful tilt (like a photo propped on a desk), straight-
    ening on hover/focus. No-bounce: a single ease-out transform, no

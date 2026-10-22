@@ -1,7 +1,7 @@
 import { type Metadata } from "next";
 import Link from "next/link";
 
-import { ABOUT, PAGE_ART, PAGE_STAGE_IMAGE, SHOTS, SITE } from "~/content";
+import { ABOUT, CLOSERS, PAGE_ART, PAGE_STAGE_IMAGE, SHOTS, SITE } from "~/content";
 import { aboutPage, breadcrumbs, person } from "~/lib/schema";
 import { BigCta } from "../_components/sections";
 import { JsonLd } from "../_components/json-ld";
@@ -42,39 +42,33 @@ export default function AboutPage() {
             floors). about's own content (portrait card, WhyAlvarez)
             follows below, unchanged. */}
         <PageHero
-          kicker="About the owner (that's the whole staff)"
+          kicker="Alvarez Webworks"
           title={ABOUT.headline}
         />
 
         <section className="mx-auto max-w-6xl px-5 py-20 md:px-8 md:py-28">
           <div className="card p-7 md:p-9">
-            <div className="md:float-right md:ml-9 md:mb-6 md:w-[280px] lg:w-[320px]">
-              {/* portrait — replace /public/andrew.jpg. Slight propped-
-                  photo tilt, straightens on hover; killed entirely
-                  under prefers-reduced-motion (see globals.css). */}
-              <div className="photo-prop mx-auto w-full max-w-[280px] md:max-w-none">
-                <PhotoSlot shot={SHOTS.aboutPortrait} className="aspect-[4/5]" />
-                <dl className="mt-4 space-y-1.5 px-1 pb-1">
-                  {ABOUT.facts.map((f) => (
-                    <div
-                      key={f.k}
-                      className="flex items-baseline justify-between gap-3 border-b border-line py-1.5 text-[15px] last:border-0"
-                    >
-                      <dt className="font-mono text-xs tracking-wider text-muted-2 uppercase">
-                        {f.k}
-                      </dt>
-                      <dd className="font-medium text-fg">{f.v}</dd>
-                    </div>
-                  ))}
-                </dl>
-              </div>
+            <div className="mb-6 md:float-right md:ml-9 md:w-[280px] lg:w-[320px]">
+              {/* portrait — renders only once SHOTS.aboutPortrait has a
+                  real src. Slight propped-photo tilt, straightens on
+                  hover; killed under prefers-reduced-motion. */}
+              <PhotoSlot shot={SHOTS.aboutPortrait} className="photo-prop mb-4 aspect-[4/5]" />
+              <dl className="space-y-1.5 px-1 pb-1">
+                {ABOUT.facts.map((f) => (
+                  <div
+                    key={f.k}
+                    className="flex items-baseline justify-between gap-3 border-b border-line py-1.5 text-[15px] last:border-0"
+                  >
+                    <dt className="font-mono text-xs tracking-wider text-muted-2 uppercase">
+                      {f.k}
+                    </dt>
+                    <dd className="font-medium text-fg">{f.v}</dd>
+                  </div>
+                ))}
+              </dl>
             </div>
 
             <div className="space-y-5 text-lg leading-relaxed text-body">
-              <p>
-                Alvarez Webworks is a one-person web design studio in Frankenmuth,
-                Michigan, serving the Great Lakes Bay Region.
-              </p>
               {ABOUT.paragraphs.map((p) => (
                 <p key={p.slice(0, 24)}>{p}</p>
               ))}
@@ -94,7 +88,7 @@ export default function AboutPage() {
           <WhyAlvarez />
         </section>
 
-        <BigCta />
+        <BigCta closer={CLOSERS.about} />
       </div>
     </>
   );

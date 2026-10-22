@@ -1,12 +1,13 @@
 import { HeroScene } from "./_components/hero-scene/hero-scene";
+import { CLOSERS } from "~/content";
 import {
   BigCta,
   IntroCard,
   PricingStrip,
   ServicesHome,
-  StatementBand,
   WorkGrid,
 } from "./_components/sections";
+import { WhyAlvarezTeaser } from "./_components/why-alvarez";
 
 export default function HomePage() {
   return (
@@ -22,16 +23,18 @@ export default function HomePage() {
         <section id="intro" aria-label="Introduction" className="scroll-mt-24 pt-24 md:pt-32">
           <IntroCard />
         </section>
-        {/* 2 · statement band — bold heading + trust facts row */}
-        <StatementBand />
+        {/* 2 · the name story — Elvira & Bernard, linking to /about */}
+        <section aria-label="Why the name Alvarez" className="mx-auto max-w-3xl px-5 pt-16 md:px-8 md:pt-20">
+          <WhyAlvarezTeaser />
+        </section>
         {/* 3 · work grid — six image cards */}
         <WorkGrid />
-        {/* 4 · services columns — four outlined columns */}
+        {/* 4 · services — one outlined panel, four plain rows */}
         <ServicesHome />
         {/* 5 · pricing strip — slim published-prices row */}
         <PricingStrip />
         {/* 6 · final CTA */}
-        <BigCta />
+        <BigCta closer={CLOSERS.home} />
       </div>
     </>
   );

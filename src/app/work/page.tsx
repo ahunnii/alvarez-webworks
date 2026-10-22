@@ -1,13 +1,6 @@
 import { type Metadata } from "next";
 
-import {
-  COMING_SOON,
-  PAGE_ART,
-  PAGE_STAGE_IMAGE,
-  PROJECTS,
-  SITE,
-  WORK,
-} from "~/content";
+import { CLOSERS, COMING_SOON, PAGE_ART, PAGE_STAGE_IMAGE, PROJECTS, SITE, WORK } from "~/content";
 import { breadcrumbs } from "~/lib/schema";
 import { PageHero, PageStage } from "../_components/page-stage";
 import { BigCta } from "../_components/sections";
@@ -16,7 +9,7 @@ import { Reveal } from "../_components/reveal";
 import { coverForSlug, ProjectCard } from "../_components/project/project-card";
 
 export const metadata: Metadata = {
-  title: "Our Work — Real Client Projects",
+  title: "Work — Real Client Projects",
   description:
     "Real projects for real businesses — websites and platforms I've built and still maintain, many through the Center for Generative Justice and its participants.",
   alternates: { canonical: "/work" },
@@ -112,17 +105,9 @@ export default function WorkPage() {
             </ol>
           </div>
 
-          <Reveal>
-            <div className="card relative mt-16 max-w-2xl p-8">
-              <span className="eyebrow absolute -top-3.5 left-6 bg-surface px-2">
-                Honest by policy
-              </span>
-              <p className="mt-2 leading-relaxed text-body">{WORK.honesty}</p>
-            </div>
-          </Reveal>
         </div>
       </section>
-      <BigCta />
+      <BigCta closer={CLOSERS.work} />
       </div>
     </>
   );

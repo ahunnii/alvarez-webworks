@@ -1,7 +1,7 @@
 import { type Metadata } from "next";
 import { notFound } from "next/navigation";
 
-import { PROJECTS, SITE } from "~/content";
+import { CLOSERS, PROJECTS, SITE } from "~/content";
 import { breadcrumbs } from "~/lib/schema";
 import { BigCta } from "../../_components/sections";
 import { JsonLd } from "../../_components/json-ld";
@@ -30,7 +30,7 @@ import { ResultsBand } from "../../_components/project/results-band";
        and ResultsBand (count-up stats) — the interactive trio in
        src/app/_components/project/.
      - MoreProjects ("Explore more projects" grid, excludes current)
-     - BigCta (shared site-wide closer)
+     - BigCta (CLOSERS.work)
    ───────────────────────────────────────────────────────── */
 
 export function generateStaticParams() {
@@ -186,7 +186,7 @@ export default async function ProjectDetailPage({
         </section>
 
         <MoreProjects currentSlug={project.slug} />
-        <BigCta />
+        <BigCta closer={CLOSERS.work} />
       </div>
     </>
   );

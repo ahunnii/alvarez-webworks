@@ -1,7 +1,7 @@
 import { type Metadata } from "next";
 import Link from "next/link";
 
-import { FAQ_GENERAL, PAGE_ART, PAGE_STAGE_IMAGE, PRICING, SITE } from "~/content";
+import { CLOSERS, FAQ_GENERAL, PAGE_ART, PAGE_STAGE_IMAGE, PRICING, SITE } from "~/content";
 import { breadcrumbs, faqPage, offerCatalog } from "~/lib/schema";
 import { CountUp } from "../_components/count-up";
 import { BigCta } from "../_components/sections";
@@ -9,7 +9,6 @@ import { JsonLd } from "../_components/json-ld";
 import { Reveal } from "../_components/reveal";
 import { PageHero, PageStage } from "../_components/page-stage";
 import { AffordabilityBlock } from "../_components/affordability";
-import { ProofSection } from "../_components/proof";
 
 /* "$1,900" -> animated count-up; "Let's talk" -> plain text */
 function Price({ price, className }: { price: string; className: string }) {
@@ -56,16 +55,7 @@ export default function PricingPage() {
             <div className="grid gap-6 lg:grid-cols-3">
               {PRICING.tiers.map((t, i) => (
                 <Reveal key={t.name} delay={i * 80}>
-                <div
-                  className={`card relative flex h-full flex-col p-8 ${
-                    t.featured ? "border-2 border-accent" : ""
-                  }`}
-                >
-                  {t.featured && (
-                    <span className="eyebrow absolute -top-3.5 left-6 bg-surface px-2">
-                      Most popular
-                    </span>
-                  )}
+                <div className="card relative flex h-full flex-col p-8">
                   <h2 className="font-display text-xl font-semibold text-fg">{t.name}</h2>
                   <p className="mt-3">
                     <Price
@@ -119,8 +109,11 @@ export default function PricingPage() {
                     <Price price={PRICING.care.price} className="" />
                     <span className="text-base font-medium text-muted-2">/mo</span>
                   </p>
-                  <Link href="/contact" className="btn btn-primary mt-4">
-                    Add care plan
+                  <Link
+                    href="/contact"
+                    className="mt-3 inline-block font-medium text-accent underline decoration-2 underline-offset-4 hover:text-accent-strong"
+                  >
+                    Add a care plan {"->"}
                   </Link>
                 </div>
               </div>
@@ -128,20 +121,10 @@ export default function PricingPage() {
 
             {/* the promise */}
             <Reveal>
-              <div className="mt-12 max-w-2xl border-l-4 border-accent pl-6">
+              <div className="card mt-12 max-w-2xl p-7 md:p-8">
                 <p className="text-lg leading-relaxed text-fg">
                   <strong>How paying works:</strong> {PRICING.deposit}
                 </p>
-                {/* Contrast fix: this border-l-4 callout has no card fill
-                    (by design — a quote-style accent rule, not a panel),
-                    so its text-muted-2 line sat bare over the stage. This
-                    block sits well past the top band and past the 60svh
-                    point where .hero-scrim is fully seated on any real
-                    scroll, but the design invariant forbids muted text
-                    bare over the scene regardless of scroll position —
-                    switched to text-body (11.05:1 opaque) rather than
-                    adding a full card, which would clash with the
-                    intentional bare accent-rule styling here. */}
                 <p className="mt-3 font-mono text-sm text-body">
                   Questions about a number? Call me: {SITE.phone}. I&apos;ll give you
                   a straight answer.
@@ -165,13 +148,9 @@ export default function PricingPage() {
                 ))}
               </div>
             </div>
-
-            <div className="mt-20 max-w-3xl">
-              <ProofSection />
-            </div>
           </div>
         </div>
-        <BigCta />
+        <BigCta closer={CLOSERS.pricing} />
       </div>
     </>
   );

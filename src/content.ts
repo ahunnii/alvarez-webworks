@@ -26,70 +26,29 @@ export const SITE = {
 
 export const HERO = {
   kicker: "Frankenmuth, Michigan",
-  headline: "We make the web work for you.",
-  sub: "Websites for small businesses — built, explained, and looked after by one person who answers the phone. (Hi. I'm Andrew.)",
-  /* Rotating lines — continue the headline's sentence. Keep them short. */
-  rotating: [
-    "so you can get back to running the shop.",
-    "so new customers can actually find you.",
-    "so you never have to learn what “DNS” means.",
-    "one honest website at a time.",
-    "rain or shine. Mostly rain — it's Michigan.",
-  ],
+  headline: "Websites for small businesses around Frankenmuth.",
+  sub: "Built, explained, and looked after by one person who answers the phone. Hi, I'm Andrew.",
   ctaPrimary: "See honest pricing",
   ctaSecondary: "Call or text me",
 } as const;
 
 export const TRUST_ROW = [
   { label: "You talk to", value: "the builder, always" },
-  { label: "Pricing", value: "published ranges — your written quote is final" },
+  { label: "Pricing", value: "published ranges; your written quote is final" },
   { label: "Reply time", value: "by the next business day" },
 ] as const;
-
-/* ── Home page intro moment — one line, right under the hero ──
-   Sets the register for everything that follows: plain, first
-   person, no hype. */
-export const HOME_INTRO =
-  "I build one website at a time, by hand, for people I actually talk to — here's how that works." as const;
-
-/* ── Home page work teaser — heading + blurb above the featured
-   case study and concept build, plus the link to the full /work
-   page. Copy only; the components live in sections.tsx. */
-export const WORK_HOME = {
-  title: "What have you actually built?",
-  blurb:
-    "One real client project, underway right now, plus a look at a concept build to show the range.",
-  cta: "See the work",
-} as const;
 
 /* ── Home page — the rebuilt section copy ─────────────────────
    All the new homepage strings live here so the components stay
    free of hardcoded words. Voice is the same throughout: first
-   person, plain, warm, no hype. These are ADDITIVE — the older
-   HOME_INTRO / WORK_HOME above are still consumed elsewhere and
-   left untouched. */
+   person, plain, warm, no hype. */
 export const HOME = {
   /* Intro card — two short paragraphs, small body text, with the
      spot illustration of Andrew perched on the top-right corner. */
   intro: {
     paragraphs: [
-      "I'm Andrew. Alvarez Webworks is just me — I design your website, I build it by hand, and I'm the person who answers when you call. No account managers, no ticket numbers, no handoffs.",
+      "I'm Andrew. Alvarez Webworks is just me: I design your website, I build it, and I'm the person who answers when you call. No account managers, no ticket numbers, no handoffs.",
       "I work with small businesses around Frankenmuth and the Great Lakes Bay Region. One project at a time, explained in plain English, priced out loud. Here's how that looks.",
-    ],
-  },
-  /* Statement band — big bare heading + the trust facts rendered
-     as an evenly-spaced row, logo-wall rhythm (big value, tiny
-     mono label). Values are short on purpose so the row reads
-     clean; the fuller TRUST_ROW strings stay for other surfaces. */
-  statement: {
-    heading: "Built for the businesses next door.",
-    facts: [
-      { value: "One person", label: "Start to finish" },
-      { value: "Published", label: "Prices, up front" },
-      /* "1 business day", not "< 1 day" — the short version has to stay
-         true on a Friday night. Kept to one line at mobile widths. */
-      { value: "1 business day", label: "Reply time" },
-      { value: "You own it", label: "Site, domain, all of it" },
     ],
   },
   /* Work grid — heading + SEE ALL link, then six image cards.
@@ -102,23 +61,49 @@ export const HOME = {
   /* Services columns — two-line bold heading + CONTACT pill, then
      the four SERVICES rendered as outlined columns with line icons. */
   services: {
-    heading: ["From first call to launch,", "built by hand with care."],
+    heading: "What I do.",
     cta: "Contact me",
   },
   /* Pricing moment — one slim outlined row-card. Prices are pulled
      from PRICING in the component; this is the framing copy. */
   pricing: {
-    heading: "Honest ranges, published on purpose.",
+    heading: "Prices, up front.",
     blurb:
-      "Most designers make you book a call to hear a number. I'd rather you know before we ever talk — the written quote you get is flat and final.",
+      "Most designers make you book a call to hear a number. I'd rather you know before we ever talk. The written quote you get is flat and final.",
     cta: "See all pricing",
   },
-  /* Final CTA — big friendly display heading + solid pill. */
+  /* Final CTA button label — the heading/blurb above it come from
+     CLOSERS, per page. */
   cta: {
-    heading: "Let's build something you'll own.",
-    blurb:
-      "Tell me about your business and I'll tell you plainly what I'd build, what it costs, and how long it takes.",
     cta: "Start the conversation",
+  },
+} as const;
+
+/* ── Per-page closers ─────────────────────────────────────────
+   BigCta's heading + blurb, one per page, so each page ends on
+   something said for that page rather than one site-wide slogan.
+   /contact has no closer: the form above it is the closer. */
+export const CLOSERS = {
+  home: {
+    heading: "Tell me about your business.",
+    blurb:
+      "I'll tell you plainly what I'd build, what it costs, and how long it takes.",
+  },
+  pricing: {
+    heading: "Not sure which tier fits?",
+    blurb: "Text me what you've got and I'll tell you where you'd land.",
+  },
+  services: {
+    heading: "Not sure which of these you need?",
+    blurb: "Tell me what's bugging you about your site, or that you don't have one yet. I'll sort out the rest.",
+  },
+  work: {
+    heading: "Want something like this for your business?",
+    blurb: "Tell me what you do and who your customers are. You'll hear back by the next business day.",
+  },
+  about: {
+    heading: "Want to talk it over?",
+    blurb: "I'm the one who picks up. Call, text, or send a note.",
   },
 } as const;
 
@@ -140,7 +125,7 @@ export const HOME_WORK = [
   {
     id: "artisanal-futures",
     title: "Artisanal Futures",
-    tags: ["PLATFORM", "DETROIT-AREA"],
+    tags: ["WEB APP", "DETROIT-AREA"],
     href: "/work/artisanal-futures",
     art: ["#3a2a1a", "#c96f2a"],
     placeholder: false,
@@ -148,7 +133,7 @@ export const HOME_WORK = [
   {
     id: "ubuntu-ai",
     title: "Ubuntu AI",
-    tags: ["PLATFORM", "TEAM PROJECT"],
+    tags: ["WEB APP", "TEAM PROJECT"],
     href: "/work/ubuntu-ai",
     art: ["#3d2f1a", "#a67c3d"],
     placeholder: false,
@@ -156,7 +141,7 @@ export const HOME_WORK = [
   {
     id: "csdt",
     title: "CSDTs",
-    tags: ["LEGACY", "EDUCATION"],
+    tags: ["REBUILD", "EDUCATION"],
     href: "/work/csdt",
     art: ["#2a1f3a", "#7d4a6e"],
     placeholder: false,
@@ -184,14 +169,14 @@ export const WHY = {
   eyebrow: "Why “Alvarez”?",
   headline: "Why “Alvarez”?",
   paragraphs: [
-    "Alvarez is my grandparents' name — Elvira and Bernard. I never got to meet my grandfather. But my grandmother raised me, and everything I hold close came from her: how you treat people, how you show up, how you finish what you start.",
-    "They're the hardest-working people I've ever known. When it came time to name this business, I didn't want a made-up word or my own name on the door. I took theirs — because I want their work ethic in everything I build, and in every person I build it for.",
-    "That's the whole promise, really. Your business gets the kind of care Elvira and Bernard would recognize as work done right.",
+    "Alvarez is my grandparents' name: Elvira and Bernard. I never got to meet my grandfather. But my grandmother raised me, and everything I hold close came from her: how you treat people, how you show up, how you finish what you start.",
+    "They're the hardest-working people I've ever known. When it came time to name this business, I didn't want a made-up word or my own name on the door. I took theirs, because I want their work ethic in everything I build, and in every person I build it for.",
+    "Your business gets the kind of care Elvira and Bernard would recognize as work done right.",
   ],
   pullQuote:
     "I took their name because I want their work ethic in everything I build.",
   teaser: {
-    line: "This business is named after my grandparents, Elvira and Bernard — the hardest-working people I've ever known.",
+    line: "This business is named after my grandparents, Elvira and Bernard, the hardest-working people I've ever known.",
     cta: "Read the story",
   },
 } as const;
@@ -219,28 +204,27 @@ export const PAGE_ART = {
 export const SERVICES = [
   {
     slug: "new-website",
-    code: "SVC-01",
     nav: "A new website",
     title: "A brand-new website",
     short:
       "A clean, fast site that works on every phone and makes it easy for customers to call, book, or stop by.",
     hero: "Your website should do one job: turn a curious stranger into a customer.",
     body: [
-      "Most small-business sites fail quietly. They're slow, they look broken on a phone, or the phone number is three clicks deep. Customers don't complain — they just call the next place on Google.",
+      "Most small-business sites fail quietly. They're slow, they look broken on a phone, or the phone number is three clicks deep. Customers don't complain. They just call the next place on Google.",
       "I design and build your site by hand, around the one or two things your customers actually come to do: find your hours, see your menu or services, call you, book a time. Everything else stays out of the way.",
-      "You see the design before I build it, you get plain-English updates as we go, and when we launch, you own everything — the site, the domain, all of it.",
+      "You see the design before I build it, you get plain-English updates as we go, and when we launch, you own everything: the site, the domain, all of it.",
     ],
     includes: [
-      "Custom design built around your business — not a template with your logo pasted on",
+      "Custom design built around your business, not a template with your logo pasted on",
       "Works beautifully on phones, where most of your customers are",
       "Contact forms that land in your inbox, click-to-call everywhere",
       "Set up to show up in Google searches for your kind of business",
-      "A walkthrough and a handoff booklet — you own the keys",
+      "A walkthrough and a handoff booklet, so you hold the keys",
     ],
     faq: [
       {
         q: "How long does it take?",
-        a: "Most sites launch in 3–5 weeks. The biggest factor is how quickly we gather your words and photos — and I help with that.",
+        a: "Most sites launch in 3–5 weeks. The biggest factor is how quickly we gather your words and photos. I help with that.",
       },
       {
         q: "What do you need from me?",
@@ -248,26 +232,25 @@ export const SERVICES = [
       },
       {
         q: "Do I own the website?",
-        a: "Completely. The design, the domain, the accounts — all in your name, documented in a handoff booklet. If we ever part ways, you keep everything.",
+        a: "Completely. The design, the domain, the accounts: all in your name, documented in a handoff booklet. If we ever part ways, you keep everything.",
       },
     ],
   },
   {
     slug: "get-online",
-    code: "SVC-02",
     nav: "Get online, from zero",
     title: "Get online for the first time",
     short:
-      "Never had a website? I set up everything — domain, site, Google, email — and explain it all in plain English.",
+      "Never had a website? I set up everything (domain, site, Google, email) and explain it all in plain English.",
     hero: "No website yet? You're exactly who I built this for.",
     body: [
-      "Plenty of great businesses run on word of mouth and a Facebook page. That works — until someone new to town searches for what you do and finds your competitor instead, because you're invisible on Google.",
-      "Getting online involves a pile of fiddly pieces: a domain name, hosting, a website, a Google Business Profile, a professional email address. None of it is hard — but nobody ever explains it without jargon.",
-      "I set up the whole pile for you, in your name, and then walk you through it at your kitchen-table pace. When we're done you're not just online — you understand what you own.",
+      "Plenty of great businesses run on word of mouth and a Facebook page. That works, until someone new to town searches for what you do and finds your competitor instead, because you're invisible on Google.",
+      "Getting online involves a pile of fiddly pieces: a domain name, hosting, a website, a Google Business Profile, a professional email address. None of it is hard, but nobody ever explains it without jargon.",
+      "I set up the whole pile for you, then walk you through it at your kitchen-table pace. When we're done, you're online and you understand what you own.",
     ],
     includes: [
       "Your own domain name (yourbusiness.com), registered to you",
-      "A simple, handsome website — your hours, your story, your phone number",
+      "A simple, handsome website with your hours, your story, and your phone number",
       "Google Business Profile set up so you appear on Google Maps",
       "Professional email (you@yourbusiness.com)",
       "One plain-English walkthrough of everything, plus a booklet to keep",
@@ -279,33 +262,32 @@ export const SERVICES = [
       },
       {
         q: "What does it cost to keep a website running?",
-        a: "Typically $10–20/month for hosting and about $15/year for the domain — paid straight to those companies, in your name, no markup from me. I'll show you exactly where every dollar goes.",
+        a: "Typically $10–20/month for hosting and about $15/year for the domain, paid straight to those companies. No markup from me. I'll show you exactly where every dollar goes.",
       },
       {
         q: "Can't my nephew just do this?",
-        a: "Maybe! If he does, I'll happily be the backup plan. But sites built as favors tend to stall when the favor runs out — and then nobody knows the passwords.",
+        a: "Maybe! If he does, I'll happily be the backup plan. But sites built as favors tend to stall when the favor runs out, and then nobody knows the passwords.",
       },
     ],
   },
   {
     slug: "get-found",
-    code: "SVC-03",
     nav: "Get found on Google",
     title: "Get found on Google",
     short:
-      "Show up when people nearby search for what you do — and know which efforts are actually bringing customers in.",
+      "Show up when people nearby search for what you do, and know which efforts are actually bringing customers in.",
     hero: "When someone nearby searches for what you do, you should be the answer.",
     body: [
       "Most of your future customers will meet you the same way: they search “bakery near me” or “brake repair in your town,” look at the top three results, and call one. If you're not in that list, you don't exist for them.",
-      "Getting there isn't magic and it isn't a scam — it's unglamorous, honest work: a properly set-up Google Business Profile, pages that say what you do in the words customers use, steady reviews, and a site that loads fast.",
-      "I do that work, and I show you the numbers in a monthly note you can read in two minutes: how many people found you, what they searched, how many called. No dashboards, no jargon, no vanity metrics.",
+      "Getting there is unglamorous, honest work: a properly set-up Google Business Profile, pages that say what you do in the words customers use, steady reviews, and a site that loads fast.",
+      "I do that work, and I show you the numbers in a monthly note you can read in two minutes: how many people found you, what they searched, how many called.",
     ],
     includes: [
-      "Google Business Profile tuned and maintained — photos, hours, posts",
+      "Google Business Profile tuned and maintained: photos, hours, posts",
       "Your site's pages written to match the searches your customers make",
       "A simple system for asking happy customers for reviews",
       "A two-minute monthly report in plain English: found, clicked, called",
-      "Honest advice — if something isn't worth your money, I'll say so",
+      "Honest advice. If something isn't worth your money, I'll say so",
     ],
     faq: [
       {
@@ -314,27 +296,26 @@ export const SERVICES = [
       },
       {
         q: "Do I need to pay for ads?",
-        a: "Usually not at first. For most local businesses, the free stuff — Google profile, reviews, good pages — moves the needle most. If ads ever make sense, we'll talk about it in real dollars-in, customers-out terms.",
+        a: "Usually not at first. For most local businesses, the free stuff (Google profile, reviews, good pages) moves the needle most. If ads ever make sense, we'll talk about it in real dollars-in, customers-out terms.",
       },
     ],
   },
   {
     slug: "care-plan",
-    code: "SVC-04",
     nav: "Care plans",
-    title: "Keep it running",
+    title: "A care plan",
     short:
-      "Updates, backups, security, and small changes handled for a flat monthly rate — with a real person on the other end.",
-    hero: "Your website, looked after — so you never think about it.",
+      "Updates, backups, security, and small changes handled for a flat monthly rate, with a real person on the other end.",
+    hero: "Your website, looked after, so you never have to think about it.",
     body: [
-      "A website is a bit like a storefront: mostly it just needs someone keeping an eye on it — locks checked, glass cleaned, sign straight. Skip that long enough and small problems become expensive ones.",
-      "The care plan is simple: a flat monthly rate, no contract, cancel whenever. I keep your site updated, backed up, and secure, and I make your small changes — new hours, new photos, a new employee on the team page — usually within a couple of days.",
+      "A website is a bit like a storefront: mostly it just needs someone keeping an eye on it: locks checked, glass cleaned, sign straight. Skip that long enough and small problems become expensive ones.",
+      "The care plan is simple: a flat monthly rate, no contract, cancel whenever. I keep your site updated, backed up, and secure, and I make your small changes (new hours, new photos, a new employee on the team page), usually within a couple of days.",
       "Mostly, though, you're paying for this: when something's odd with your website, you don't google it at 11pm. You text me.",
     ],
     includes: [
       "Software updates, security monitoring, and daily backups",
-      "Small content changes each month — hours, photos, prices, pages",
-      "Your site watched — if it goes down, I usually know before you do",
+      "Small content changes each month: hours, photos, prices, pages",
+      "Your site watched. If it goes down, I usually know before you do",
       "Priority answers: I reply to care-plan clients first",
       "No contract. Cancel any month, keep everything, no hard feelings",
     ],
@@ -345,7 +326,7 @@ export const SERVICES = [
       },
       {
         q: "What if I cancel?",
-        a: "You keep your website, your domain, your everything — it was always in your name. I hand over a fresh copy of the handoff booklet and part as friends.",
+        a: "You keep your website, your domain, your everything. It was always yours. I hand over a fresh copy of the handoff booklet and part as friends.",
       },
     ],
   },
@@ -355,7 +336,7 @@ export const PROCESS = [
   {
     num: "01",
     title: "We talk",
-    body: "A real conversation — coffee, phone, or your shop counter. What you do, who your customers are, what the site needs to accomplish. You get a flat quote in writing.",
+    body: "A real conversation over coffee, on the phone, or at your shop counter. What you do, who your customers are, what the site needs to accomplish. You get a flat quote in writing.",
   },
   {
     num: "02",
@@ -365,20 +346,20 @@ export const PROCESS = [
   {
     num: "03",
     title: "I build it",
-    body: "Hand-built, fast, and tested on real phones. You get plain-English progress notes — never silence, never jargon.",
+    body: "Built fast and tested on real phones. You get plain-English progress notes along the way.",
   },
   {
     num: "04",
     title: "You own it",
-    body: "We launch, I hand you the keys and a booklet that explains everything you own. Then I stick around — launch is the start, not the end.",
+    body: "We launch, and I hand you the keys and a booklet that explains everything you own. After that, I still answer the phone.",
   },
 ] as const;
 
 export const PRICING = {
   intro:
-    "Real ranges, published on purpose. Half the web designers in Michigan make you book a sales call to hear a price. I'd rather you know before we ever talk — ranges published on purpose, and the written quote you get is flat and final.",
+    "Most web designers make you book a sales call to hear a price. Here are mine, published on purpose. The written quote you get is flat and final.",
   deposit:
-    "Every project: half up front, half at launch. Ranges are published on purpose so you know roughly where you'll land before we talk — but the written quote you get is flat and final. If I misjudge how long something takes, that's my problem, not yours.",
+    "Every project: half up front, half at launch. The written quote is flat and final. If I misjudge how long something takes, that's my problem, not yours.",
   tiers: [
     {
       name: "The Starter",
@@ -389,9 +370,9 @@ export const PRICING = {
       blurb:
         "For getting online, simply. A handsome one-page site with everything a customer needs to choose you.",
       includes: [
-        "One-page website — your story, services, hours, phone",
+        "One-page website: your story, services, hours, phone",
         "Domain, hosting, and professional email set up in your name",
-        "Google Business Profile — show up on Google Maps",
+        "Google Business Profile, so you show up on Google Maps",
         "Plain-English walkthrough + handoff booklet",
       ],
       cta: "Start here",
@@ -408,7 +389,7 @@ export const PRICING = {
       includes: [
         "Up to six pages, custom-designed around your business",
         "Written to match what your customers actually search",
-        "Contact forms, click-to-call, review links — everything wired",
+        "Contact forms, click-to-call, and review links, all wired up",
         "Everything in The Starter, included",
       ],
       cta: "Start the full site",
@@ -421,10 +402,10 @@ export const PRICING = {
       range: "Let's talk",
       per: "flat quote",
       blurb:
-        "Online booking, ordering, e-commerce, member areas — bigger builds get a friendly conversation and a flat quote in writing.",
+        "Online booking, ordering, e-commerce, member areas. Bigger builds get a friendly conversation and a flat quote in writing.",
       includes: [
         "A real conversation before any numbers",
-        "Flat quote — never hourly billing you can't predict",
+        "Flat quote, never hourly billing you can't predict",
         "Same rule as always: the quote is the price",
       ],
       cta: "Tell me your idea",
@@ -436,14 +417,14 @@ export const PRICING = {
     price: "$95",
     per: "per month · no contract",
     blurb:
-      "Updates, backups, security, and your small changes handled — with a person, not a ticket queue. Cancel any month, keep everything.",
+      "Updates, backups, security, and your small changes, handled by me. Cancel any month, keep everything.",
   },
   whatMovesThePrice: [
     "How many pages you need",
     "Whether you need help writing the words, or you're bringing your own",
-    "Photography — using what you have, or shooting new photos together",
+    "Photography: using what you have, or shooting new photos together",
     "Booking, ordering, or other custom features",
-    "Your timeline — rush jobs take more of my attention, not less craft",
+    "Your timeline: rush jobs take more of my attention",
   ],
   community: {
     eyebrow: "If money's tight",
@@ -451,7 +432,7 @@ export const PRICING = {
     doors: [
       {
         title: "Payment plans",
-        body: "Any project can be split over 3–6 months. No interest, no credit check, no awkwardness. We agree on it in writing like everything else.",
+        body: "Any project can be split over 3–6 months. No interest or credit check. We agree on it in writing like everything else.",
       },
       {
         title: "The community rate",
@@ -470,7 +451,7 @@ export const PRICING = {
   },
   vsDiy: {
     intro:
-      "This isn't a knock on Wix or Squarespace — if you have the time and enjoy it, a DIY builder is genuinely fine, and I'll say so. Here's the honest comparison, for when you'd rather it just be handled.",
+      "This isn't a knock on Wix or Squarespace. If you have the time and enjoy it, a DIY builder is genuinely fine. Here's the honest comparison, for when you'd rather it just be handled.",
     rows: [
       {
         aspect: "Monthly cost",
@@ -480,17 +461,17 @@ export const PRICING = {
       {
         aspect: "Who builds it",
         diy: "You, with a template and a weekend (or several)",
-        mine: "Me, by hand, around your actual customers",
+        mine: "Me, built around your actual customers",
       },
       {
         aspect: "Who fixes it at 11pm",
         diy: "A help-center article and a support queue",
-        mine: "Me — you text, I answer",
+        mine: "Me. You text, I answer.",
       },
       {
         aspect: "Ownership",
         diy: "Locked to their platform; leaving often means starting over",
-        mine: "You own the domain, the accounts, everything — in your name",
+        mine: "You own the domain, the accounts, everything",
       },
       {
         aspect: "Google visibility",
@@ -502,26 +483,24 @@ export const PRICING = {
 } as const;
 
 export const ABOUT = {
-  headline: "Small by design.",
+  headline: "About Andrew",
   paragraphs: [
-    "I'm Andrew — Alvarez Webworks is me, a Michigan LLC based in Frankenmuth, and an unreasonable amount of coffee. That's not a limitation I'm hiding; it's the whole point. When you hire me, the person who answers your email, designs your site, and builds it are all the same person.",
-    "I started this business because I kept watching good small businesses get one of two bad deals: agency websites priced for corporations, or template sites from faraway companies that stop answering the phone after launch. There's a better deal in the middle — honest craft, at a price a small shop can justify, from someone who'll still answer in a year.",
-    "I build with the same modern tools the big agencies use. The difference is who you're talking to. No account managers, no handoffs, no ticket numbers. You get my phone number, and I answer it.",
-    "If the site feels calm, that's on purpose; it was probably built at dusk with rain on the window and lo-fi in the headphones. When I'm not building websites, that's usually where you'll find me — coffee going cold, one more small thing to get right before I call it a night.",
+    "I'm Andrew. Alvarez Webworks is a one-person web design studio in Frankenmuth, Michigan, serving the Great Lakes Bay Region. When you hire me, the person who answers your email, designs your site, and builds it are all the same person.",
+    "I started this business because I kept watching good small businesses get one of two bad deals: agency websites priced for corporations, or template sites from faraway companies that stop answering the phone after launch. There's a better deal in the middle: honest craft, at a price a small shop can justify, from someone who'll still answer in a year.",
+    "I build with the same modern tools the big agencies use. The difference is who you're talking to. You get my phone number, and I answer it.",
+    "If the site feels calm, that's on purpose; it was probably built at dusk with rain on the window and lo-fi in the headphones. When I'm not building websites, that's usually where you'll find me, with the coffee going cold and one more small thing to get right before I call it a night.",
   ],
-  photoNote: "PHOTO: Andrew — replace placeholder in /public/andrew.jpg",
   facts: [
     { k: "Based in", v: "Frankenmuth, MI" },
     { k: "Founded", v: "2026" },
-    { k: "Team size", v: "One (that's the feature)" },
-    { k: "Coffee", v: "Yes" },
+    { k: "Team size", v: "One person" },
   ],
 } as const;
 
 export const WORK = {
-  headline: "The work speaks plainly.",
+  headline: "What I've built",
   intro:
-    "Real projects for real businesses — from a hair salon in South Lyon to platforms used in classrooms. A good part of my work comes through the Center for Generative Justice and its participants, and I take on other small businesses too. Below that, here's exactly what a project looks like from the inside.",
+    "Projects for real businesses, from a hair salon in South Lyon to platforms used in classrooms. A good part of my work comes through the Center for Generative Justice and its participants, and I take on other small businesses too. Below them is exactly what a project looks like from the inside.",
 
   walkthrough: [
     {
@@ -532,7 +511,7 @@ export const WORK = {
     {
       step: "Week 2",
       title: "The design",
-      body: "You see your homepage designed — your colors, your words, your photos — before anything is built. We adjust until it feels right. Nothing moves forward without your say-so.",
+      body: "You see your homepage designed, with your colors, your words, and your photos, before anything is built. We adjust until it feels right. Nothing moves forward without your say-so.",
     },
     {
       step: "Weeks 3–4",
@@ -545,8 +524,6 @@ export const WORK = {
       body: "We go live. You get a walkthrough, a handoff booklet listing everything you own, and my phone number. The 30-day fix-anything window starts now.",
     },
   ],
-  honesty:
-    "Case studies will appear here as projects launch — real businesses, real numbers, never invented ones.",
 } as const;
 
 /* ── Proof, not promises ──────────────────────────────────
@@ -617,7 +594,7 @@ export const AUDIO = [
 export const FAQ_GENERAL = [
   {
     q: "How much does a small business website cost in Michigan?",
-    a: "For a small business site built by an independent designer, expect roughly $900–$1,400 for a simple one-page site, or $1,900–$3,500 for a full multi-page site. Bigger builds with booking or ordering get a custom flat quote. Those ranges are published on purpose — the written quote you get is flat and final.",
+    a: "For a small business site built by an independent designer, expect roughly $900–$1,400 for a simple one-page site, or $1,900–$3,500 for a full multi-page site. Bigger builds with booking or ordering get a custom flat quote. The written quote you get is flat and final.",
   },
   {
     q: "What if I can't afford that?",
@@ -625,33 +602,33 @@ export const FAQ_GENERAL = [
   },
   {
     q: "Why not just use Wix or Squarespace?",
-    a: "If you have the time and enjoy building it yourself, a DIY builder is genuinely fine — I'll say so plainly. The trade-off is your time, an ongoing monthly rent to that platform, and being the one who fixes it when something breaks. I build it by hand, you own it outright, and I'm the one who answers at 11pm.",
+    a: "If you have the time and enjoy building it yourself, a DIY builder is genuinely fine, and I'll say so plainly. The trade-off is your time, an ongoing monthly rent to that platform, and being the one who fixes it when something breaks. I build it, you own it outright, and I'm the one who answers at 11pm.",
   },
   {
     q: "Do I own my website?",
-    a: "Completely. The domain, the site, the hosting accounts — everything is registered in your name from day one, documented in a handoff booklet. If we ever part ways, you keep all of it.",
+    a: "Completely. The domain, the site, the hosting accounts: everything is registered in your name from day one, documented in a handoff booklet. If we ever part ways, you keep all of it.",
   },
   {
     q: "How long does a website take?",
-    a: "Most sites launch in 3–5 weeks. The biggest factor is how quickly we gather your words and photos together — and I help with that part.",
+    a: "Most sites launch in 3–5 weeks. The biggest factor is how quickly we gather your words and photos together. I help with that part.",
   },
   {
     q: "Do you work outside Frankenmuth?",
-    a: "Yes. I'm based in Frankenmuth and work throughout the Great Lakes Bay Region — Saginaw, Bay City, Midland, and nearby towns — and I'm remote-friendly for clients further out. Most of the work happens over phone, video, and email either way.",
+    a: "Yes. I'm based in Frankenmuth and work throughout the Great Lakes Bay Region (Saginaw, Bay City, Midland, and nearby towns), and I'm remote-friendly for clients further out. Most of the work happens over phone, video, and email either way.",
   },
 ] as const;
 
 export const CONTACT = {
   headline: "Let's talk about your business.",
-  sub: "Tell me what you're working on — or just call. You'll hear back from me, personally, by the next business day.",
+  sub: "Tell me what you're working on, or just call. You'll hear back from me, personally, by the next business day.",
   phoneLabel: "Prefer to talk? Call or text",
   /* Say the weekend part out loud. "One business day" is technically
      true but nobody reads it that carefully at 9pm on a Friday, and a
      promise people misread is a promise you break. */
   hours:
-    "Call, text, or email — whatever's easiest. Either way you'll hear back by the next business day, so a Friday night message gets a Monday reply.",
+    "Call, text, or email, whatever's easiest. Either way you'll hear back by the next business day, so a Friday night message gets a Monday reply.",
   formNote:
-    "This form comes straight to my inbox. No newsletter, no follow-up sequence — just me, replying.",
+    "This form comes straight to my inbox. No newsletter, no follow-up sequence. Just me, replying.",
 } as const;
 
 /* ── Photo shot list ──────────────────────────────────────
@@ -812,7 +789,7 @@ export const PROJECTS = [
     ],
     built: [
       "Set up her shop on SimplePress, the storefront platform I built for Artisanal Futures and Center for Generative Justice participants",
-      "Designed the storefront — homepage, about, blog, and contact pages",
+      "Designed the storefront: homepage, about, blog, and contact pages",
       "Listed her product line and pricing, from 12-roll packs to the 144-roll value pack",
       "Connected Stripe so customers can check out and pay online",
       "Set up her shipping, refund, privacy, and terms pages",
@@ -895,7 +872,7 @@ export const PROJECTS = [
     ],
     built: [
       "Designed and built the site from scratch in 2018",
-      "Built a full service menu with prices, grouped into the salon's own categories — CRE8, OXID8, ILLUMIN8, and the rest",
+      "Built a full service menu with prices, grouped into the salon's own categories: CRE8, OXID8, ILLUMIN8, and the rest",
       "Built a staff section introducing each stylist with a photo and bio",
       "Added the salon's contact details, hours, and location",
       "Carried the site over to the new owner when the salon changed hands, updating it for them",
@@ -943,14 +920,14 @@ export const PROJECTS = [
   {
     slug: "artisanal-futures",
     title: "Artisanal Futures",
-    tags: ["PLATFORM", "DETROIT-AREA"],
+    tags: ["WEB APP", "DETROIT-AREA"],
     kind: "platform",
     summary:
       "Artisanal Futures is a free marketplace and toolkit for Detroit's worker-owned and small businesses. I designed and built the whole platform from scratch, and I still maintain it.",
     facts: [
       { k: "Project", v: "Artisanal Futures" },
       { k: "Location", v: "Detroit, Michigan" },
-      { k: "Kind of work", v: "Platform — designed and built solo" },
+      { k: "Kind of work", v: "Platform, designed and built solo" },
       { k: "Through", v: "Center for Generative Justice" },
       { k: "Stack", v: "Custom web app, built from scratch (Next.js)" },
     ],
@@ -961,7 +938,7 @@ export const PROJECTS = [
     ],
     built: [
       "Designed and built the whole platform myself, from the first sketch to launch",
-      "Built the marketplace — a searchable directory of shops, artisan profiles, and products and services by category",
+      "Built the marketplace: a searchable directory of shops, artisan profiles, and products and services by category",
       "Built invite-code onboarding, so artisans can bring in other artisans and set up their own profiles",
       "Built community forums where members post, comment, and start their own communities",
       "Built free tools for artisans, like a Shop Rate Calculator for pricing their work",
@@ -1019,7 +996,7 @@ export const PROJECTS = [
   {
     slug: "ubuntu-ai",
     title: "Ubuntu AI",
-    tags: ["PLATFORM", "TEAM PROJECT"],
+    tags: ["WEB APP", "TEAM PROJECT"],
     kind: "platform",
     summary:
       "Ubuntu AI is a platform where African artists, makers, and designers share their work and help shape AI they own. I joined the team in 2023 as a full stack engineer, rebuilt the platform underneath, and I maintain it today.",
@@ -1038,7 +1015,7 @@ export const PROJECTS = [
     built: [
       "Rebuilt the platform as its full stack engineer, on the same stack as Artisanal Futures",
       "Updated sign-in and built invite-based onboarding, with a dashboard for each contributor",
-      "Built project creation and editing — image uploads, categories, and prompts about each piece",
+      "Built project creation and editing: image uploads, categories, and prompts about each piece",
       "Built public comments and direct messages, so anyone can reach a contributor about their work",
       "Built the community forums",
       "Made the platform friendlier to use, worked through a long list of bugs, and still maintain it",
@@ -1087,7 +1064,7 @@ export const PROJECTS = [
   {
     slug: "csdt",
     title: "CSDTs",
-    tags: ["LEGACY", "EDUCATION"],
+    tags: ["REBUILD", "EDUCATION"],
     kind: "legacy",
     summary:
       "Culturally Situated Design Tools are the Center for Generative Justice's platform for teaching STEM through culture — Dr. Ron Eglash's life's work. I joined in 2018, and today I'm its primary developer.",
@@ -1112,7 +1089,7 @@ export const PROJECTS = [
       "Built cultural curriculum workbooks and tutorials for students and teachers",
       "Moved the platform from University of Michigan servers to Fly, then to AWS, where the Center self-hosts it",
       "Maintain, fix, and extend the whole platform and every app on it, as primary developer since late 2020",
-      "Started in 2018 adding content — background sections, new photos, and smaller updates",
+      "Started in 2018 adding content: background sections, new photos, and smaller updates",
     ],
     results: [
       { value: "6k", suffix: "", label: "Active users in a typical month" },

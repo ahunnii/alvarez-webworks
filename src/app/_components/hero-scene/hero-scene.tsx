@@ -1,8 +1,8 @@
 /* ─────────────────────────────────────────────────────────
-   HeroScene — SERVER component. Near-text-free hero: a full-viewport
-   LOOPING VIDEO is the whole show. Text is reduced to a small, quiet
-   bottom-left block, and a single "scroll to explore" pill anchors
-   the bottom center — no frosted card, no CTAs.
+   HeroScene — SERVER component. A full-viewport LOOPING VIDEO carries
+   the mood; a compact bottom-left .frosted-deep panel says plainly
+   what this is (kicker, h1, one-line sub, pricing + call CTAs), and a
+   "scroll to explore" pill anchors the bottom center.
 
    Structure (two parts under one [data-hero-root] wrapper):
 
@@ -42,9 +42,9 @@
 
      2. <section class="hero-viewport"> — NORMAL flow, one viewport
         tall (100svh, min 560px). Holds only:
-          · the bottom-left text block (kicker + the page's sole h1,
-            both small/quiet — no sub paragraph, no buttons), pinned
-            to the same max-w-6xl gutter the old card used.
+          · the bottom-left .frosted-deep panel (kicker, the page's
+            sole h1, sub line, two CTAs), pinned to the max-w-6xl
+            gutter.
           · a centered "Scroll to explore" pill at the bottom, a real
             <a href="#intro"> so it degrades under no-JS (see gap note
             below — #intro doesn't exist yet on the homepage).
@@ -100,7 +100,9 @@
    (only aria-label="Introduction"). Needs wiring there for the anchor
    (and smooth-scroll) to land anywhere.
    ───────────────────────────────────────────────────────── */
-import { HERO } from "~/content";
+import Link from "next/link";
+
+import { HERO, SITE } from "~/content";
 import { DeskRadio } from "./desk-radio";
 import { HeroScrollDriver } from "./hero-scroll-driver";
 import { HeroVideoControl } from "./hero-video-control";
@@ -208,53 +210,37 @@ export function HeroScene() {
         aria-label="Andrew at his desk, working late at a rainy window"
         className="hero-viewport"
       >
-        {/* quiet bottom-left text block: mono kicker + the page's sole
-            h1, both small — no sub paragraph, no buttons. Sits over the
-            video at scroll 0; legibility comes from the corner scrim in
-            the fixed stage above, not a card.
-
-            Contrast check (fg #f0ede6 on the corner scrim over the
-            video): the video's lower-left is the rainy window's dark
-            plants/books band and the near-black wall sliver left of the
-            frame — both sit in the same very-dark range the old SVG's
-            RoomLayer wall fill (~#221c2e, relative luminance ≈0.0137)
-            occupied, since the illustration style and palette are
-            identical. Worst realistic case here is dark foliage silhouette
-            against the window glass, comparably dark. With the gradient's
-            0.82 corner stop (rgba(18,17,26,0.82)) over that pixel, the
-            composite is ≈`#15131e` (L≈0.0072) — fg clears that at
-            ≈15.7:1. Even the absurdly conservative case of compositing
-            the same 0.82 stop over the single brightest pixel anywhere in
-            the frame (the desk lamp's bulb glint / string lights, nowhere
-            near this corner) still composites to ≈`#3d393b` (L≈0.042) —
-            fg still clears 9.7:1. Both comfortably clear the 4.5:1 floor
-            at any size these lines render at. (Verified against
-            /public/hero/hero-poster.jpg's actual lower-left corner, which
-            is dark trees/glass — consistent with this estimate.) */}
+        {/* bottom-left panel: kicker, the page's sole h1, the sub line
+            and the two CTAs. Body-sized text never sits bare over the
+            scene (DESIGN.md contrast invariant), so the block lives on
+            .frosted-deep — the hero-only tier whose opaque floor
+            (rgba(26,24,34,.80)) clears AA for text-body over the
+            brightest reachable video pixel regardless of
+            backdrop-filter support. The corner scrim in the stage
+            above still darkens the surrounding art. Bottom padding
+            keeps the panel clear of the absolutely-positioned
+            "Scroll to explore" pill. */}
         <div className="pointer-events-none absolute inset-0 z-10 flex items-end">
-          {/* Extra bottom clearance (pb-24 vs the old pb-10) so this
-             block never collides with the "Scroll to explore" pill,
-             which is independently `position: absolute; bottom: 1.5rem`
-             in globals.css (~4.5rem tall including its own padding) and
-             unaware of this block's height. Reduced back to md:pb-16
-             once the pill sits well clear at wider widths. */}
-          <div className="mx-auto w-full max-w-6xl px-5 pb-24 md:px-8 md:pb-16">
-            <div className="pointer-events-auto">
+          <div className="mx-auto w-full max-w-6xl px-4 pb-24 md:px-8 md:pb-16">
+            <div className="frosted-deep pointer-events-auto max-w-xl rounded-2xl p-5 sm:p-7">
               <p className="font-mono text-[0.72rem] tracking-wide text-body uppercase">
                 {HERO.kicker}
               </p>
-              {/* max-w in `ch` must sit on the h1 itself, not a wrapping
-                 div — `ch` resolves against ITS OWN element's font-size,
-                 and the wrapper here inherits the body sans font (~17px)
-                 while the h1 renders at 20–54px of Baloo 2. Putting the
-                 cap on the wrapper measured 18ch against the *wrong*
-                 (smaller, different-typeface) font, so at md's 54px h1
-                 size the box was only ~193px wide — a 5-line wrap. On
-                 the h1 itself, 18ch scales with its own font-size at
-                 every breakpoint and reliably holds 2 lines. */}
-              <h1 className="mt-2 max-w-[18ch] font-display text-xl leading-tight font-semibold text-fg sm:text-2xl md:text-4xl">
+              <h1 className="mt-2 font-display text-2xl leading-tight font-semibold text-balance text-fg sm:text-3xl md:text-4xl">
                 {HERO.headline}
               </h1>
+              <p className="mt-3 text-[15px] leading-relaxed text-body md:text-base">
+                {HERO.sub}
+              </p>
+              <div className="mt-5 flex flex-wrap items-center gap-3">
+                <Link href="/pricing" className="pill-btn-solid pill-btn no-underline">
+                  {HERO.ctaPrimary}
+                  <span aria-hidden="true">{"->"}</span>
+                </Link>
+                <a href={SITE.phoneHref} className="pill-btn no-underline">
+                  {HERO.ctaSecondary}
+                </a>
+              </div>
             </div>
           </div>
         </div>

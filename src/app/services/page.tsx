@@ -1,7 +1,7 @@
 import { type Metadata } from "next";
 import Link from "next/link";
 
-import { PAGE_ART, PAGE_STAGE_IMAGE, SERVICES, SITE } from "~/content";
+import { CLOSERS, PAGE_ART, PAGE_STAGE_IMAGE, SERVICES, SITE } from "~/content";
 import { breadcrumbs } from "~/lib/schema";
 import { PageHero, PageStage } from "../_components/page-stage";
 import { BigCta } from "../_components/sections";
@@ -54,18 +54,7 @@ export default function ServicesPage() {
                     href={`/services/${s.slug}`}
                     className="card group block h-full p-7 no-underline md:p-8"
                   >
-                    <div className="flex items-center justify-between">
-                      <p className="font-mono text-[11px] tracking-[0.2em] text-muted-2">
-                        {s.code}
-                      </p>
-                      <span
-                        className="font-sans text-sm text-accent opacity-0 transition-opacity group-hover:opacity-100"
-                        aria-hidden="true"
-                      >
-                        {"->"}
-                      </span>
-                    </div>
-                    <h2 className="font-display mt-3 text-xl font-semibold text-fg group-hover:text-accent md:text-2xl">
+                    <h2 className="font-display text-xl font-semibold text-fg group-hover:text-accent md:text-2xl">
                       {s.title}
                     </h2>
                     <p className="mt-3 leading-relaxed text-body">{s.short}</p>
@@ -85,7 +74,7 @@ export default function ServicesPage() {
             </div>
           </div>
         </section>
-        <BigCta />
+        <BigCta closer={CLOSERS.services} />
       </div>
     </>
   );

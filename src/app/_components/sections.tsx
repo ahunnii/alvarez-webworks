@@ -1,5 +1,4 @@
 import Link from "next/link";
-import type { ReactNode } from "react";
 
 import {
   ABOUT,
@@ -21,8 +20,7 @@ import { coverForSlug, ProjectCard } from "./project/project-card";
    lives inside outlined panels. Muted text only ever appears inside
    an outlined surface (contrast rule).
 
-   Export stability: BigCta is consumed by six subpages
-   (contact/about/services/work/pricing/services[slug]) and
+   Export stability: BigCta is consumed by the subpages and
    ServicesHome by the homepage — both keep their names. The older
    TrustStrip / WorkHome / ProcessHome / PricingHome / AboutHome
    exports are kept (restyled) so nothing that imported them breaks.
@@ -31,10 +29,19 @@ import { coverForSlug, ProjectCard } from "./project/project-card";
 /* ── shared big heading — bare on the backdrop, no panel ────
    font-display semibold, clamp ~2.2–3.2rem, text-fg. Optional
    two-line array renders as stacked lines. */
-function BigHeading({ lines, className = "" }: { lines: string | readonly string[]; className?: string }) {
+function BigHeading({
+  lines,
+  id,
+  className = "",
+}: {
+  lines: string | readonly string[];
+  id?: string;
+  className?: string;
+}) {
   const arr = typeof lines === "string" ? [lines] : lines;
   return (
     <h2
+      id={id}
       className={`font-display font-semibold text-fg [font-size:clamp(2.2rem,5vw,3.2rem)] leading-[1.08] ${className}`}
     >
       {arr.map((l, i) => (
@@ -126,32 +133,6 @@ export function IntroCard() {
 }
 
 /* ═══════════════════════════════════════════════════════════
-   2 · STATEMENT BAND — big bare heading + a logo-wall-rhythm row of
-   trust facts (big short value, tiny mono label under each).
-   ═══════════════════════════════════════════════════════════ */
-export function StatementBand() {
-  return (
-    <section aria-labelledby="statement-home" className="mx-auto max-w-6xl px-5 py-24 md:px-8 md:py-32">
-      <Reveal>
-        <BigHeading lines={HOME.statement.heading} className="max-w-3xl" />
-      </Reveal>
-      <Reveal delay={90}>
-        <dl className="mt-14 grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-4">
-          {HOME.statement.facts.map((f) => (
-            <div key={f.label} className="border-t border-line-strong pt-4">
-              <dd className="font-display text-2xl font-semibold text-fg md:text-3xl">{f.value}</dd>
-              <dt className="mt-1 font-mono text-[11px] tracking-[0.12em] text-muted-2 uppercase">
-                {f.label}
-              </dt>
-            </div>
-          ))}
-        </dl>
-      </Reveal>
-    </section>
-  );
-}
-
-/* ═══════════════════════════════════════════════════════════
    3 · WORK GRID — heading + SEE ALL pill, then six image cards
    (3×2 desktop, 1-col mobile), drawn by the shared ProjectCard.
    Sourced from HOME_WORK; each card's cover screenshot comes from
@@ -162,7 +143,7 @@ export function WorkGrid() {
     <section aria-labelledby="work-grid-home" className="mx-auto max-w-6xl px-5 py-24 md:px-8 md:py-32">
       <Reveal>
         <div className="flex flex-wrap items-end justify-between gap-4">
-          <BigHeading lines={HOME.work.heading} className="max-w-2xl" />
+          <BigHeading id="work-grid-home" lines={HOME.work.heading} className="max-w-2xl" />
           <Link href="/work" className="pill-btn no-underline">
             {HOME.work.cta}
             <span aria-hidden="true">{"->"}</span>
@@ -186,93 +167,43 @@ export function WorkGrid() {
   );
 }
 
-/* ── small circular-outlined line icons (20px grid, currentColor,
-   hairline). One per service, keyed by slug. ─────────────────── */
-function ServiceIcon({ slug }: { slug: string }) {
-  const common = {
-    viewBox: "0 0 20 20",
-    width: 20,
-    height: 20,
-    fill: "none",
-    stroke: "currentColor",
-    strokeWidth: 1.4,
-    strokeLinecap: "round" as const,
-    strokeLinejoin: "round" as const,
-  };
-  const paths: Record<string, ReactNode> = {
-    /* new website — a browser window */
-    "new-website": (
-      <>
-        <rect x="3" y="4" width="14" height="12" rx="1.5" />
-        <path d="M3 7.5h14" />
-        <path d="M5.5 5.9h.01M7.4 5.9h.01" />
-      </>
-    ),
-    /* get online — a globe */
-    "get-online": (
-      <>
-        <circle cx="10" cy="10" r="7" />
-        <path d="M3 10h14M10 3c2 2.2 2 11.8 0 14M10 3c-2 2.2-2 11.8 0 14" />
-      </>
-    ),
-    /* get found — a magnifier over a pin */
-    "get-found": (
-      <>
-        <circle cx="8.5" cy="8.5" r="4.5" />
-        <path d="M12 12l4 4" />
-      </>
-    ),
-    /* care plan — a shield with a check */
-    "care-plan": (
-      <>
-        <path d="M10 3l6 2v4.5c0 4-2.6 6.2-6 7.5-3.4-1.3-6-3.5-6-7.5V5z" />
-        <path d="M7.5 10l1.8 1.8L13 8" />
-      </>
-    ),
-  };
-  return (
-    <svg {...common} aria-hidden="true">
-      {paths[slug] ?? null}
-    </svg>
-  );
-}
-
 /* ═══════════════════════════════════════════════════════════
-   4 · SERVICES COLUMNS (home) — two-line bold heading + CONTACT
-   pill, then four outlined columns from SERVICES with a circular
-   line icon, bold name, and muted blurb. (Restyled ServicesHome —
-   name kept for import stability; homepage uses it here.)
+   4 · SERVICES LIST (home) — bare heading + CONTACT pill, then one
+   outlined panel holding the four SERVICES as hairline-divided rows:
+   name, one-line description, and a "More" link. A plain list, not
+   four look-alike icon cards. (Name kept for import stability.)
    ═══════════════════════════════════════════════════════════ */
 export function ServicesHome() {
   return (
     <section aria-labelledby="services-home" className="mx-auto max-w-6xl px-5 py-24 md:px-8 md:py-32">
       <Reveal>
         <div className="flex flex-wrap items-end justify-between gap-4">
-          <BigHeading lines={HOME.services.heading} className="max-w-3xl" />
+          <BigHeading id="services-home" lines={HOME.services.heading} />
           <Link href="/contact" className="pill-btn no-underline">
             {HOME.services.cta}
             <span aria-hidden="true">{"->"}</span>
           </Link>
         </div>
+        <ul className="card-outline mt-12 divide-y divide-line">
+          {SERVICES.map((s) => (
+            <li key={s.slug}>
+              <Link
+                href={`/services/${s.slug}`}
+                className="group grid gap-2 px-6 py-6 no-underline md:grid-cols-[minmax(0,16rem)_1fr_auto] md:items-baseline md:gap-8 md:px-9 md:py-7"
+              >
+                <h3 className="font-display text-lg font-semibold text-fg group-hover:text-accent md:text-xl">
+                  {s.nav}
+                </h3>
+                <p className="max-w-prose text-[15px] leading-relaxed text-body">{s.short}</p>
+                <span className="text-sm font-medium text-accent underline decoration-2 underline-offset-4 group-hover:text-accent-strong">
+                  More<span className="sr-only"> about {s.nav.toLowerCase()}</span>{" "}
+                  <span aria-hidden="true">{"->"}</span>
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </Reveal>
-      <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-        {SERVICES.map((s, i) => (
-          <Reveal key={s.slug} delay={(i % 4) * 70}>
-            <Link
-              href={`/services/${s.slug}`}
-              className="card-outline card-outline-hover group flex h-full flex-col p-6 no-underline md:p-7"
-            >
-              <span className="flex h-11 w-11 items-center justify-center rounded-full border border-line-strong text-accent transition-colors group-hover:border-accent">
-                <ServiceIcon slug={s.slug} />
-              </span>
-              <h3 className="font-display mt-5 text-lg font-semibold text-fg group-hover:text-accent md:text-xl">
-                {s.nav}
-              </h3>
-              <p className="mt-2 text-[15px] leading-relaxed text-body">{s.short}</p>
-            </Link>
-          </Reveal>
-        ))}
-      </div>
     </section>
   );
 }
@@ -289,7 +220,7 @@ export function PricingStrip() {
       <Reveal>
         <div className="card-outline flex flex-col gap-8 p-7 md:flex-row md:items-center md:justify-between md:p-9">
           <div className="max-w-md">
-            <h2 className="font-display text-2xl font-semibold text-fg md:text-[1.75rem]">
+            <h2 id="pricing-home" className="font-display text-2xl font-semibold text-fg md:text-[1.75rem]">
               {HOME.pricing.heading}
             </h2>
             <p className="mt-2 text-[15px] leading-relaxed text-body">{HOME.pricing.blurb}</p>
@@ -321,18 +252,18 @@ export function PricingStrip() {
 }
 
 /* ═══════════════════════════════════════════════════════════
-   6 · BIG CTA (all pages) — restyled to the outlined language.
-   Bare friendly display heading over the near-black backdrop, with
-   a solid pill as the loudest CTA. Name + shape kept: six subpages
-   import this.
+   6 · BIG CTA (all pages but /contact) — bare display heading over
+   the near-black backdrop, a solid pill as the loudest CTA. Each page
+   passes its own closer from CLOSERS so pages don't all end on the
+   same line.
    ═══════════════════════════════════════════════════════════ */
-export function BigCta() {
+export function BigCta({ closer }: { closer: { heading: string; blurb: string } }) {
   return (
     <section>
       <div className="mx-auto max-w-3xl px-5 py-24 text-center md:px-8 md:py-32">
         <Reveal>
-          <BigHeading lines={HOME.cta.heading} className="mx-auto max-w-2xl" />
-          <p className="mx-auto mt-5 max-w-xl leading-relaxed text-body">{HOME.cta.blurb}</p>
+          <BigHeading lines={closer.heading} className="mx-auto max-w-2xl text-balance" />
+          <p className="mx-auto mt-5 max-w-xl leading-relaxed text-body">{closer.blurb}</p>
           <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
             <Link href="/contact" className="pill-btn-solid pill-btn no-underline">
               {HOME.cta.cta}

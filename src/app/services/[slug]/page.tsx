@@ -2,7 +2,7 @@ import { type Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
-import { PAGE_ART, PAGE_STAGE_IMAGE, SERVICES, SHOTS, SITE, type Shot } from "~/content";
+import { CLOSERS, PAGE_ART, PAGE_STAGE_IMAGE, SERVICES, SHOTS, SITE, type Shot } from "~/content";
 import { breadcrumbs, faqPage, service } from "~/lib/schema";
 import { BigCta } from "../../_components/sections";
 import { JsonLd } from "../../_components/json-ld";
@@ -73,7 +73,7 @@ export default async function ServiceDetailPage({
             old inline eyebrow fix used, still correct here: see
             PageBottomBand's contrast comment in page-stage.tsx for why
             this position clears both floors). */}
-        <PageHero kicker={svc.code} title={svc.hero} />
+        <PageHero kicker={svc.title} title={svc.hero} />
         <section className="grain">
           <div className="mx-auto max-w-6xl px-5 pt-16 pb-16 md:px-8 md:pt-20 md:pb-20">
             <PhotoSlot
@@ -147,7 +147,7 @@ export default async function ServiceDetailPage({
             </div>
           </div>
         </section>
-        <BigCta />
+        <BigCta closer={CLOSERS.services} />
       </div>
     </>
   );

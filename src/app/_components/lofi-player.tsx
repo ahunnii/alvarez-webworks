@@ -521,11 +521,11 @@ function EqualizerBars() {
       <span className="eq-bar w-[2px] bg-accent" />
       <span className="eq-bar w-[2px] bg-accent" />
       <style>{`
-        .eq-bar { animation: eq-bounce 0.9s ease-in-out infinite; }
+        .eq-bar { animation: eq-pulse 0.9s ease-in-out infinite; }
         .eq-bar:nth-child(1) { height: 40%; animation-delay: 0ms; }
         .eq-bar:nth-child(2) { height: 100%; animation-delay: 150ms; }
         .eq-bar:nth-child(3) { height: 65%; animation-delay: 300ms; }
-        @keyframes eq-bounce {
+        @keyframes eq-pulse {
           0%, 100% { transform: scaleY(0.4); }
           50% { transform: scaleY(1); }
         }

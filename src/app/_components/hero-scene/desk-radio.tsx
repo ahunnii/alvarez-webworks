@@ -251,11 +251,11 @@ function RadioEqualizerBars() {
       <span className="radio-eq-bar w-[2px] bg-accent" />
       <span className="radio-eq-bar w-[2px] bg-accent" />
       <style>{`
-        .radio-eq-bar { animation: radio-eq-bounce 0.9s ease-in-out infinite; }
+        .radio-eq-bar { animation: radio-eq-pulse 0.9s ease-in-out infinite; }
         .radio-eq-bar:nth-child(1) { height: 40%; animation-delay: 0ms; }
         .radio-eq-bar:nth-child(2) { height: 100%; animation-delay: 150ms; }
         .radio-eq-bar:nth-child(3) { height: 65%; animation-delay: 300ms; }
-        @keyframes radio-eq-bounce {
+        @keyframes radio-eq-pulse {
           0%, 100% { transform: scaleY(0.4); }
           50% { transform: scaleY(1); }
         }

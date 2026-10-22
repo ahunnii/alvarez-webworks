@@ -3,7 +3,6 @@ import { type Metadata } from "next";
 import { CONTACT, PAGE_ART, PAGE_STAGE_IMAGE, SHOTS, SITE } from "~/content";
 import { breadcrumbs } from "~/lib/schema";
 import { PageHero, PageStage } from "../_components/page-stage";
-import { BigCta } from "../_components/sections";
 import { ContactForm } from "../_components/contact-form";
 import { JsonLd } from "../_components/json-ld";
 import { PhotoSlot } from "../_components/photo-slot";
@@ -107,7 +106,6 @@ export default function ContactPage() {
             </div>
           </div>
         </section>
-        <BigCta />
       </div>
     </>
   );

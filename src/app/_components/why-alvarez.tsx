@@ -110,7 +110,7 @@ export function WhyAlvarez() {
             {WHY.headline}
           </h2>
 
-          <blockquote className="font-display mt-8 border-l-2 border-ember pl-6 text-xl leading-snug font-semibold text-moonmilk md:text-2xl">
+          <blockquote className="font-display mt-8 border-t border-line-strong pt-6 text-xl leading-snug font-semibold text-moonmilk md:text-2xl">
             {WHY.pullQuote}
           </blockquote>
 
